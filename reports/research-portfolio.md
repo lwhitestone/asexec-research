@@ -14,6 +14,8 @@
 | R4 | "Freeze bundle": what a replayable record must bind, and where replay fails | Medium | Low–medium | No |
 | R5 | Assessor interviews (METR/Redwood staff), led with the R2 encoding | High | Low per call | After R2 |
 | R6 | MLRC / TMLR reproducibility track as a low-stakes adoption venue | Medium | Low to scope | MLRC runs at NeurIPS, 6–13 Dec 2026 |
+| R7 | Primary-source check of the catalogue's weakest rows | High (the catalogue is cited) | Low | Before citing the catalogue as authoritative |
+| R8 | Outside evidence for the open 0.4.0 design questions | High | Medium | **Yes: Q1 (best of N) needs an answer before the freeze** |
 | — | Parked: persona critics, drand-sampled unflagged traffic, "qualifying findings" | Low | — | — |
 
 ---
@@ -90,6 +92,50 @@ The METR and Redwood staff who ran these engagements are now the best people to 
 **Caveat.** These are researchers, not adversaries. The value there is provenance and a visible file drawer, not tamper resistance, so pitch it that way. This does not replace the M2/M3 assessor path.
 
 **First step.** Skim the MLRC 2026 accepted papers ([blog](https://blog.neurips.cc/?p=1795)) for any that report a failed or partial replication of an eval result, and check whether a committed prereg would have changed the story. Watch for talks at NeurIPS (Sydney, 6–13 Dec 2026).
+
+---
+
+## Catalogue review (proposed, not merged; added 2026-12-01)
+
+Source: a review of `AI-verification-landscape-for-asexec/verification-questions.md` against the asexec ROADMAP and docs/VERIFICATION.md. The design decisions belong in the asexec repo. This section keeps only what the research side has to gather.
+
+**Counts re-checked against the file (H).** There are 119 rows: 16 Yes, 37 Partial, 65 No and 1 Open (B9). The review's figures match. In practice the Yes rows reduce to three checks, and only on items someone committed: fixed before the run (`content` + `order`), every item accounted for (`complete`), and arrived on time (`due` + `timely`).
+
+**Overclaims to fix (Q7 cleanup).**
+
+| Row(s) | Overclaim | Note |
+|---|---|---|
+| B8, C1 | Best of N is covered "within a commitment" | Only if each repetition is its own item |
+| F1, C7 | A report published before deployment | `due` is chosen by the developer and never compared with the actual release date |
+| E16 | Cooling-off period | `order` checks which came first, not a minimum gap. The row already says so, but it should not count toward coverage |
+| E1 | Rated Yes | The FDAAA limb ("within 21 days of first enrolment") is a deadline relative to an outside event, not a minimum gap. `order` can't see enrolment, so the row is Partial at best. *This differs slightly from the review, which groups E1 with E16 as a minimum-gap problem* |
+| All F-section Yes | Rated Yes | Each depends on the prover choosing to commit. The rating should carry "if committed", as F1 does |
+
+## R7. Primary-source check of the catalogue's weakest rows (H that it's needed)
+
+| Row(s) | What it rests on now | Primary source to find |
+|---|---|---|
+| F1, F2, policy hooks | SB 53 via the california.public.law mirror | leginfo.legislature.ca.gov text of Bus. & Prof. Code §22757.12 (subsections (b), (c), (f)) |
+| C15, C16 | Fortune coverage (Sep and Feb 2026) | The watchdog's own filing or letter that Fortune reports, plus OpenAI's framework text for the tier rule in question |
+| F2 | GovOps report on independent verification organisations (never read) | The California GovOps report itself |
+| F8 | Illinois SB 315 §10(d), only through METR's notes | ilga.gov bill text and its current status (enacted or pending) |
+| Policy hooks | EU GPAI Code Measure 3.5 via a mirror; number unconfirmed | The Commission's published Code of Practice, Safety & Security chapter |
+
+**First step.** Fetch the five primary texts, then update source-map.md read depths and drop the "(mirror)"/"(secondary)" flags only where the primary text agrees.
+
+## R8. Outside evidence for the open 0.4.0 design questions (M)
+
+These are design questions, but each one is better answered with evidence of how practitioners and other registries already handle the case.
+
+| Q | Design question | Research to gather | Analogues to read |
+|---|---|---|---|
+| 1 | Best of N: one item per repetition, or `items[].count` per cell | How evals actually report repetition: epochs and resamples in Inspect, pass@k, METR's run counts, K-resample reporting ([Miller 2024](https://arxiv.org/abs/2411.00640), already in the catalogue as C4). Is the natural unit the run, the cell (task × config) or the sample? | Clinical "planned vs. actual enrolment" fields on ClinicalTrials.gov, which declare a count and report against it |
+| 2, 4 | Pull `items[].due` and `final` into the 0.4.0 betas, and ship `final` together with a declared count? | Does any assessor or regulator today need per-item deadlines or an explicit close-out? (Feeds R5 interview questions.) | IAEA INFCIRC/540 Art. 3 "no change" statements (already cited, A21); FDAAA per-outcome results deadlines |
+| 3 | Should `closed` be a separate state from `fulfilled`? | How registries tell "finished as planned" from "stopped" | ClinicalTrials.gov statuses (Completed / Terminated / Withdrawn, with a reason field); SEC 10b5-1 plan termination disclosures (follows on from E16) |
+| 5 | How to test `supersedes`, and whether to reuse `order` | How amendments restart clocks or stay visible elsewhere | ClinicalTrials.gov record history ([Ramagopalan](https://doi.org/10.12688/f1000research.3784.1), already cited); OSF prereg amendment ("transparent changes") practice; Registered Reports Stage 1 amendment rules |
+| 6 | Is a seed proof worth anything without re-execution? | **Probably yes, when the seed picks *which items are examined* rather than driving model sampling.** Anyone can recompute the selection from a public beacon without re-running the model | **Risk-limiting election audits**, which draw their sample from a public dice-roll seed so anyone can recompute it; drand-seeded audit sampling; Cankaya's random challenges (A13) |
+
+**Thread worth pulling from Q6.** Risk-limiting audits are an established case of "public randomness picks the sample, anyone can check the pick, nobody has to redo the whole count." That may move part of the grinding defense out of "needs re-execution" and into something `verify` can check offline: a beacon-derived *selection* of tasks or plants. (L until read; it ties in with M2 `plants` and R3.)
 
 ---
 
