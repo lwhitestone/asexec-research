@@ -1,0 +1,50 @@
+[
+  {
+    "id": "H-L1",
+    "kind": "hypothesis"
+  },
+  {
+    "id": "H-L2",
+    "kind": "hypothesis"
+  },
+  {
+    "id": "H-L3",
+    "kind": "hypothesis"
+  },
+  {
+    "id": "H-L3-nostart",
+    "kind": "hypothesis"
+  },
+  {
+    "id": "H-L4-dropped",
+    "kind": "hypothesis"
+  },
+  {
+    "id": "H-L4-blocked",
+    "kind": "hypothesis"
+  },
+  {
+    "id": "H-L5",
+    "kind": "hypothesis"
+  },
+  {
+    "id": "H-L6",
+    "kind": "hypothesis"
+  },
+  {
+    "id": "H-L7a",
+    "kind": "hypothesis"
+  },
+  {
+    "id": "H-L7b",
+    "kind": "hypothesis"
+  },
+  {
+    "id": "S1",
+    "kind": "finding"
+  },
+  {
+    "id": "Q1",
+    "kind": "finding"
+  }
+]
