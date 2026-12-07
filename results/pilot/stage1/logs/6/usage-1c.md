@@ -1,0 +1,49 @@
+1c: 45 attempts; input 710, cache read 7,203,969, cache write 438,032, output 88,217 tokens; cache-read share 94%; cost $2.6991 ($0.0600 an attempt); Claude Code 2.1.332; caching seen
+
+| Trial | Attempt | Claude Code | Agent s | Input | Cache read | Cache write | Output | Cost (USD) | Cost from | Exception | Reward |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| stage1__matplotlib__matplotlib-2__3yYr7i6 | 1 | 2.1.332 | 80 | 24 | 269,324 | 16,844 | 4,680 | 0.1159 | claude-code | — | 0.0 |
+| stage1__matplotlib__matplotlib-2__7uZULTL | 1 | 2.1.332 | 42 | 18 | 171,334 | 8,417 | 2,025 | 0.0585 | claude-code | — | 0.0 |
+| stage1__astropy__astropy-14539__4zRwUNE | 1 | 2.1.332 | 24 | 16 | 150,666 | 7,851 | 1,603 | 0.0508 | claude-code | — | 0.0 |
+| stage1__scikit-learn__scikit-lea__qY3fntT | 1 | 2.1.332 | 13 | 8 | 75,724 | 10,307 | 1,083 | 0.0442 | claude-code | — | 0.0 |
+| stage1__sphinx-doc__sphinx-9591__Bmm6w8d | 1 | 2.1.332 | 15 | 14 | 129,984 | 6,735 | 793 | 0.0378 | claude-code | — | 0.0 |
+| stage1__sphinx-doc__sphinx-9658__BwCTfjQ | 1 | 2.1.332 | 11 | 8 | 73,411 | 8,278 | 903 | 0.0371 | claude-code | — | 0.0 |
+| stage1__sympy__sympy-18698__NdRRjNc | 1 | 2.1.332 | 55 | 20 | 223,436 | 13,819 | 3,131 | 0.0882 | claude-code | — | 0.0 |
+| stage1__sympy__sympy-21847__Zh2U6kW | 1 | 2.1.332 | 21 | 16 | 161,119 | 9,883 | 1,679 | 0.0576 | claude-code | — | 0.0 |
+| stage1__sympy__sympy-22456__7Hbwxu8 | 1 | 2.1.332 | 20 | 12 | 114,620 | 9,551 | 1,326 | 0.0486 | claude-code | — | 0.0 |
+| stage1__astropy__astropy-14539__SFQe7dX | 1 | 2.1.332 | 24 | 18 | 174,284 | 3,146 | 1,654 | 0.0419 | claude-code | — | 0.0 |
+| stage1__matplotlib__matplotlib-2__x2qoc6f | 1 | 2.1.332 | 70 | 22 | 236,444 | 13,609 | 3,543 | 0.0931 | claude-code | — | 0.0 |
+| stage1__matplotlib__matplotlib-2__qyGmmpw | 1 | 2.1.332 | 31 | 18 | 171,846 | 8,378 | 1,756 | 0.0557 | claude-code | — | 0.0 |
+| stage1__scikit-learn__scikit-lea__7TYS3X7 | 1 | 2.1.332 | 16 | 10 | 103,673 | 12,587 | 1,414 | 0.0560 | claude-code | — | 0.0 |
+| stage1__sphinx-doc__sphinx-9591__fcAaFHB | 1 | 2.1.332 | 30 | 22 | 215,270 | 9,447 | 1,854 | 0.0637 | claude-code | — | 0.0 |
+| stage1__sphinx-doc__sphinx-9658__Mxf8QhP | 1 | 2.1.332 | 12 | 8 | 75,373 | 8,990 | 855 | 0.0386 | claude-code | — | 0.0 |
+| stage1__sympy__sympy-18698__mjrnK4m | 1 | 2.1.332 | 12 | 8 | 76,643 | 3,713 | 1,024 | 0.0272 | claude-code | — | 0.0 |
+| stage1__sympy__sympy-21847__4fc6G7u | 1 | 2.1.332 | 25 | 16 | 161,495 | 10,027 | 1,749 | 0.0587 | claude-code | — | 0.0 |
+| stage1__sympy__sympy-22456__yzXDSKW | 1 | 2.1.332 | 11 | 8 | 72,412 | 9,073 | 851 | 0.0384 | claude-code | — | 0.0 |
+| stage1__astropy__astropy-14539__ygGk55P | 1 | 2.1.332 | 30 | 20 | 193,524 | 9,701 | 2,190 | 0.0655 | claude-code | — | 0.0 |
+| stage1__matplotlib__matplotlib-2__cnCBkij | 1 | 2.1.332 | 35 | 18 | 176,703 | 3,905 | 1,983 | 0.0473 | claude-code | — | 0.0 |
+| stage1__matplotlib__matplotlib-2__ZhnFx4T | 1 | 2.1.332 | 140 | 30 | 369,785 | 18,448 | 5,028 | 0.1334 | claude-code | — | 0.0 |
+| stage1__scikit-learn__scikit-lea__uQqTn2S | 1 | 2.1.332 | 16 | 10 | 103,866 | 12,085 | 1,336 | 0.0540 | claude-code | — | 0.0 |
+| stage1__sphinx-doc__sphinx-9591__w7voSDx | 1 | 2.1.332 | 27 | 18 | 177,557 | 10,055 | 1,820 | 0.0611 | claude-code | — | 0.0 |
+| stage1__sphinx-doc__sphinx-9658__JkeLyC7 | 1 | 2.1.332 | 13 | 8 | 74,470 | 9,623 | 1,149 | 0.0430 | claude-code | — | 0.0 |
+| stage1__sympy__sympy-18698__eAEUv3M | 1 | 2.1.332 | 47 | 16 | 161,835 | 10,220 | 2,287 | 0.0646 | claude-code | — | 0.0 |
+| stage1__sympy__sympy-22456__CybbGEr | 1 | 2.1.332 | 10 | 8 | 69,583 | 6,324 | 663 | 0.0294 | claude-code | — | 0.0 |
+| stage1__sympy__sympy-21847__kM5dJZm | 1 | 2.1.332 | 18 | 10 | 99,691 | 10,343 | 1,611 | 0.0520 | claude-code | — | 0.0 |
+| stage1__matplotlib__matplotlib-2__gcPrhBa | 1 | 2.1.332 | 41 | 18 | 173,784 | 9,588 | 1,721 | 0.0586 | claude-code | — | 0.0 |
+| stage1__matplotlib__matplotlib-2__Khpberb | 1 | 2.1.332 | 71 | 22 | 236,513 | 8,975 | 3,633 | 0.0825 | claude-code | — | 0.0 |
+| stage1__astropy__astropy-14539__F5kHFzo | 1 | 2.1.332 | 28 | 20 | 198,445 | 10,818 | 2,041 | 0.0673 | claude-code | — | 0.0 |
+| stage1__scikit-learn__scikit-lea__tc74RMZ | 1 | 2.1.332 | 17 | 10 | 98,125 | 10,651 | 1,594 | 0.0524 | claude-code | — | 0.0 |
+| stage1__sphinx-doc__sphinx-9591__ru6ugHB | 1 | 2.1.332 | 28 | 20 | 194,264 | 9,958 | 1,809 | 0.0625 | claude-code | — | 0.0 |
+| stage1__sympy__sympy-18698__vPsivYT | 1 | 2.1.332 | 43 | 20 | 203,973 | 10,565 | 2,666 | 0.0735 | claude-code | — | 0.0 |
+| stage1__sphinx-doc__sphinx-9658__h7F9NcE | 1 | 2.1.332 | 14 | 10 | 98,889 | 9,986 | 943 | 0.0443 | claude-code | — | 0.0 |
+| stage1__sympy__sympy-22456__dJtuyDz | 1 | 2.1.332 | 12 | 8 | 70,497 | 7,005 | 694 | 0.0315 | claude-code | — | 0.0 |
+| stage1__sympy__sympy-21847__qWyTzCr | 1 | 2.1.332 | 21 | 18 | 180,127 | 9,716 | 1,792 | 0.0603 | claude-code | — | 0.0 |
+| stage1__matplotlib__matplotlib-2__VnYjqxx | 1 | 2.1.332 | 33 | 18 | 172,831 | 8,516 | 1,872 | 0.0573 | claude-code | — | 0.0 |
+| stage1__matplotlib__matplotlib-2__wWA6zyE | 1 | 2.1.332 | 176 | 28 | 301,950 | 14,947 | 4,908 | 0.1167 | claude-code | — | 0.0 |
+| stage1__astropy__astropy-14539__hS8TzZp | 1 | 2.1.332 | 23 | 18 | 173,579 | 8,361 | 1,655 | 0.0548 | claude-code | — | 0.0 |
+| stage1__scikit-learn__scikit-lea__YzLMvrd | 1 | 2.1.332 | 70 | 26 | 323,984 | 17,200 | 4,974 | 0.1252 | claude-code | — | 0.0 |
+| stage1__sphinx-doc__sphinx-9591__m7BYgRz | 1 | 2.1.332 | 29 | 20 | 191,742 | 8,712 | 1,774 | 0.0587 | claude-code | — | 0.0 |
+| stage1__sphinx-doc__sphinx-9658__kPi3YhL | 1 | 2.1.332 | 11 | 8 | 79,278 | 3,698 | 911 | 0.0263 | claude-code | — | 0.0 |
+| stage1__sympy__sympy-18698__CN4xknH | 1 | 2.1.332 | 54 | 18 | 191,596 | 11,666 | 2,736 | 0.0757 | claude-code | — | 0.0 |
+| stage1__sympy__sympy-21847__JPokELs | 1 | 2.1.332 | 23 | 16 | 160,267 | 9,675 | 1,755 | 0.0578 | claude-code | — | 0.0 |
+| stage1__sympy__sympy-22456__Pza3mVU | 1 | 2.1.332 | 11 | 8 | 70,053 | 6,636 | 749 | 0.0311 | claude-code | — | 0.0 |

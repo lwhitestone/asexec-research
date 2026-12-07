@@ -1,0 +1,15 @@
+{
+ "trial": "stage1__django__django-13933__ww2VsZf",
+ "attempt": 1,
+ "containers": [
+  "a357f5d8c7b5"
+ ],
+ "by": "kill_once.py",
+ "changed": [],
+ "missing": [],
+ "start_file_seen": "2026-12-06T19:38:08.734428+00:00",
+ "kill_status": {
+  "a357f5d8c7b5": 204
+ },
+ "at": "2026-12-06T19:38:08.817294+00:00"
+}

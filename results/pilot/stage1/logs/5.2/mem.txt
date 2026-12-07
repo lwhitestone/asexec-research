@@ -1,0 +1,304 @@
+2026-12-06T20:33:43Z HOST 812MiB
+2026-12-06T20:33:48Z HOST 961MiB
+2026-12-06T20:33:53Z HOST 1221MiB
+2026-12-06T20:33:58Z HOST 1303MiB
+2026-12-06T20:34:03Z stage1__matplotlib__matplotlib-2__qlznueh__env-main-1 10.12MiB / 4GiB
+2026-12-06T20:34:03Z stage1__django__django-15863__3jwfdeb__env-main-1 20.01MiB / 4GiB
+2026-12-06T20:34:03Z stage1__django__django-15851__tjtsem2__env-main-1 13.57MiB / 4GiB
+2026-12-06T20:34:03Z stage1__django__django-13933__ad6xo2y__env-main-1 6.332MiB / 4GiB
+2026-12-06T20:34:03Z HOST 1369MiB
+2026-12-06T20:34:10Z stage1__matplotlib__matplotlib-2__qlznueh__env-main-1 108.6MiB / 4GiB
+2026-12-06T20:34:10Z stage1__django__django-15863__3jwfdeb__env-main-1 107.2MiB / 4GiB
+2026-12-06T20:34:10Z stage1__django__django-15851__tjtsem2__env-main-1 103.8MiB / 4GiB
+2026-12-06T20:34:10Z stage1__django__django-13933__ad6xo2y__env-main-1 102.7MiB / 4GiB
+2026-12-06T20:34:10Z HOST 1651MiB
+2026-12-06T20:34:17Z stage1__matplotlib__matplotlib-2__qlznueh__env-main-1 141.8MiB / 4GiB
+2026-12-06T20:34:17Z stage1__django__django-15863__3jwfdeb__env-main-1 112MiB / 4GiB
+2026-12-06T20:34:17Z stage1__django__django-15851__tjtsem2__env-main-1 162.9MiB / 4GiB
+2026-12-06T20:34:17Z stage1__django__django-13933__ad6xo2y__env-main-1 114.7MiB / 4GiB
+2026-12-06T20:34:17Z HOST 1810MiB
+2026-12-06T20:34:24Z stage1__matplotlib__matplotlib-2__qlznueh__env-main-1 130.9MiB / 4GiB
+2026-12-06T20:34:24Z stage1__django__django-15863__3jwfdeb__env-main-1 159.8MiB / 4GiB
+2026-12-06T20:34:24Z stage1__django__django-15851__tjtsem2__env-main-1 172.5MiB / 4GiB
+2026-12-06T20:34:24Z stage1__django__django-13933__ad6xo2y__env-main-1 147MiB / 4GiB
+2026-12-06T20:34:24Z HOST 1856MiB
+2026-12-06T20:34:31Z stage1__matplotlib__matplotlib-2__qlznueh__env-main-1 96.78MiB / 4GiB
+2026-12-06T20:34:31Z stage1__django__django-15863__3jwfdeb__env-main-1 170.3MiB / 4GiB
+2026-12-06T20:34:31Z stage1__django__django-15851__tjtsem2__env-main-1 184MiB / 4GiB
+2026-12-06T20:34:31Z stage1__django__django-13933__ad6xo2y__env-main-1 162.7MiB / 4GiB
+2026-12-06T20:34:31Z HOST 1884MiB
+2026-12-06T20:34:38Z stage1__matplotlib__matplotlib-2__qlznueh__env-main-1 264.7MiB / 4GiB
+2026-12-06T20:34:38Z stage1__django__django-15863__3jwfdeb__env-main-1 179.1MiB / 4GiB
+2026-12-06T20:34:38Z stage1__django__django-15851__tjtsem2__env-main-1 188MiB / 4GiB
+2026-12-06T20:34:38Z stage1__django__django-13933__ad6xo2y__env-main-1 175.2MiB / 4GiB
+2026-12-06T20:34:38Z HOST 2237MiB
+2026-12-06T20:34:45Z stage1__matplotlib__matplotlib-2__qlznueh__env-main-1 236.3MiB / 4GiB
+2026-12-06T20:34:45Z stage1__django__django-15863__3jwfdeb__env-main-1 189.8MiB / 4GiB
+2026-12-06T20:34:45Z stage1__django__django-15851__tjtsem2__env-main-1 198.2MiB / 4GiB
+2026-12-06T20:34:45Z stage1__django__django-13933__ad6xo2y__env-main-1 179.8MiB / 4GiB
+2026-12-06T20:34:45Z HOST 2106MiB
+2026-12-06T20:34:52Z stage1__matplotlib__matplotlib-2__qlznueh__env-main-1 235MiB / 4GiB
+2026-12-06T20:34:52Z stage1__django__django-15863__3jwfdeb__env-main-1 187.7MiB / 4GiB
+2026-12-06T20:34:52Z stage1__django__django-15851__tjtsem2__env-main-1 208.5MiB / 4GiB
+2026-12-06T20:34:52Z stage1__django__django-13933__ad6xo2y__env-main-1 182.2MiB / 4GiB
+2026-12-06T20:34:52Z HOST 1821MiB
+2026-12-06T20:34:59Z stage1__matplotlib__matplotlib-2__qlznueh__env-main-1 324MiB / 4GiB
+2026-12-06T20:34:59Z stage1__django__django-15863__3jwfdeb__env-main-1 200.2MiB / 4GiB
+2026-12-06T20:34:59Z stage1__django__django-15851__tjtsem2__env-main-1 201.2MiB / 4GiB
+2026-12-06T20:34:59Z stage1__django__django-13933__ad6xo2y__env-main-1 195.2MiB / 4GiB
+2026-12-06T20:34:59Z HOST 1799MiB
+2026-12-06T20:35:06Z stage1__matplotlib__matplotlib-2__qlznueh__env-main-1 453.1MiB / 4GiB
+2026-12-06T20:35:06Z stage1__django__django-15863__3jwfdeb__env-main-1 191.3MiB / 4GiB
+2026-12-06T20:35:06Z stage1__django__django-15851__tjtsem2__env-main-1 262.9MiB / 4GiB
+2026-12-06T20:35:06Z stage1__django__django-13933__ad6xo2y__env-main-1 186.5MiB / 4GiB
+2026-12-06T20:35:06Z HOST 1916MiB
+2026-12-06T20:35:13Z stage1__matplotlib__matplotlib-2__qlznueh__env-main-1 344.9MiB / 4GiB
+2026-12-06T20:35:13Z stage1__django__django-15863__3jwfdeb__env-main-1 254MiB / 4GiB
+2026-12-06T20:35:13Z stage1__django__django-15851__tjtsem2__env-main-1 118.6MiB / 4GiB
+2026-12-06T20:35:13Z stage1__django__django-13933__ad6xo2y__env-main-1 249MiB / 4GiB
+2026-12-06T20:35:13Z HOST 1789MiB
+2026-12-06T20:35:20Z stage1__matplotlib__matplotlib-2__qlznueh__env-main-1 347.2MiB / 4GiB
+2026-12-06T20:35:20Z stage1__django__django-15863__3jwfdeb__env-main-1 194.3MiB / 4GiB
+2026-12-06T20:35:20Z stage1__django__django-15851__tjtsem2__env-main-1 252.7MiB / 4GiB
+2026-12-06T20:35:20Z stage1__django__django-13933__ad6xo2y__env-main-1 189.1MiB / 4GiB
+2026-12-06T20:35:20Z HOST 2069MiB
+2026-12-06T20:35:28Z stage1__matplotlib__matplotlib-2__qlznueh__env-main-1 295.7MiB / 4GiB
+2026-12-06T20:35:28Z stage1__django__django-15863__3jwfdeb__env-main-1 100.8MiB / 4GiB
+2026-12-06T20:35:28Z stage1__django__django-15851__tjtsem2__env-main-1 127.9MiB / 4GiB
+2026-12-06T20:35:28Z stage1__django__django-13933__ad6xo2y__env-main-1 113.3MiB / 4GiB
+2026-12-06T20:35:28Z HOST 1658MiB
+2026-12-06T20:35:35Z stage1__matplotlib__matplotlib-2__qlznueh__env-main-1 278.1MiB / 4GiB
+2026-12-06T20:35:35Z stage1__django__django-15863__3jwfdeb__env-main-1 215MiB / 4GiB
+2026-12-06T20:35:35Z stage1__django__django-15851__tjtsem2__env-main-1 296.9MiB / 4GiB
+2026-12-06T20:35:35Z stage1__django__django-13933__ad6xo2y__env-main-1 205.1MiB / 4GiB
+2026-12-06T20:35:35Z HOST 2214MiB
+2026-12-06T20:35:42Z stage1__matplotlib__matplotlib-2__qlznueh__env-main-1 316.9MiB / 4GiB
+2026-12-06T20:35:42Z stage1__django__django-15863__3jwfdeb__env-main-1 223MiB / 4GiB
+2026-12-06T20:35:42Z stage1__django__django-15851__tjtsem2__env-main-1 318.2MiB / 4GiB
+2026-12-06T20:35:42Z stage1__django__django-13933__ad6xo2y__env-main-1 215.1MiB / 4GiB
+2026-12-06T20:35:42Z HOST 1984MiB
+2026-12-06T20:35:49Z stage1__matplotlib__matplotlib-2__qlznueh__env-main-1 581.3MiB / 4GiB
+2026-12-06T20:35:49Z stage1__django__django-15863__3jwfdeb__env-main-1 257.1MiB / 4GiB
+2026-12-06T20:35:49Z stage1__django__django-15851__tjtsem2__env-main-1 310.1MiB / 4GiB
+2026-12-06T20:35:49Z stage1__django__django-13933__ad6xo2y__env-main-1 251MiB / 4GiB
+2026-12-06T20:35:49Z HOST 2057MiB
+2026-12-06T20:35:56Z stage1__matplotlib__matplotlib-2__qlznueh__env-main-1 375.5MiB / 4GiB
+2026-12-06T20:35:56Z stage1__django__django-15863__3jwfdeb__env-main-1 271.8MiB / 4GiB
+2026-12-06T20:35:56Z stage1__django__django-15851__tjtsem2__env-main-1 316.5MiB / 4GiB
+2026-12-06T20:35:56Z stage1__django__django-13933__ad6xo2y__env-main-1 264.6MiB / 4GiB
+2026-12-06T20:35:56Z HOST 1969MiB
+2026-12-06T20:36:03Z stage1__matplotlib__matplotlib-2__qlznueh__env-main-1 304.2MiB / 4GiB
+2026-12-06T20:36:03Z stage1__django__django-15863__3jwfdeb__env-main-1 292.9MiB / 4GiB
+2026-12-06T20:36:03Z stage1__django__django-15851__tjtsem2__env-main-1 234.9MiB / 4GiB
+2026-12-06T20:36:03Z stage1__django__django-13933__ad6xo2y__env-main-1 264.3MiB / 4GiB
+2026-12-06T20:36:03Z HOST 1759MiB
+2026-12-06T20:36:10Z stage1__matplotlib__matplotlib-2__qlznueh__env-main-1 303.3MiB / 4GiB
+2026-12-06T20:36:10Z stage1__django__django-15863__3jwfdeb__env-main-1 230.9MiB / 4GiB
+2026-12-06T20:36:10Z stage1__django__django-15851__tjtsem2__env-main-1 434.6MiB / 4GiB
+2026-12-06T20:36:10Z stage1__django__django-13933__ad6xo2y__env-main-1 314.7MiB / 4GiB
+2026-12-06T20:36:10Z HOST 1809MiB
+2026-12-06T20:36:17Z stage1__django__django-15863__3jwfdeb__env-main-1 261MiB / 4GiB
+2026-12-06T20:36:17Z stage1__django__django-15851__tjtsem2__env-main-1 237.3MiB / 4GiB
+2026-12-06T20:36:17Z stage1__django__django-13933__ad6xo2y__env-main-1 298.5MiB / 4GiB
+2026-12-06T20:36:17Z stage1__django__django-13933__x5xj4kk__env-main-1 1.383MiB / 4GiB
+2026-12-06T20:36:17Z HOST 1654MiB
+2026-12-06T20:36:25Z stage1__django__django-13933__x5xj4kk__env-main-1 96.31MiB / 4GiB
+2026-12-06T20:36:25Z stage1__django__django-15863__3jwfdeb__env-main-1 197.7MiB / 4GiB
+2026-12-06T20:36:25Z stage1__django__django-13933__ad6xo2y__env-main-1 172.8MiB / 4GiB
+2026-12-06T20:36:25Z HOST 1486MiB
+2026-12-06T20:36:32Z stage1__django__django-15851__hwttplc__env-main-1 38.85MiB / 4GiB
+2026-12-06T20:36:32Z stage1__django__django-13933__x5xj4kk__env-main-1 99.58MiB / 4GiB
+2026-12-06T20:36:32Z stage1__django__django-13933__ad6xo2y__env-main-1 358.4MiB / 4GiB
+2026-12-06T20:36:32Z HOST 1604MiB
+2026-12-06T20:36:42Z stage1__django__django-15863__8hz3oxb__env-main-1 12.26MiB / 4GiB
+2026-12-06T20:36:42Z stage1__django__django-15851__hwttplc__env-main-1 100.8MiB / 4GiB
+2026-12-06T20:36:42Z stage1__django__django-13933__x5xj4kk__env-main-1 155.2MiB / 4GiB
+2026-12-06T20:36:42Z stage1__django__django-13933__ad6xo2y__env-main-1 201.4MiB / 4GiB
+2026-12-06T20:36:42Z HOST 1614MiB
+2026-12-06T20:36:49Z stage1__django__django-15863__8hz3oxb__env-main-1 98.78MiB / 4GiB
+2026-12-06T20:36:49Z stage1__django__django-15851__hwttplc__env-main-1 101.1MiB / 4GiB
+2026-12-06T20:36:49Z stage1__django__django-13933__x5xj4kk__env-main-1 166.3MiB / 4GiB
+2026-12-06T20:36:49Z HOST 1761MiB
+2026-12-06T20:36:56Z stage1__matplotlib__matplotlib-2__5pgwghf__env-main-1 11.39MiB / 4GiB
+2026-12-06T20:36:56Z stage1__django__django-15863__8hz3oxb__env-main-1 100.5MiB / 4GiB
+2026-12-06T20:36:56Z stage1__django__django-15851__hwttplc__env-main-1 114.3MiB / 4GiB
+2026-12-06T20:36:56Z stage1__django__django-13933__x5xj4kk__env-main-1 175.5MiB / 4GiB
+2026-12-06T20:36:56Z HOST 1830MiB
+2026-12-06T20:37:03Z stage1__matplotlib__matplotlib-2__5pgwghf__env-main-1 95.73MiB / 4GiB
+2026-12-06T20:37:03Z stage1__django__django-15863__8hz3oxb__env-main-1 118.4MiB / 4GiB
+2026-12-06T20:37:03Z stage1__django__django-15851__hwttplc__env-main-1 161.9MiB / 4GiB
+2026-12-06T20:37:03Z stage1__django__django-13933__x5xj4kk__env-main-1 187MiB / 4GiB
+2026-12-06T20:37:03Z HOST 1910MiB
+2026-12-06T20:37:10Z stage1__matplotlib__matplotlib-2__5pgwghf__env-main-1 126.2MiB / 4GiB
+2026-12-06T20:37:10Z stage1__django__django-15863__8hz3oxb__env-main-1 160.4MiB / 4GiB
+2026-12-06T20:37:10Z stage1__django__django-15851__hwttplc__env-main-1 173.9MiB / 4GiB
+2026-12-06T20:37:10Z stage1__django__django-13933__x5xj4kk__env-main-1 181.9MiB / 4GiB
+2026-12-06T20:37:10Z HOST 1956MiB
+2026-12-06T20:37:17Z stage1__matplotlib__matplotlib-2__5pgwghf__env-main-1 137.4MiB / 4GiB
+2026-12-06T20:37:17Z stage1__django__django-15863__8hz3oxb__env-main-1 168.5MiB / 4GiB
+2026-12-06T20:37:17Z stage1__django__django-15851__hwttplc__env-main-1 178MiB / 4GiB
+2026-12-06T20:37:17Z stage1__django__django-13933__x5xj4kk__env-main-1 181MiB / 4GiB
+2026-12-06T20:37:17Z HOST 1968MiB
+2026-12-06T20:37:24Z stage1__matplotlib__matplotlib-2__5pgwghf__env-main-1 122.4MiB / 4GiB
+2026-12-06T20:37:24Z stage1__django__django-15863__8hz3oxb__env-main-1 178.3MiB / 4GiB
+2026-12-06T20:37:24Z stage1__django__django-15851__hwttplc__env-main-1 190.1MiB / 4GiB
+2026-12-06T20:37:24Z stage1__django__django-13933__x5xj4kk__env-main-1 244.4MiB / 4GiB
+2026-12-06T20:37:24Z HOST 1922MiB
+2026-12-06T20:37:31Z stage1__matplotlib__matplotlib-2__5pgwghf__env-main-1 45.17MiB / 4GiB
+2026-12-06T20:37:31Z stage1__django__django-15863__8hz3oxb__env-main-1 189.8MiB / 4GiB
+2026-12-06T20:37:31Z stage1__django__django-15851__hwttplc__env-main-1 181.1MiB / 4GiB
+2026-12-06T20:37:31Z stage1__django__django-13933__x5xj4kk__env-main-1 104.9MiB / 4GiB
+2026-12-06T20:37:31Z HOST 1620MiB
+2026-12-06T20:37:38Z stage1__matplotlib__matplotlib-2__5pgwghf__env-main-1 153.1MiB / 4GiB
+2026-12-06T20:37:38Z stage1__django__django-15863__8hz3oxb__env-main-1 191.2MiB / 4GiB
+2026-12-06T20:37:38Z stage1__django__django-15851__hwttplc__env-main-1 181.2MiB / 4GiB
+2026-12-06T20:37:38Z stage1__django__django-13933__x5xj4kk__env-main-1 222.6MiB / 4GiB
+2026-12-06T20:37:38Z HOST 2032MiB
+2026-12-06T20:37:45Z stage1__matplotlib__matplotlib-2__5pgwghf__env-main-1 129.3MiB / 4GiB
+2026-12-06T20:37:45Z stage1__django__django-15863__8hz3oxb__env-main-1 180.5MiB / 4GiB
+2026-12-06T20:37:45Z stage1__django__django-15851__hwttplc__env-main-1 181.2MiB / 4GiB
+2026-12-06T20:37:45Z stage1__django__django-13933__x5xj4kk__env-main-1 211.3MiB / 4GiB
+2026-12-06T20:37:45Z HOST 1818MiB
+2026-12-06T20:37:52Z stage1__matplotlib__matplotlib-2__5pgwghf__env-main-1 150.2MiB / 4GiB
+2026-12-06T20:37:52Z stage1__django__django-15863__8hz3oxb__env-main-1 181MiB / 4GiB
+2026-12-06T20:37:52Z stage1__django__django-15851__hwttplc__env-main-1 243.1MiB / 4GiB
+2026-12-06T20:37:52Z stage1__django__django-13933__x5xj4kk__env-main-1 231MiB / 4GiB
+2026-12-06T20:37:52Z HOST 1826MiB
+2026-12-06T20:37:59Z stage1__matplotlib__matplotlib-2__5pgwghf__env-main-1 206.2MiB / 4GiB
+2026-12-06T20:37:59Z stage1__django__django-15863__8hz3oxb__env-main-1 181.5MiB / 4GiB
+2026-12-06T20:37:59Z stage1__django__django-15851__hwttplc__env-main-1 84.16MiB / 4GiB
+2026-12-06T20:37:59Z stage1__django__django-13933__x5xj4kk__env-main-1 219.1MiB / 4GiB
+2026-12-06T20:37:59Z HOST 1702MiB
+2026-12-06T20:38:06Z stage1__matplotlib__matplotlib-2__5pgwghf__env-main-1 585.9MiB / 4GiB
+2026-12-06T20:38:06Z stage1__django__django-15863__8hz3oxb__env-main-1 89.01MiB / 4GiB
+2026-12-06T20:38:06Z stage1__django__django-15851__hwttplc__env-main-1 286.6MiB / 4GiB
+2026-12-06T20:38:06Z stage1__django__django-13933__x5xj4kk__env-main-1 291.7MiB / 4GiB
+2026-12-06T20:38:06Z HOST 2511MiB
+2026-12-06T20:38:13Z stage1__matplotlib__matplotlib-2__5pgwghf__env-main-1 157.4MiB / 4GiB
+2026-12-06T20:38:13Z stage1__django__django-15863__8hz3oxb__env-main-1 252.1MiB / 4GiB
+2026-12-06T20:38:13Z stage1__django__django-15851__hwttplc__env-main-1 163.8MiB / 4GiB
+2026-12-06T20:38:13Z stage1__django__django-13933__x5xj4kk__env-main-1 301.1MiB / 4GiB
+2026-12-06T20:38:13Z HOST 2221MiB
+2026-12-06T20:38:20Z stage1__matplotlib__matplotlib-2__5pgwghf__env-main-1 61.55MiB / 4GiB
+2026-12-06T20:38:20Z stage1__django__django-15863__8hz3oxb__env-main-1 210.5MiB / 4GiB
+2026-12-06T20:38:20Z stage1__django__django-15851__hwttplc__env-main-1 219MiB / 4GiB
+2026-12-06T20:38:20Z stage1__django__django-13933__x5xj4kk__env-main-1 227.5MiB / 4GiB
+2026-12-06T20:38:20Z HOST 1822MiB
+2026-12-06T20:38:27Z stage1__matplotlib__matplotlib-2__5pgwghf__env-main-1 132.7MiB / 4GiB
+2026-12-06T20:38:27Z stage1__django__django-15863__8hz3oxb__env-main-1 208.3MiB / 4GiB
+2026-12-06T20:38:27Z stage1__django__django-15851__hwttplc__env-main-1 226.1MiB / 4GiB
+2026-12-06T20:38:27Z stage1__django__django-13933__x5xj4kk__env-main-1 228.8MiB / 4GiB
+2026-12-06T20:38:27Z HOST 1911MiB
+2026-12-06T20:38:34Z stage1__matplotlib__matplotlib-2__5pgwghf__env-main-1 142.7MiB / 4GiB
+2026-12-06T20:38:34Z stage1__django__django-15863__8hz3oxb__env-main-1 222.4MiB / 4GiB
+2026-12-06T20:38:34Z stage1__django__django-15851__hwttplc__env-main-1 117.6MiB / 4GiB
+2026-12-06T20:38:34Z stage1__django__django-13933__x5xj4kk__env-main-1 321.6MiB / 4GiB
+2026-12-06T20:38:34Z HOST 2073MiB
+2026-12-06T20:38:41Z stage1__matplotlib__matplotlib-2__5pgwghf__env-main-1 89.81MiB / 4GiB
+2026-12-06T20:38:41Z stage1__django__django-15863__8hz3oxb__env-main-1 226.2MiB / 4GiB
+2026-12-06T20:38:41Z stage1__django__django-15851__hwttplc__env-main-1 271.7MiB / 4GiB
+2026-12-06T20:38:41Z stage1__django__django-13933__x5xj4kk__env-main-1 148.6MiB / 4GiB
+2026-12-06T20:38:41Z HOST 1724MiB
+2026-12-06T20:38:49Z stage1__matplotlib__matplotlib-2__5pgwghf__env-main-1 88.91MiB / 4GiB
+2026-12-06T20:38:49Z stage1__django__django-15863__8hz3oxb__env-main-1 191.1MiB / 4GiB
+2026-12-06T20:38:49Z stage1__django__django-15851__hwttplc__env-main-1 147.9MiB / 4GiB
+2026-12-06T20:38:49Z HOST 1528MiB
+2026-12-06T20:39:01Z stage1__django__django-15863__8hz3oxb__env-main-1 149.6MiB / 4GiB
+2026-12-06T20:39:01Z stage1__django__django-15863__47ygv7c__env-main-1 1.844MiB / 4GiB
+2026-12-06T20:39:01Z stage1__django__django-15851__wsyl2ew__env-main-1 5.766MiB / 4GiB
+2026-12-06T20:39:01Z stage1__django__django-13933__tqttxsx__env-main-1 8.965MiB / 4GiB
+2026-12-06T20:39:01Z HOST 1555MiB
+2026-12-06T20:39:09Z stage1__django__django-13933__tqttxsx__env-main-1 102.1MiB / 4GiB
+2026-12-06T20:39:09Z stage1__django__django-15851__wsyl2ew__env-main-1 96.77MiB / 4GiB
+2026-12-06T20:39:09Z stage1__django__django-15863__47ygv7c__env-main-1 96.56MiB / 4GiB
+2026-12-06T20:39:09Z HOST 1654MiB
+2026-12-06T20:39:17Z stage1__matplotlib__matplotlib-2__samayv3__env-main-1 14.81MiB / 4GiB
+2026-12-06T20:39:17Z stage1__django__django-13933__tqttxsx__env-main-1 132.6MiB / 4GiB
+2026-12-06T20:39:17Z stage1__django__django-15851__wsyl2ew__env-main-1 100.7MiB / 4GiB
+2026-12-06T20:39:17Z stage1__django__django-15863__47ygv7c__env-main-1 100.3MiB / 4GiB
+2026-12-06T20:39:17Z HOST 1723MiB
+2026-12-06T20:39:24Z stage1__matplotlib__matplotlib-2__samayv3__env-main-1 96.26MiB / 4GiB
+2026-12-06T20:39:24Z stage1__django__django-13933__tqttxsx__env-main-1 163.1MiB / 4GiB
+2026-12-06T20:39:24Z stage1__django__django-15851__wsyl2ew__env-main-1 116.3MiB / 4GiB
+2026-12-06T20:39:24Z stage1__django__django-15863__47ygv7c__env-main-1 115MiB / 4GiB
+2026-12-06T20:39:24Z HOST 1951MiB
+2026-12-06T20:39:31Z stage1__matplotlib__matplotlib-2__samayv3__env-main-1 125.4MiB / 4GiB
+2026-12-06T20:39:31Z stage1__django__django-13933__tqttxsx__env-main-1 175.6MiB / 4GiB
+2026-12-06T20:39:31Z stage1__django__django-15851__wsyl2ew__env-main-1 156.9MiB / 4GiB
+2026-12-06T20:39:31Z stage1__django__django-15863__47ygv7c__env-main-1 156.2MiB / 4GiB
+2026-12-06T20:39:31Z HOST 1910MiB
+2026-12-06T20:39:38Z stage1__matplotlib__matplotlib-2__samayv3__env-main-1 137.3MiB / 4GiB
+2026-12-06T20:39:38Z stage1__django__django-13933__tqttxsx__env-main-1 187.3MiB / 4GiB
+2026-12-06T20:39:38Z stage1__django__django-15851__wsyl2ew__env-main-1 169.5MiB / 4GiB
+2026-12-06T20:39:38Z stage1__django__django-15863__47ygv7c__env-main-1 168.1MiB / 4GiB
+2026-12-06T20:39:38Z HOST 1989MiB
+2026-12-06T20:39:45Z stage1__matplotlib__matplotlib-2__samayv3__env-main-1 123.1MiB / 4GiB
+2026-12-06T20:39:45Z stage1__django__django-13933__tqttxsx__env-main-1 181.1MiB / 4GiB
+2026-12-06T20:39:45Z stage1__django__django-15851__wsyl2ew__env-main-1 177.6MiB / 4GiB
+2026-12-06T20:39:45Z stage1__django__django-15863__47ygv7c__env-main-1 177.6MiB / 4GiB
+2026-12-06T20:39:45Z HOST 1890MiB
+2026-12-06T20:39:52Z stage1__matplotlib__matplotlib-2__samayv3__env-main-1 259MiB / 4GiB
+2026-12-06T20:39:52Z stage1__django__django-13933__tqttxsx__env-main-1 181MiB / 4GiB
+2026-12-06T20:39:52Z stage1__django__django-15851__wsyl2ew__env-main-1 188.5MiB / 4GiB
+2026-12-06T20:39:52Z stage1__django__django-15863__47ygv7c__env-main-1 188MiB / 4GiB
+2026-12-06T20:39:52Z HOST 1942MiB
+2026-12-06T20:39:59Z stage1__matplotlib__matplotlib-2__samayv3__env-main-1 154.8MiB / 4GiB
+2026-12-06T20:39:59Z stage1__django__django-13933__tqttxsx__env-main-1 181.5MiB / 4GiB
+2026-12-06T20:39:59Z stage1__django__django-15851__wsyl2ew__env-main-1 189.2MiB / 4GiB
+2026-12-06T20:39:59Z stage1__django__django-15863__47ygv7c__env-main-1 189.4MiB / 4GiB
+2026-12-06T20:39:59Z HOST 1866MiB
+2026-12-06T20:40:06Z stage1__matplotlib__matplotlib-2__samayv3__env-main-1 148.4MiB / 4GiB
+2026-12-06T20:40:06Z stage1__django__django-13933__tqttxsx__env-main-1 244.5MiB / 4GiB
+2026-12-06T20:40:06Z stage1__django__django-15851__wsyl2ew__env-main-1 181.1MiB / 4GiB
+2026-12-06T20:40:06Z stage1__django__django-15863__47ygv7c__env-main-1 181.3MiB / 4GiB
+2026-12-06T20:40:06Z HOST 1880MiB
+2026-12-06T20:40:13Z stage1__matplotlib__matplotlib-2__samayv3__env-main-1 259.1MiB / 4GiB
+2026-12-06T20:40:13Z stage1__django__django-13933__tqttxsx__env-main-1 111.9MiB / 4GiB
+2026-12-06T20:40:13Z stage1__django__django-15851__wsyl2ew__env-main-1 243MiB / 4GiB
+2026-12-06T20:40:13Z stage1__django__django-15863__47ygv7c__env-main-1 181.6MiB / 4GiB
+2026-12-06T20:40:13Z HOST 1910MiB
+2026-12-06T20:40:20Z stage1__matplotlib__matplotlib-2__samayv3__env-main-1 593.5MiB / 4GiB
+2026-12-06T20:40:20Z stage1__django__django-13933__tqttxsx__env-main-1 210MiB / 4GiB
+2026-12-06T20:40:20Z stage1__django__django-15851__wsyl2ew__env-main-1 244.3MiB / 4GiB
+2026-12-06T20:40:20Z stage1__django__django-15863__47ygv7c__env-main-1 183.7MiB / 4GiB
+2026-12-06T20:40:20Z HOST 2398MiB
+2026-12-06T20:40:27Z stage1__matplotlib__matplotlib-2__samayv3__env-main-1 160.3MiB / 4GiB
+2026-12-06T20:40:27Z stage1__django__django-13933__tqttxsx__env-main-1 208.5MiB / 4GiB
+2026-12-06T20:40:27Z stage1__django__django-15851__wsyl2ew__env-main-1 102.1MiB / 4GiB
+2026-12-06T20:40:27Z stage1__django__django-15863__47ygv7c__env-main-1 102.7MiB / 4GiB
+2026-12-06T20:40:27Z HOST 1834MiB
+2026-12-06T20:40:34Z stage1__matplotlib__matplotlib-2__samayv3__env-main-1 252.1MiB / 4GiB
+2026-12-06T20:40:34Z stage1__django__django-13933__tqttxsx__env-main-1 222.7MiB / 4GiB
+2026-12-06T20:40:34Z stage1__django__django-15851__wsyl2ew__env-main-1 205.7MiB / 4GiB
+2026-12-06T20:40:34Z stage1__django__django-15863__47ygv7c__env-main-1 215.9MiB / 4GiB
+2026-12-06T20:40:34Z HOST 2369MiB
+2026-12-06T20:40:41Z stage1__matplotlib__matplotlib-2__samayv3__env-main-1 487.1MiB / 4GiB
+2026-12-06T20:40:41Z stage1__django__django-13933__tqttxsx__env-main-1 245.9MiB / 4GiB
+2026-12-06T20:40:41Z stage1__django__django-15851__wsyl2ew__env-main-1 210.2MiB / 4GiB
+2026-12-06T20:40:41Z stage1__django__django-15863__47ygv7c__env-main-1 220.2MiB / 4GiB
+2026-12-06T20:40:41Z HOST 2492MiB
+2026-12-06T20:40:48Z stage1__matplotlib__matplotlib-2__samayv3__env-main-1 506.9MiB / 4GiB
+2026-12-06T20:40:48Z stage1__django__django-13933__tqttxsx__env-main-1 228.7MiB / 4GiB
+2026-12-06T20:40:48Z stage1__django__django-15851__wsyl2ew__env-main-1 208.2MiB / 4GiB
+2026-12-06T20:40:48Z stage1__django__django-15863__47ygv7c__env-main-1 206.7MiB / 4GiB
+2026-12-06T20:40:48Z HOST 2302MiB
+2026-12-06T20:40:55Z stage1__matplotlib__matplotlib-2__samayv3__env-main-1 100.9MiB / 4GiB
+2026-12-06T20:40:55Z stage1__django__django-13933__tqttxsx__env-main-1 298.3MiB / 4GiB
+2026-12-06T20:40:55Z stage1__django__django-15851__wsyl2ew__env-main-1 219.4MiB / 4GiB
+2026-12-06T20:40:55Z stage1__django__django-15863__47ygv7c__env-main-1 228.9MiB / 4GiB
+2026-12-06T20:40:55Z HOST 1962MiB
+2026-12-06T20:41:02Z stage1__matplotlib__matplotlib-2__samayv3__env-main-1 134.5MiB / 4GiB
+2026-12-06T20:41:02Z stage1__django__django-13933__tqttxsx__env-main-1 148.8MiB / 4GiB
+2026-12-06T20:41:02Z stage1__django__django-15851__wsyl2ew__env-main-1 145.6MiB / 4GiB
+2026-12-06T20:41:02Z stage1__django__django-15863__47ygv7c__env-main-1 227.6MiB / 4GiB
+2026-12-06T20:41:02Z HOST 1938MiB
+2026-12-06T20:41:09Z stage1__matplotlib__matplotlib-2__samayv3__env-main-1 127.8MiB / 4GiB
+2026-12-06T20:41:09Z stage1__django__django-15851__wsyl2ew__env-main-1 148.7MiB / 4GiB
+2026-12-06T20:41:09Z stage1__django__django-15863__47ygv7c__env-main-1 220.3MiB / 4GiB
+2026-12-06T20:41:09Z HOST 1745MiB
+2026-12-06T20:41:21Z stage1__matplotlib__matplotlib-2__samayv3__env-main-1 90.53MiB / 4GiB
+2026-12-06T20:41:21Z stage1__django__django-15863__47ygv7c__env-main-1 149.7MiB / 4GiB
+2026-12-06T20:41:21Z HOST 1390MiB
+2026-12-06T20:41:31Z HOST 1207MiB
+2026-12-06T20:41:36Z HOST 1219MiB
+2026-12-06T20:41:41Z HOST 1202MiB

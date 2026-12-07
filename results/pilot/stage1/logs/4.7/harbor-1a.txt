@@ -1,0 +1,20 @@
+  48/48 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:08:33 0:00:00
+tasks • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━┩
+│     48 │          0 │ 0.000 │  0.000 │
+└────────┴────────────┴───────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │    48 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 8m 33s
+Results written to /home/ubuntu/r/jobs/s1-1a/result.json
+Inspect results by running `harbor view /home/ubuntu/r/jobs`
+Share results by running `harbor upload /home/ubuntu/r/jobs/s1-1a`
+

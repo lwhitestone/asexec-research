@@ -1,0 +1,27 @@
+{
+  "firstStartTime": "2026-12-06T22:11:49.775Z",
+  "firstStartVersion": "2.1.332",
+  "machineID": "1cbe3ca2f334bb5a3d23dcf958c2c3c2248d21c93d19f5337d21ae34433aa15c",
+  "opusProMigrationComplete": true,
+  "seenNotifications": {},
+  "hasResetAutoModeOptInForDefaultOffer": true,
+  "migrationVersion": 15,
+  "userID": "6c06a46b64a2d024fbb30648acd56e16144449ebdffcd1a6f793cbf52aada511",
+  "pluginUsage": {
+    "cc-plugin-agents-md@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1796595109980,
+      "lastUsedNumStartups": 0
+    },
+    "cc-plugin-privacy@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1796595109980,
+      "lastUsedNumStartups": 0
+    },
+    "cc-plugin-plugin-authoring@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1796595109980,
+      "lastUsedNumStartups": 0
+    }
+  }
+}

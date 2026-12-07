@@ -1,0 +1,1648 @@
+2026-12-06T22:09:37Z HOST 814MiB
+2026-12-06T22:09:42Z HOST 930MiB
+2026-12-06T22:09:47Z HOST 1329MiB
+2026-12-06T22:09:52Z HOST 1391MiB
+2026-12-06T22:09:57Z HOST 1370MiB
+2026-12-06T22:10:02Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 10.11MiB / 4GiB
+2026-12-06T22:10:02Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 10.07MiB / 4GiB
+2026-12-06T22:10:02Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 16.82MiB / 4GiB
+2026-12-06T22:10:02Z stage1__astropy__astropy-14539__4zrwune__env-main-1 16.73MiB / 4GiB
+2026-12-06T22:10:02Z HOST 1377MiB
+2026-12-06T22:10:08Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 95.92MiB / 4GiB
+2026-12-06T22:10:08Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 97.12MiB / 4GiB
+2026-12-06T22:10:08Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 106.2MiB / 4GiB
+2026-12-06T22:10:08Z stage1__astropy__astropy-14539__4zrwune__env-main-1 105.2MiB / 4GiB
+2026-12-06T22:10:08Z HOST 1648MiB
+2026-12-06T22:10:15Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 96.4MiB / 4GiB
+2026-12-06T22:10:15Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 134.7MiB / 4GiB
+2026-12-06T22:10:15Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 109.7MiB / 4GiB
+2026-12-06T22:10:15Z stage1__astropy__astropy-14539__4zrwune__env-main-1 110.3MiB / 4GiB
+2026-12-06T22:10:15Z HOST 1697MiB
+2026-12-06T22:10:22Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 96.74MiB / 4GiB
+2026-12-06T22:10:22Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 146.8MiB / 4GiB
+2026-12-06T22:10:22Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 159.7MiB / 4GiB
+2026-12-06T22:10:22Z stage1__astropy__astropy-14539__4zrwune__env-main-1 140MiB / 4GiB
+2026-12-06T22:10:22Z HOST 1754MiB
+2026-12-06T22:10:29Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 119.6MiB / 4GiB
+2026-12-06T22:10:29Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 137.6MiB / 4GiB
+2026-12-06T22:10:29Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 175MiB / 4GiB
+2026-12-06T22:10:29Z stage1__astropy__astropy-14539__4zrwune__env-main-1 173.7MiB / 4GiB
+2026-12-06T22:10:29Z HOST 1866MiB
+2026-12-06T22:10:36Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 129.2MiB / 4GiB
+2026-12-06T22:10:36Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 276.8MiB / 4GiB
+2026-12-06T22:10:36Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 187.5MiB / 4GiB
+2026-12-06T22:10:36Z stage1__astropy__astropy-14539__4zrwune__env-main-1 187MiB / 4GiB
+2026-12-06T22:10:36Z HOST 1915MiB
+2026-12-06T22:10:43Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 134.8MiB / 4GiB
+2026-12-06T22:10:43Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 241.9MiB / 4GiB
+2026-12-06T22:10:43Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 187MiB / 4GiB
+2026-12-06T22:10:43Z stage1__astropy__astropy-14539__4zrwune__env-main-1 187.2MiB / 4GiB
+2026-12-06T22:10:43Z HOST 1889MiB
+2026-12-06T22:10:50Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 137.7MiB / 4GiB
+2026-12-06T22:10:50Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 286.2MiB / 4GiB
+2026-12-06T22:10:50Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 188MiB / 4GiB
+2026-12-06T22:10:50Z stage1__astropy__astropy-14539__4zrwune__env-main-1 187.4MiB / 4GiB
+2026-12-06T22:10:50Z HOST 1819MiB
+2026-12-06T22:10:57Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 124.8MiB / 4GiB
+2026-12-06T22:10:57Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 268.9MiB / 4GiB
+2026-12-06T22:10:57Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 200.6MiB / 4GiB
+2026-12-06T22:10:57Z stage1__astropy__astropy-14539__4zrwune__env-main-1 200.8MiB / 4GiB
+2026-12-06T22:10:57Z HOST 1770MiB
+2026-12-06T22:11:04Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 86.63MiB / 4GiB
+2026-12-06T22:11:04Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 270.9MiB / 4GiB
+2026-12-06T22:11:04Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 194.6MiB / 4GiB
+2026-12-06T22:11:04Z stage1__astropy__astropy-14539__4zrwune__env-main-1 194.3MiB / 4GiB
+2026-12-06T22:11:04Z HOST 1724MiB
+2026-12-06T22:11:12Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 212MiB / 4GiB
+2026-12-06T22:11:12Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 274.2MiB / 4GiB
+2026-12-06T22:11:12Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 195.3MiB / 4GiB
+2026-12-06T22:11:12Z stage1__astropy__astropy-14539__4zrwune__env-main-1 194MiB / 4GiB
+2026-12-06T22:11:12Z HOST 1892MiB
+2026-12-06T22:11:19Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 193.7MiB / 4GiB
+2026-12-06T22:11:19Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 393.8MiB / 4GiB
+2026-12-06T22:11:19Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 195.5MiB / 4GiB
+2026-12-06T22:11:19Z stage1__astropy__astropy-14539__4zrwune__env-main-1 194.8MiB / 4GiB
+2026-12-06T22:11:19Z HOST 1843MiB
+2026-12-06T22:11:26Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 212.9MiB / 4GiB
+2026-12-06T22:11:26Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 523.3MiB / 4GiB
+2026-12-06T22:11:26Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 199.1MiB / 4GiB
+2026-12-06T22:11:26Z stage1__astropy__astropy-14539__4zrwune__env-main-1 197MiB / 4GiB
+2026-12-06T22:11:26Z HOST 1962MiB
+2026-12-06T22:11:33Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 296.1MiB / 4GiB
+2026-12-06T22:11:33Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 537.4MiB / 4GiB
+2026-12-06T22:11:33Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 363.9MiB / 4GiB
+2026-12-06T22:11:33Z stage1__astropy__astropy-14539__4zrwune__env-main-1 194.7MiB / 4GiB
+2026-12-06T22:11:33Z HOST 2389MiB
+2026-12-06T22:11:40Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 337.9MiB / 4GiB
+2026-12-06T22:11:40Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 420.3MiB / 4GiB
+2026-12-06T22:11:40Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 222.6MiB / 4GiB
+2026-12-06T22:11:40Z stage1__astropy__astropy-14539__4zrwune__env-main-1 220.2MiB / 4GiB
+2026-12-06T22:11:40Z HOST 2225MiB
+2026-12-06T22:11:47Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 389.8MiB / 4GiB
+2026-12-06T22:11:47Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 525.6MiB / 4GiB
+2026-12-06T22:11:47Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 207.5MiB / 4GiB
+2026-12-06T22:11:47Z stage1__astropy__astropy-14539__4zrwune__env-main-1 242.8MiB / 4GiB
+2026-12-06T22:11:47Z HOST 2076MiB
+2026-12-06T22:11:54Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 305.8MiB / 4GiB
+2026-12-06T22:11:54Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 534.1MiB / 4GiB
+2026-12-06T22:11:54Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 224.4MiB / 4GiB
+2026-12-06T22:11:54Z stage1__astropy__astropy-14539__4zrwune__env-main-1 259.6MiB / 4GiB
+2026-12-06T22:11:54Z HOST 2033MiB
+2026-12-06T22:12:01Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 206.3MiB / 4GiB
+2026-12-06T22:12:01Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 409.7MiB / 4GiB
+2026-12-06T22:12:01Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 127.7MiB / 4GiB
+2026-12-06T22:12:01Z stage1__astropy__astropy-14539__4zrwune__env-main-1 288.8MiB / 4GiB
+2026-12-06T22:12:01Z HOST 1696MiB
+2026-12-06T22:12:08Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 309.6MiB / 4GiB
+2026-12-06T22:12:08Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 272.3MiB / 4GiB
+2026-12-06T22:12:08Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 317.3MiB / 4GiB
+2026-12-06T22:12:08Z stage1__astropy__astropy-14539__4zrwune__env-main-1 285.5MiB / 4GiB
+2026-12-06T22:12:08Z HOST 1769MiB
+2026-12-06T22:12:15Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 331.7MiB / 4GiB
+2026-12-06T22:12:15Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 346.5MiB / 4GiB
+2026-12-06T22:12:15Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 260.2MiB / 4GiB
+2026-12-06T22:12:15Z stage1__astropy__astropy-14539__4zrwune__env-main-1 269.9MiB / 4GiB
+2026-12-06T22:12:15Z HOST 1686MiB
+2026-12-06T22:12:22Z stage1__matplotlib__matplotlib-2__7uzultl__env-main-1 254.3MiB / 4GiB
+2026-12-06T22:12:22Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 406.2MiB / 4GiB
+2026-12-06T22:12:22Z stage1__scikit-learn__scikit-lea__qy3fntt__env-main-1 260MiB / 4GiB
+2026-12-06T22:12:22Z stage1__astropy__astropy-14539__4zrwune__env-main-1 276.3MiB / 4GiB
+2026-12-06T22:12:22Z HOST 1795MiB
+2026-12-06T22:12:29Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 410.5MiB / 4GiB
+2026-12-06T22:12:29Z stage1__astropy__astropy-14539__4zrwune__env-main-1 284.1MiB / 4GiB
+2026-12-06T22:12:29Z HOST 1594MiB
+2026-12-06T22:12:36Z stage1__sphinx-doc__sphinx-9658__bwctfjq__env-main-1 10.56MiB / 4GiB
+2026-12-06T22:12:36Z stage1__sphinx-doc__sphinx-9591__bmm6w8d__env-main-1 83.49MiB / 4GiB
+2026-12-06T22:12:36Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 401.9MiB / 4GiB
+2026-12-06T22:12:36Z stage1__astropy__astropy-14539__4zrwune__env-main-1 258.5MiB / 4GiB
+2026-12-06T22:12:36Z HOST 1733MiB
+2026-12-06T22:12:43Z stage1__sphinx-doc__sphinx-9658__bwctfjq__env-main-1 97.51MiB / 4GiB
+2026-12-06T22:12:43Z stage1__sphinx-doc__sphinx-9591__bmm6w8d__env-main-1 101.2MiB / 4GiB
+2026-12-06T22:12:43Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 404.6MiB / 4GiB
+2026-12-06T22:12:43Z stage1__astropy__astropy-14539__4zrwune__env-main-1 274.1MiB / 4GiB
+2026-12-06T22:12:43Z HOST 1929MiB
+2026-12-06T22:12:50Z stage1__sphinx-doc__sphinx-9658__bwctfjq__env-main-1 101.1MiB / 4GiB
+2026-12-06T22:12:50Z stage1__sphinx-doc__sphinx-9591__bmm6w8d__env-main-1 142.9MiB / 4GiB
+2026-12-06T22:12:50Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 641.2MiB / 4GiB
+2026-12-06T22:12:50Z stage1__astropy__astropy-14539__4zrwune__env-main-1 292.7MiB / 4GiB
+2026-12-06T22:12:50Z HOST 1971MiB
+2026-12-06T22:12:57Z stage1__sphinx-doc__sphinx-9658__bwctfjq__env-main-1 117.2MiB / 4GiB
+2026-12-06T22:12:57Z stage1__sphinx-doc__sphinx-9591__bmm6w8d__env-main-1 174.2MiB / 4GiB
+2026-12-06T22:12:57Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 446MiB / 4GiB
+2026-12-06T22:12:57Z stage1__astropy__astropy-14539__4zrwune__env-main-1 218MiB / 4GiB
+2026-12-06T22:12:57Z HOST 1930MiB
+2026-12-06T22:13:04Z stage1__sphinx-doc__sphinx-9658__bwctfjq__env-main-1 157.1MiB / 4GiB
+2026-12-06T22:13:04Z stage1__sphinx-doc__sphinx-9591__bmm6w8d__env-main-1 175.3MiB / 4GiB
+2026-12-06T22:13:04Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 427.6MiB / 4GiB
+2026-12-06T22:13:04Z stage1__astropy__astropy-14539__4zrwune__env-main-1 217.8MiB / 4GiB
+2026-12-06T22:13:04Z HOST 1756MiB
+2026-12-06T22:13:11Z stage1__sphinx-doc__sphinx-9658__bwctfjq__env-main-1 162.5MiB / 4GiB
+2026-12-06T22:13:11Z stage1__sphinx-doc__sphinx-9591__bmm6w8d__env-main-1 177MiB / 4GiB
+2026-12-06T22:13:11Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 368.2MiB / 4GiB
+2026-12-06T22:13:11Z HOST 1555MiB
+2026-12-06T22:13:18Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 12.19MiB / 4GiB
+2026-12-06T22:13:18Z stage1__sphinx-doc__sphinx-9658__bwctfjq__env-main-1 176MiB / 4GiB
+2026-12-06T22:13:18Z stage1__sphinx-doc__sphinx-9591__bmm6w8d__env-main-1 189.1MiB / 4GiB
+2026-12-06T22:13:18Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 428.2MiB / 4GiB
+2026-12-06T22:13:18Z HOST 1802MiB
+2026-12-06T22:13:26Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 98.59MiB / 4GiB
+2026-12-06T22:13:26Z stage1__sphinx-doc__sphinx-9658__bwctfjq__env-main-1 187.4MiB / 4GiB
+2026-12-06T22:13:26Z stage1__sphinx-doc__sphinx-9591__bmm6w8d__env-main-1 180.9MiB / 4GiB
+2026-12-06T22:13:26Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 453.6MiB / 4GiB
+2026-12-06T22:13:26Z HOST 1845MiB
+2026-12-06T22:13:33Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 102.3MiB / 4GiB
+2026-12-06T22:13:33Z stage1__sphinx-doc__sphinx-9658__bwctfjq__env-main-1 180.5MiB / 4GiB
+2026-12-06T22:13:33Z stage1__sphinx-doc__sphinx-9591__bmm6w8d__env-main-1 243.6MiB / 4GiB
+2026-12-06T22:13:33Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 434.2MiB / 4GiB
+2026-12-06T22:13:33Z HOST 1799MiB
+2026-12-06T22:13:40Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 148.4MiB / 4GiB
+2026-12-06T22:13:40Z stage1__sphinx-doc__sphinx-9658__bwctfjq__env-main-1 181.6MiB / 4GiB
+2026-12-06T22:13:40Z stage1__sphinx-doc__sphinx-9591__bmm6w8d__env-main-1 92.28MiB / 4GiB
+2026-12-06T22:13:40Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 360.8MiB / 4GiB
+2026-12-06T22:13:40Z HOST 1600MiB
+2026-12-06T22:13:47Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 162.7MiB / 4GiB
+2026-12-06T22:13:47Z stage1__sphinx-doc__sphinx-9658__bwctfjq__env-main-1 183.8MiB / 4GiB
+2026-12-06T22:13:47Z stage1__sphinx-doc__sphinx-9591__bmm6w8d__env-main-1 233.7MiB / 4GiB
+2026-12-06T22:13:47Z stage1__matplotlib__matplotlib-2__3yyr7i6__env-main-1 360.6MiB / 4GiB
+2026-12-06T22:13:47Z HOST 1892MiB
+2026-12-06T22:13:54Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 163.2MiB / 4GiB
+2026-12-06T22:13:54Z stage1__sphinx-doc__sphinx-9658__bwctfjq__env-main-1 184.6MiB / 4GiB
+2026-12-06T22:13:54Z stage1__sphinx-doc__sphinx-9591__bmm6w8d__env-main-1 96.19MiB / 4GiB
+2026-12-06T22:13:54Z HOST 1759MiB
+2026-12-06T22:14:06Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 169.5MiB / 4GiB
+2026-12-06T22:14:06Z stage1__sphinx-doc__sphinx-9658__bwctfjq__env-main-1 102.5MiB / 4GiB
+2026-12-06T22:14:06Z stage1__sphinx-doc__sphinx-9591__bmm6w8d__env-main-1 243.7MiB / 4GiB
+2026-12-06T22:14:06Z HOST 1758MiB
+2026-12-06T22:14:13Z stage1__sympy__sympy-21847__zh2u6kw__env-main-1 11.62MiB / 4GiB
+2026-12-06T22:14:13Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 178.6MiB / 4GiB
+2026-12-06T22:14:13Z stage1__sphinx-doc__sphinx-9658__bwctfjq__env-main-1 222.3MiB / 4GiB
+2026-12-06T22:14:13Z stage1__sphinx-doc__sphinx-9591__bmm6w8d__env-main-1 165.2MiB / 4GiB
+2026-12-06T22:14:13Z HOST 1811MiB
+2026-12-06T22:14:20Z stage1__sympy__sympy-21847__zh2u6kw__env-main-1 100.1MiB / 4GiB
+2026-12-06T22:14:20Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 192.7MiB / 4GiB
+2026-12-06T22:14:20Z stage1__sphinx-doc__sphinx-9658__bwctfjq__env-main-1 208.6MiB / 4GiB
+2026-12-06T22:14:20Z stage1__sphinx-doc__sphinx-9591__bmm6w8d__env-main-1 214.8MiB / 4GiB
+2026-12-06T22:14:20Z HOST 1956MiB
+2026-12-06T22:14:27Z stage1__sympy__sympy-21847__zh2u6kw__env-main-1 156MiB / 4GiB
+2026-12-06T22:14:27Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 187.6MiB / 4GiB
+2026-12-06T22:14:27Z stage1__sphinx-doc__sphinx-9658__bwctfjq__env-main-1 140MiB / 4GiB
+2026-12-06T22:14:27Z stage1__sphinx-doc__sphinx-9591__bmm6w8d__env-main-1 170.6MiB / 4GiB
+2026-12-06T22:14:27Z HOST 1770MiB
+2026-12-06T22:14:34Z stage1__sympy__sympy-21847__zh2u6kw__env-main-1 162.2MiB / 4GiB
+2026-12-06T22:14:34Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 254.1MiB / 4GiB
+2026-12-06T22:14:34Z stage1__sphinx-doc__sphinx-9658__bwctfjq__env-main-1 281.8MiB / 4GiB
+2026-12-06T22:14:34Z stage1__sphinx-doc__sphinx-9591__bmm6w8d__env-main-1 169.8MiB / 4GiB
+2026-12-06T22:14:34Z HOST 1880MiB
+2026-12-06T22:14:41Z stage1__sympy__sympy-21847__zh2u6kw__env-main-1 167MiB / 4GiB
+2026-12-06T22:14:41Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 195.8MiB / 4GiB
+2026-12-06T22:14:41Z stage1__sphinx-doc__sphinx-9658__bwctfjq__env-main-1 147.2MiB / 4GiB
+2026-12-06T22:14:41Z HOST 1640MiB
+2026-12-06T22:14:51Z stage1__sympy__sympy-21847__zh2u6kw__env-main-1 175.5MiB / 4GiB
+2026-12-06T22:14:51Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 126.9MiB / 4GiB
+2026-12-06T22:14:51Z HOST 1508MiB
+2026-12-06T22:14:59Z stage1__sympy__sympy-22456__7hbwxu8__env-main-1 22.75MiB / 4GiB
+2026-12-06T22:14:59Z stage1__sympy__sympy-21847__zh2u6kw__env-main-1 183.8MiB / 4GiB
+2026-12-06T22:14:59Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 259.7MiB / 4GiB
+2026-12-06T22:14:59Z HOST 1719MiB
+2026-12-06T22:15:06Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 10.72MiB / 4GiB
+2026-12-06T22:15:06Z stage1__sympy__sympy-22456__7hbwxu8__env-main-1 110MiB / 4GiB
+2026-12-06T22:15:06Z stage1__sympy__sympy-21847__zh2u6kw__env-main-1 189.6MiB / 4GiB
+2026-12-06T22:15:06Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 222.3MiB / 4GiB
+2026-12-06T22:15:06Z HOST 1814MiB
+2026-12-06T22:15:14Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 98.29MiB / 4GiB
+2026-12-06T22:15:14Z stage1__sympy__sympy-22456__7hbwxu8__env-main-1 155.9MiB / 4GiB
+2026-12-06T22:15:14Z stage1__sympy__sympy-21847__zh2u6kw__env-main-1 191.4MiB / 4GiB
+2026-12-06T22:15:14Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 243.5MiB / 4GiB
+2026-12-06T22:15:14Z HOST 1848MiB
+2026-12-06T22:15:21Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 101.2MiB / 4GiB
+2026-12-06T22:15:21Z stage1__sympy__sympy-22456__7hbwxu8__env-main-1 167.1MiB / 4GiB
+2026-12-06T22:15:21Z stage1__sympy__sympy-21847__zh2u6kw__env-main-1 244.7MiB / 4GiB
+2026-12-06T22:15:21Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 255.1MiB / 4GiB
+2026-12-06T22:15:21Z HOST 1988MiB
+2026-12-06T22:15:28Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 133.2MiB / 4GiB
+2026-12-06T22:15:28Z stage1__sympy__sympy-22456__7hbwxu8__env-main-1 176.6MiB / 4GiB
+2026-12-06T22:15:28Z stage1__sympy__sympy-21847__zh2u6kw__env-main-1 102.7MiB / 4GiB
+2026-12-06T22:15:28Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 325.7MiB / 4GiB
+2026-12-06T22:15:28Z HOST 1843MiB
+2026-12-06T22:15:35Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 156.7MiB / 4GiB
+2026-12-06T22:15:35Z stage1__sympy__sympy-22456__7hbwxu8__env-main-1 186.3MiB / 4GiB
+2026-12-06T22:15:35Z stage1__sympy__sympy-21847__zh2u6kw__env-main-1 225MiB / 4GiB
+2026-12-06T22:15:35Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 380MiB / 4GiB
+2026-12-06T22:15:35Z HOST 2194MiB
+2026-12-06T22:15:42Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 168MiB / 4GiB
+2026-12-06T22:15:42Z stage1__sympy__sympy-22456__7hbwxu8__env-main-1 181.7MiB / 4GiB
+2026-12-06T22:15:42Z stage1__sympy__sympy-21847__zh2u6kw__env-main-1 221MiB / 4GiB
+2026-12-06T22:15:42Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 292.1MiB / 4GiB
+2026-12-06T22:15:42Z HOST 2147MiB
+2026-12-06T22:15:49Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 177.9MiB / 4GiB
+2026-12-06T22:15:49Z stage1__sympy__sympy-22456__7hbwxu8__env-main-1 181.4MiB / 4GiB
+2026-12-06T22:15:49Z stage1__sympy__sympy-21847__zh2u6kw__env-main-1 254MiB / 4GiB
+2026-12-06T22:15:49Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 388.1MiB / 4GiB
+2026-12-06T22:15:49Z HOST 2054MiB
+2026-12-06T22:15:56Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 190.6MiB / 4GiB
+2026-12-06T22:15:56Z stage1__sympy__sympy-22456__7hbwxu8__env-main-1 184.1MiB / 4GiB
+2026-12-06T22:15:56Z stage1__sympy__sympy-21847__zh2u6kw__env-main-1 235.3MiB / 4GiB
+2026-12-06T22:15:56Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 299.2MiB / 4GiB
+2026-12-06T22:15:56Z HOST 1924MiB
+2026-12-06T22:16:03Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 181.5MiB / 4GiB
+2026-12-06T22:16:03Z stage1__sympy__sympy-22456__7hbwxu8__env-main-1 181.6MiB / 4GiB
+2026-12-06T22:16:03Z stage1__sympy__sympy-21847__zh2u6kw__env-main-1 141MiB / 4GiB
+2026-12-06T22:16:03Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 271.3MiB / 4GiB
+2026-12-06T22:16:03Z HOST 1781MiB
+2026-12-06T22:16:10Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 181.6MiB / 4GiB
+2026-12-06T22:16:10Z stage1__sympy__sympy-22456__7hbwxu8__env-main-1 223.6MiB / 4GiB
+2026-12-06T22:16:10Z stage1__sympy__sympy-21847__zh2u6kw__env-main-1 239MiB / 4GiB
+2026-12-06T22:16:10Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 274MiB / 4GiB
+2026-12-06T22:16:10Z HOST 1890MiB
+2026-12-06T22:16:17Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 183.6MiB / 4GiB
+2026-12-06T22:16:17Z stage1__sympy__sympy-22456__7hbwxu8__env-main-1 207.9MiB / 4GiB
+2026-12-06T22:16:17Z stage1__sympy__sympy-21847__zh2u6kw__env-main-1 161MiB / 4GiB
+2026-12-06T22:16:17Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 345.4MiB / 4GiB
+2026-12-06T22:16:17Z HOST 1891MiB
+2026-12-06T22:16:24Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 269.1MiB / 4GiB
+2026-12-06T22:16:24Z stage1__sympy__sympy-22456__7hbwxu8__env-main-1 219.6MiB / 4GiB
+2026-12-06T22:16:24Z stage1__sympy__sympy-21847__zh2u6kw__env-main-1 160.5MiB / 4GiB
+2026-12-06T22:16:24Z stage1__sympy__sympy-18698__ndrrjnc__env-main-1 220.3MiB / 4GiB
+2026-12-06T22:16:24Z HOST 1823MiB
+2026-12-06T22:16:31Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 195.1MiB / 4GiB
+2026-12-06T22:16:31Z stage1__sympy__sympy-22456__7hbwxu8__env-main-1 166.3MiB / 4GiB
+2026-12-06T22:16:31Z HOST 1447MiB
+2026-12-06T22:16:43Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 204.1MiB / 4GiB
+2026-12-06T22:16:43Z stage1__sympy__sympy-22456__7hbwxu8__env-main-1 232.6MiB / 4GiB
+2026-12-06T22:16:43Z HOST 1671MiB
+2026-12-06T22:16:50Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 11.18MiB / 4GiB
+2026-12-06T22:16:50Z stage1__matplotlib__matplotlib-2__qygmmpw__env-main-1 10.57MiB / 4GiB
+2026-12-06T22:16:50Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 259.4MiB / 4GiB
+2026-12-06T22:16:50Z stage1__sympy__sympy-22456__7hbwxu8__env-main-1 163.5MiB / 4GiB
+2026-12-06T22:16:50Z HOST 1655MiB
+2026-12-06T22:16:57Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 124.2MiB / 4GiB
+2026-12-06T22:16:57Z stage1__matplotlib__matplotlib-2__qygmmpw__env-main-1 95.56MiB / 4GiB
+2026-12-06T22:16:57Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 220.9MiB / 4GiB
+2026-12-06T22:16:57Z stage1__sympy__sympy-22456__7hbwxu8__env-main-1 163.1MiB / 4GiB
+2026-12-06T22:16:57Z HOST 1812MiB
+2026-12-06T22:17:04Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 135MiB / 4GiB
+2026-12-06T22:17:04Z stage1__matplotlib__matplotlib-2__qygmmpw__env-main-1 125.9MiB / 4GiB
+2026-12-06T22:17:04Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 205.1MiB / 4GiB
+2026-12-06T22:17:04Z stage1__scikit-learn__scikit-lea__7tys3x7__env-main-1 7.984MiB / 4GiB
+2026-12-06T22:17:04Z HOST 1790MiB
+2026-12-06T22:17:11Z stage1__scikit-learn__scikit-lea__7tys3x7__env-main-1 96.43MiB / 4GiB
+2026-12-06T22:17:11Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 127.4MiB / 4GiB
+2026-12-06T22:17:11Z stage1__matplotlib__matplotlib-2__qygmmpw__env-main-1 137.1MiB / 4GiB
+2026-12-06T22:17:11Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 204MiB / 4GiB
+2026-12-06T22:17:11Z HOST 1862MiB
+2026-12-06T22:17:18Z stage1__scikit-learn__scikit-lea__7tys3x7__env-main-1 101.2MiB / 4GiB
+2026-12-06T22:17:18Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 184.6MiB / 4GiB
+2026-12-06T22:17:18Z stage1__matplotlib__matplotlib-2__qygmmpw__env-main-1 35.68MiB / 4GiB
+2026-12-06T22:17:18Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 194.3MiB / 4GiB
+2026-12-06T22:17:18Z HOST 1813MiB
+2026-12-06T22:17:25Z stage1__scikit-learn__scikit-lea__7tys3x7__env-main-1 108.7MiB / 4GiB
+2026-12-06T22:17:25Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 111.4MiB / 4GiB
+2026-12-06T22:17:25Z stage1__matplotlib__matplotlib-2__qygmmpw__env-main-1 209.7MiB / 4GiB
+2026-12-06T22:17:25Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 284.8MiB / 4GiB
+2026-12-06T22:17:25Z HOST 2182MiB
+2026-12-06T22:17:32Z stage1__scikit-learn__scikit-lea__7tys3x7__env-main-1 113.9MiB / 4GiB
+2026-12-06T22:17:32Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 142.2MiB / 4GiB
+2026-12-06T22:17:32Z stage1__matplotlib__matplotlib-2__qygmmpw__env-main-1 111.9MiB / 4GiB
+2026-12-06T22:17:32Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 202.8MiB / 4GiB
+2026-12-06T22:17:32Z HOST 1974MiB
+2026-12-06T22:17:39Z stage1__scikit-learn__scikit-lea__7tys3x7__env-main-1 162.7MiB / 4GiB
+2026-12-06T22:17:39Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 159.6MiB / 4GiB
+2026-12-06T22:17:39Z stage1__matplotlib__matplotlib-2__qygmmpw__env-main-1 159.1MiB / 4GiB
+2026-12-06T22:17:39Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 242.3MiB / 4GiB
+2026-12-06T22:17:39Z HOST 2110MiB
+2026-12-06T22:17:46Z stage1__scikit-learn__scikit-lea__7tys3x7__env-main-1 176.9MiB / 4GiB
+2026-12-06T22:17:46Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 229.4MiB / 4GiB
+2026-12-06T22:17:46Z stage1__matplotlib__matplotlib-2__qygmmpw__env-main-1 220.7MiB / 4GiB
+2026-12-06T22:17:46Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 228.3MiB / 4GiB
+2026-12-06T22:17:46Z HOST 2169MiB
+2026-12-06T22:17:53Z stage1__scikit-learn__scikit-lea__7tys3x7__env-main-1 191.4MiB / 4GiB
+2026-12-06T22:17:53Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 280.6MiB / 4GiB
+2026-12-06T22:17:53Z stage1__matplotlib__matplotlib-2__qygmmpw__env-main-1 160.8MiB / 4GiB
+2026-12-06T22:17:53Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 142.3MiB / 4GiB
+2026-12-06T22:17:53Z HOST 1926MiB
+2026-12-06T22:18:00Z stage1__scikit-learn__scikit-lea__7tys3x7__env-main-1 182MiB / 4GiB
+2026-12-06T22:18:00Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 306.8MiB / 4GiB
+2026-12-06T22:18:00Z stage1__matplotlib__matplotlib-2__qygmmpw__env-main-1 162.2MiB / 4GiB
+2026-12-06T22:18:00Z stage1__astropy__astropy-14539__sfqe7dx__env-main-1 142.2MiB / 4GiB
+2026-12-06T22:18:00Z HOST 1790MiB
+2026-12-06T22:18:07Z stage1__sphinx-doc__sphinx-9591__fcaafhb__env-main-1 5.438MiB / 4GiB
+2026-12-06T22:18:07Z stage1__scikit-learn__scikit-lea__7tys3x7__env-main-1 185.3MiB / 4GiB
+2026-12-06T22:18:07Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 254.5MiB / 4GiB
+2026-12-06T22:18:07Z stage1__matplotlib__matplotlib-2__qygmmpw__env-main-1 154.9MiB / 4GiB
+2026-12-06T22:18:07Z HOST 1912MiB
+2026-12-06T22:18:15Z stage1__sphinx-doc__sphinx-9591__fcaafhb__env-main-1 102.3MiB / 4GiB
+2026-12-06T22:18:15Z stage1__scikit-learn__scikit-lea__7tys3x7__env-main-1 298.9MiB / 4GiB
+2026-12-06T22:18:15Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 291.2MiB / 4GiB
+2026-12-06T22:18:15Z stage1__matplotlib__matplotlib-2__qygmmpw__env-main-1 145.5MiB / 4GiB
+2026-12-06T22:18:15Z HOST 2199MiB
+2026-12-06T22:18:22Z stage1__sphinx-doc__sphinx-9591__fcaafhb__env-main-1 108.9MiB / 4GiB
+2026-12-06T22:18:22Z stage1__scikit-learn__scikit-lea__7tys3x7__env-main-1 218.4MiB / 4GiB
+2026-12-06T22:18:22Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 207.6MiB / 4GiB
+2026-12-06T22:18:22Z stage1__matplotlib__matplotlib-2__qygmmpw__env-main-1 169.8MiB / 4GiB
+2026-12-06T22:18:22Z HOST 2101MiB
+2026-12-06T22:18:29Z stage1__sphinx-doc__sphinx-9591__fcaafhb__env-main-1 157.7MiB / 4GiB
+2026-12-06T22:18:29Z stage1__scikit-learn__scikit-lea__7tys3x7__env-main-1 204.1MiB / 4GiB
+2026-12-06T22:18:29Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 161.2MiB / 4GiB
+2026-12-06T22:18:29Z stage1__matplotlib__matplotlib-2__qygmmpw__env-main-1 88.84MiB / 4GiB
+2026-12-06T22:18:29Z HOST 1829MiB
+2026-12-06T22:18:36Z stage1__sphinx-doc__sphinx-9591__fcaafhb__env-main-1 173.9MiB / 4GiB
+2026-12-06T22:18:36Z stage1__scikit-learn__scikit-lea__7tys3x7__env-main-1 208.9MiB / 4GiB
+2026-12-06T22:18:36Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 117.6MiB / 4GiB
+2026-12-06T22:18:36Z stage1__matplotlib__matplotlib-2__qygmmpw__env-main-1 88.44MiB / 4GiB
+2026-12-06T22:18:36Z HOST 1864MiB
+2026-12-06T22:18:43Z stage1__sphinx-doc__sphinx-9591__fcaafhb__env-main-1 177MiB / 4GiB
+2026-12-06T22:18:43Z stage1__scikit-learn__scikit-lea__7tys3x7__env-main-1 199.4MiB / 4GiB
+2026-12-06T22:18:43Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 97.84MiB / 4GiB
+2026-12-06T22:18:43Z HOST 1801MiB
+2026-12-06T22:18:50Z stage1__sphinx-doc__sphinx-9658__mxf8qhp__env-main-1 11.32MiB / 4GiB
+2026-12-06T22:18:50Z stage1__sphinx-doc__sphinx-9591__fcaafhb__env-main-1 180.9MiB / 4GiB
+2026-12-06T22:18:50Z stage1__scikit-learn__scikit-lea__7tys3x7__env-main-1 304.7MiB / 4GiB
+2026-12-06T22:18:50Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 154.5MiB / 4GiB
+2026-12-06T22:18:50Z HOST 1983MiB
+2026-12-06T22:18:57Z stage1__sphinx-doc__sphinx-9658__mxf8qhp__env-main-1 96.74MiB / 4GiB
+2026-12-06T22:18:57Z stage1__sphinx-doc__sphinx-9591__fcaafhb__env-main-1 181.6MiB / 4GiB
+2026-12-06T22:18:57Z stage1__scikit-learn__scikit-lea__7tys3x7__env-main-1 140.9MiB / 4GiB
+2026-12-06T22:18:57Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 175.7MiB / 4GiB
+2026-12-06T22:18:57Z HOST 1808MiB
+2026-12-06T22:19:04Z stage1__sphinx-doc__sphinx-9658__mxf8qhp__env-main-1 100.4MiB / 4GiB
+2026-12-06T22:19:04Z stage1__sphinx-doc__sphinx-9591__fcaafhb__env-main-1 183.4MiB / 4GiB
+2026-12-06T22:19:04Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 132.8MiB / 4GiB
+2026-12-06T22:19:04Z HOST 1615MiB
+2026-12-06T22:19:11Z stage1__sympy__sympy-18698__mjrnk4m__env-main-1 11.89MiB / 4GiB
+2026-12-06T22:19:11Z stage1__sphinx-doc__sphinx-9658__mxf8qhp__env-main-1 118MiB / 4GiB
+2026-12-06T22:19:11Z stage1__sphinx-doc__sphinx-9591__fcaafhb__env-main-1 317MiB / 4GiB
+2026-12-06T22:19:11Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 178.3MiB / 4GiB
+2026-12-06T22:19:11Z HOST 2104MiB
+2026-12-06T22:19:18Z stage1__sympy__sympy-18698__mjrnk4m__env-main-1 98.77MiB / 4GiB
+2026-12-06T22:19:18Z stage1__sphinx-doc__sphinx-9658__mxf8qhp__env-main-1 156MiB / 4GiB
+2026-12-06T22:19:18Z stage1__sphinx-doc__sphinx-9591__fcaafhb__env-main-1 195.8MiB / 4GiB
+2026-12-06T22:19:18Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 137.2MiB / 4GiB
+2026-12-06T22:19:18Z HOST 1991MiB
+2026-12-06T22:19:25Z stage1__sympy__sympy-18698__mjrnk4m__env-main-1 135.3MiB / 4GiB
+2026-12-06T22:19:25Z stage1__sphinx-doc__sphinx-9658__mxf8qhp__env-main-1 178.8MiB / 4GiB
+2026-12-06T22:19:25Z stage1__sphinx-doc__sphinx-9591__fcaafhb__env-main-1 213.1MiB / 4GiB
+2026-12-06T22:19:25Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 422.6MiB / 4GiB
+2026-12-06T22:19:25Z HOST 2406MiB
+2026-12-06T22:19:32Z stage1__sympy__sympy-18698__mjrnk4m__env-main-1 162.8MiB / 4GiB
+2026-12-06T22:19:32Z stage1__sphinx-doc__sphinx-9658__mxf8qhp__env-main-1 177.4MiB / 4GiB
+2026-12-06T22:19:32Z stage1__sphinx-doc__sphinx-9591__fcaafhb__env-main-1 213.4MiB / 4GiB
+2026-12-06T22:19:32Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 177.9MiB / 4GiB
+2026-12-06T22:19:32Z HOST 2365MiB
+2026-12-06T22:19:39Z stage1__sympy__sympy-18698__mjrnk4m__env-main-1 175.1MiB / 4GiB
+2026-12-06T22:19:39Z stage1__sphinx-doc__sphinx-9658__mxf8qhp__env-main-1 180.4MiB / 4GiB
+2026-12-06T22:19:39Z stage1__sphinx-doc__sphinx-9591__fcaafhb__env-main-1 219.3MiB / 4GiB
+2026-12-06T22:19:39Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 162.7MiB / 4GiB
+2026-12-06T22:19:39Z HOST 2211MiB
+2026-12-06T22:19:46Z stage1__sympy__sympy-18698__mjrnk4m__env-main-1 189.4MiB / 4GiB
+2026-12-06T22:19:46Z stage1__sphinx-doc__sphinx-9658__mxf8qhp__env-main-1 181.7MiB / 4GiB
+2026-12-06T22:19:46Z stage1__sphinx-doc__sphinx-9591__fcaafhb__env-main-1 223.9MiB / 4GiB
+2026-12-06T22:19:46Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 163.8MiB / 4GiB
+2026-12-06T22:19:46Z HOST 1873MiB
+2026-12-06T22:19:53Z stage1__sympy__sympy-18698__mjrnk4m__env-main-1 181.9MiB / 4GiB
+2026-12-06T22:19:53Z stage1__sphinx-doc__sphinx-9658__mxf8qhp__env-main-1 183.9MiB / 4GiB
+2026-12-06T22:19:53Z stage1__sphinx-doc__sphinx-9591__fcaafhb__env-main-1 206.9MiB / 4GiB
+2026-12-06T22:19:53Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 185.1MiB / 4GiB
+2026-12-06T22:19:53Z HOST 1773MiB
+2026-12-06T22:20:00Z stage1__sympy__sympy-18698__mjrnk4m__env-main-1 243.7MiB / 4GiB
+2026-12-06T22:20:00Z stage1__sphinx-doc__sphinx-9658__mxf8qhp__env-main-1 102.9MiB / 4GiB
+2026-12-06T22:20:00Z stage1__sphinx-doc__sphinx-9591__fcaafhb__env-main-1 349.3MiB / 4GiB
+2026-12-06T22:20:00Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 122.5MiB / 4GiB
+2026-12-06T22:20:00Z HOST 1919MiB
+2026-12-06T22:20:07Z stage1__sympy__sympy-18698__mjrnk4m__env-main-1 183.5MiB / 4GiB
+2026-12-06T22:20:07Z stage1__sphinx-doc__sphinx-9658__mxf8qhp__env-main-1 208.5MiB / 4GiB
+2026-12-06T22:20:07Z stage1__sphinx-doc__sphinx-9591__fcaafhb__env-main-1 144.1MiB / 4GiB
+2026-12-06T22:20:07Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 270.5MiB / 4GiB
+2026-12-06T22:20:07Z HOST 1948MiB
+2026-12-06T22:20:14Z stage1__sympy__sympy-18698__mjrnk4m__env-main-1 199MiB / 4GiB
+2026-12-06T22:20:14Z stage1__sphinx-doc__sphinx-9658__mxf8qhp__env-main-1 202.5MiB / 4GiB
+2026-12-06T22:20:14Z stage1__matplotlib__matplotlib-2__x2qoc6f__env-main-1 91.08MiB / 4GiB
+2026-12-06T22:20:14Z HOST 1734MiB
+2026-12-06T22:20:26Z stage1__sympy__sympy-18698__mjrnk4m__env-main-1 231MiB / 4GiB
+2026-12-06T22:20:26Z stage1__sphinx-doc__sphinx-9658__mxf8qhp__env-main-1 224.5MiB / 4GiB
+2026-12-06T22:20:26Z HOST 1593MiB
+2026-12-06T22:20:34Z stage1__sympy__sympy-22456__yzxdskw__env-main-1 15.34MiB / 4GiB
+2026-12-06T22:20:34Z stage1__sympy__sympy-21847__4fc6g7u__env-main-1 11.38MiB / 4GiB
+2026-12-06T22:20:34Z stage1__sympy__sympy-18698__mjrnk4m__env-main-1 204MiB / 4GiB
+2026-12-06T22:20:34Z stage1__sphinx-doc__sphinx-9658__mxf8qhp__env-main-1 140.6MiB / 4GiB
+2026-12-06T22:20:34Z HOST 1702MiB
+2026-12-06T22:20:41Z stage1__sympy__sympy-22456__yzxdskw__env-main-1 97.49MiB / 4GiB
+2026-12-06T22:20:41Z stage1__sympy__sympy-21847__4fc6g7u__env-main-1 96.38MiB / 4GiB
+2026-12-06T22:20:41Z stage1__sympy__sympy-18698__mjrnk4m__env-main-1 140MiB / 4GiB
+2026-12-06T22:20:41Z stage1__sphinx-doc__sphinx-9658__mxf8qhp__env-main-1 140.6MiB / 4GiB
+2026-12-06T22:20:41Z HOST 1722MiB
+2026-12-06T22:20:48Z stage1__astropy__astropy-14539__yggk55p__env-main-1 11.71MiB / 4GiB
+2026-12-06T22:20:48Z stage1__sympy__sympy-22456__yzxdskw__env-main-1 100.8MiB / 4GiB
+2026-12-06T22:20:48Z stage1__sympy__sympy-21847__4fc6g7u__env-main-1 101.4MiB / 4GiB
+2026-12-06T22:20:48Z stage1__sympy__sympy-18698__mjrnk4m__env-main-1 207.2MiB / 4GiB
+2026-12-06T22:20:48Z HOST 1717MiB
+2026-12-06T22:20:55Z stage1__astropy__astropy-14539__yggk55p__env-main-1 101.2MiB / 4GiB
+2026-12-06T22:20:55Z stage1__sympy__sympy-22456__yzxdskw__env-main-1 143MiB / 4GiB
+2026-12-06T22:20:55Z stage1__sympy__sympy-21847__4fc6g7u__env-main-1 157.5MiB / 4GiB
+2026-12-06T22:20:55Z stage1__sympy__sympy-18698__mjrnk4m__env-main-1 206.7MiB / 4GiB
+2026-12-06T22:20:55Z HOST 1826MiB
+2026-12-06T22:21:02Z stage1__astropy__astropy-14539__yggk55p__env-main-1 137.6MiB / 4GiB
+2026-12-06T22:21:02Z stage1__sympy__sympy-22456__yzxdskw__env-main-1 161.8MiB / 4GiB
+2026-12-06T22:21:02Z stage1__sympy__sympy-21847__4fc6g7u__env-main-1 167.6MiB / 4GiB
+2026-12-06T22:21:02Z stage1__sympy__sympy-18698__mjrnk4m__env-main-1 141.3MiB / 4GiB
+2026-12-06T22:21:02Z HOST 1963MiB
+2026-12-06T22:21:09Z stage1__astropy__astropy-14539__yggk55p__env-main-1 157.1MiB / 4GiB
+2026-12-06T22:21:09Z stage1__sympy__sympy-22456__yzxdskw__env-main-1 169.9MiB / 4GiB
+2026-12-06T22:21:09Z stage1__sympy__sympy-21847__4fc6g7u__env-main-1 175.7MiB / 4GiB
+2026-12-06T22:21:09Z stage1__sympy__sympy-18698__mjrnk4m__env-main-1 140.8MiB / 4GiB
+2026-12-06T22:21:09Z HOST 1871MiB
+2026-12-06T22:21:16Z stage1__astropy__astropy-14539__yggk55p__env-main-1 161.8MiB / 4GiB
+2026-12-06T22:21:16Z stage1__sympy__sympy-22456__yzxdskw__env-main-1 174.4MiB / 4GiB
+2026-12-06T22:21:16Z stage1__sympy__sympy-21847__4fc6g7u__env-main-1 176.9MiB / 4GiB
+2026-12-06T22:21:16Z HOST 1693MiB
+2026-12-06T22:21:26Z stage1__astropy__astropy-14539__yggk55p__env-main-1 168.5MiB / 4GiB
+2026-12-06T22:21:26Z stage1__sympy__sympy-22456__yzxdskw__env-main-1 177.3MiB / 4GiB
+2026-12-06T22:21:26Z stage1__sympy__sympy-21847__4fc6g7u__env-main-1 187.6MiB / 4GiB
+2026-12-06T22:21:26Z HOST 1748MiB
+2026-12-06T22:21:33Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 11.62MiB / 4GiB
+2026-12-06T22:21:33Z stage1__astropy__astropy-14539__yggk55p__env-main-1 177.2MiB / 4GiB
+2026-12-06T22:21:33Z stage1__sympy__sympy-22456__yzxdskw__env-main-1 189.6MiB / 4GiB
+2026-12-06T22:21:33Z stage1__sympy__sympy-21847__4fc6g7u__env-main-1 181.4MiB / 4GiB
+2026-12-06T22:21:33Z HOST 1791MiB
+2026-12-06T22:21:40Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 96.11MiB / 4GiB
+2026-12-06T22:21:40Z stage1__astropy__astropy-14539__yggk55p__env-main-1 190.3MiB / 4GiB
+2026-12-06T22:21:40Z stage1__sympy__sympy-22456__yzxdskw__env-main-1 180.9MiB / 4GiB
+2026-12-06T22:21:40Z stage1__sympy__sympy-21847__4fc6g7u__env-main-1 181.1MiB / 4GiB
+2026-12-06T22:21:40Z HOST 1804MiB
+2026-12-06T22:21:48Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 95.72MiB / 4GiB
+2026-12-06T22:21:48Z stage1__astropy__astropy-14539__yggk55p__env-main-1 181.3MiB / 4GiB
+2026-12-06T22:21:48Z stage1__sympy__sympy-22456__yzxdskw__env-main-1 243.3MiB / 4GiB
+2026-12-06T22:21:48Z stage1__sympy__sympy-21847__4fc6g7u__env-main-1 244.4MiB / 4GiB
+2026-12-06T22:21:48Z HOST 1805MiB
+2026-12-06T22:21:55Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 96.21MiB / 4GiB
+2026-12-06T22:21:55Z stage1__astropy__astropy-14539__yggk55p__env-main-1 242.6MiB / 4GiB
+2026-12-06T22:21:55Z stage1__sympy__sympy-22456__yzxdskw__env-main-1 184.2MiB / 4GiB
+2026-12-06T22:21:55Z stage1__sympy__sympy-21847__4fc6g7u__env-main-1 103.3MiB / 4GiB
+2026-12-06T22:21:55Z HOST 1719MiB
+2026-12-06T22:22:02Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 122.5MiB / 4GiB
+2026-12-06T22:22:02Z stage1__astropy__astropy-14539__yggk55p__env-main-1 183.4MiB / 4GiB
+2026-12-06T22:22:02Z stage1__sympy__sympy-22456__yzxdskw__env-main-1 175.3MiB / 4GiB
+2026-12-06T22:22:02Z stage1__sympy__sympy-21847__4fc6g7u__env-main-1 226.6MiB / 4GiB
+2026-12-06T22:22:02Z HOST 1953MiB
+2026-12-06T22:22:09Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 122.4MiB / 4GiB
+2026-12-06T22:22:09Z stage1__astropy__astropy-14539__yggk55p__env-main-1 183.4MiB / 4GiB
+2026-12-06T22:22:09Z stage1__sympy__sympy-22456__yzxdskw__env-main-1 210.6MiB / 4GiB
+2026-12-06T22:22:09Z stage1__sympy__sympy-21847__4fc6g7u__env-main-1 242.7MiB / 4GiB
+2026-12-06T22:22:09Z HOST 1873MiB
+2026-12-06T22:22:16Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 124.9MiB / 4GiB
+2026-12-06T22:22:16Z stage1__astropy__astropy-14539__yggk55p__env-main-1 88.42MiB / 4GiB
+2026-12-06T22:22:16Z stage1__sympy__sympy-22456__yzxdskw__env-main-1 224.9MiB / 4GiB
+2026-12-06T22:22:16Z stage1__sympy__sympy-21847__4fc6g7u__env-main-1 195.3MiB / 4GiB
+2026-12-06T22:22:16Z HOST 1769MiB
+2026-12-06T22:22:23Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 137.6MiB / 4GiB
+2026-12-06T22:22:23Z stage1__astropy__astropy-14539__yggk55p__env-main-1 209.7MiB / 4GiB
+2026-12-06T22:22:23Z stage1__sympy__sympy-22456__yzxdskw__env-main-1 204MiB / 4GiB
+2026-12-06T22:22:23Z stage1__sympy__sympy-21847__4fc6g7u__env-main-1 251.3MiB / 4GiB
+2026-12-06T22:22:23Z HOST 2056MiB
+2026-12-06T22:22:30Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 122.5MiB / 4GiB
+2026-12-06T22:22:30Z stage1__astropy__astropy-14539__yggk55p__env-main-1 190.8MiB / 4GiB
+2026-12-06T22:22:30Z stage1__sympy__sympy-22456__yzxdskw__env-main-1 140.5MiB / 4GiB
+2026-12-06T22:22:30Z stage1__sympy__sympy-21847__4fc6g7u__env-main-1 214.8MiB / 4GiB
+2026-12-06T22:22:30Z HOST 1924MiB
+2026-12-06T22:22:37Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 45.24MiB / 4GiB
+2026-12-06T22:22:37Z stage1__astropy__astropy-14539__yggk55p__env-main-1 203.3MiB / 4GiB
+2026-12-06T22:22:37Z stage1__sympy__sympy-22456__yzxdskw__env-main-1 319.4MiB / 4GiB
+2026-12-06T22:22:37Z stage1__sympy__sympy-21847__4fc6g7u__env-main-1 141.8MiB / 4GiB
+2026-12-06T22:22:37Z HOST 1906MiB
+2026-12-06T22:22:44Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 154.5MiB / 4GiB
+2026-12-06T22:22:44Z stage1__astropy__astropy-14539__yggk55p__env-main-1 262MiB / 4GiB
+2026-12-06T22:22:44Z stage1__sympy__sympy-22456__yzxdskw__env-main-1 140.8MiB / 4GiB
+2026-12-06T22:22:44Z stage1__sympy__sympy-21847__4fc6g7u__env-main-1 145.5MiB / 4GiB
+2026-12-06T22:22:44Z HOST 2006MiB
+2026-12-06T22:22:52Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 146.1MiB / 4GiB
+2026-12-06T22:22:52Z stage1__astropy__astropy-14539__yggk55p__env-main-1 220.3MiB / 4GiB
+2026-12-06T22:22:52Z stage1__sympy__sympy-21847__4fc6g7u__env-main-1 144.3MiB / 4GiB
+2026-12-06T22:22:52Z HOST 1607MiB
+2026-12-06T22:23:00Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 157.3MiB / 4GiB
+2026-12-06T22:23:00Z stage1__astropy__astropy-14539__yggk55p__env-main-1 101.6MiB / 4GiB
+2026-12-06T22:23:00Z stage1__scikit-learn__scikit-lea__uqqtn2s__env-main-1 7.379MiB / 4GiB
+2026-12-06T22:23:00Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 4.16MiB / 4GiB
+2026-12-06T22:23:00Z HOST 1739MiB
+2026-12-06T22:23:08Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 95.32MiB / 4GiB
+2026-12-06T22:23:08Z stage1__scikit-learn__scikit-lea__uqqtn2s__env-main-1 96.91MiB / 4GiB
+2026-12-06T22:23:08Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 245MiB / 4GiB
+2026-12-06T22:23:08Z stage1__astropy__astropy-14539__yggk55p__env-main-1 201.8MiB / 4GiB
+2026-12-06T22:23:08Z HOST 1862MiB
+2026-12-06T22:23:15Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 125.2MiB / 4GiB
+2026-12-06T22:23:15Z stage1__scikit-learn__scikit-lea__uqqtn2s__env-main-1 101.6MiB / 4GiB
+2026-12-06T22:23:15Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 162.2MiB / 4GiB
+2026-12-06T22:23:15Z stage1__astropy__astropy-14539__yggk55p__env-main-1 204MiB / 4GiB
+2026-12-06T22:23:15Z HOST 1909MiB
+2026-12-06T22:23:22Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 138MiB / 4GiB
+2026-12-06T22:23:22Z stage1__scikit-learn__scikit-lea__uqqtn2s__env-main-1 155MiB / 4GiB
+2026-12-06T22:23:22Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 163.7MiB / 4GiB
+2026-12-06T22:23:22Z stage1__astropy__astropy-14539__yggk55p__env-main-1 258.1MiB / 4GiB
+2026-12-06T22:23:22Z HOST 1937MiB
+2026-12-06T22:23:29Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 29.39MiB / 4GiB
+2026-12-06T22:23:29Z stage1__scikit-learn__scikit-lea__uqqtn2s__env-main-1 174.5MiB / 4GiB
+2026-12-06T22:23:29Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 145.3MiB / 4GiB
+2026-12-06T22:23:29Z stage1__astropy__astropy-14539__yggk55p__env-main-1 206.2MiB / 4GiB
+2026-12-06T22:23:29Z HOST 1872MiB
+2026-12-06T22:23:37Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 247.4MiB / 4GiB
+2026-12-06T22:23:37Z stage1__scikit-learn__scikit-lea__uqqtn2s__env-main-1 177.2MiB / 4GiB
+2026-12-06T22:23:37Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 161.1MiB / 4GiB
+2026-12-06T22:23:37Z stage1__astropy__astropy-14539__yggk55p__env-main-1 205.5MiB / 4GiB
+2026-12-06T22:23:37Z HOST 2138MiB
+2026-12-06T22:23:44Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 148.6MiB / 4GiB
+2026-12-06T22:23:44Z stage1__scikit-learn__scikit-lea__uqqtn2s__env-main-1 177.9MiB / 4GiB
+2026-12-06T22:23:44Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 166.8MiB / 4GiB
+2026-12-06T22:23:44Z stage1__astropy__astropy-14539__yggk55p__env-main-1 143.4MiB / 4GiB
+2026-12-06T22:23:44Z HOST 1937MiB
+2026-12-06T22:23:51Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 148.3MiB / 4GiB
+2026-12-06T22:23:51Z stage1__scikit-learn__scikit-lea__uqqtn2s__env-main-1 190.8MiB / 4GiB
+2026-12-06T22:23:51Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 89.19MiB / 4GiB
+2026-12-06T22:23:51Z stage1__astropy__astropy-14539__yggk55p__env-main-1 268.2MiB / 4GiB
+2026-12-06T22:23:51Z HOST 1945MiB
+2026-12-06T22:23:58Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 156.7MiB / 4GiB
+2026-12-06T22:23:58Z stage1__scikit-learn__scikit-lea__uqqtn2s__env-main-1 181.6MiB / 4GiB
+2026-12-06T22:23:58Z stage1__matplotlib__matplotlib-2__cncbkij__env-main-1 88.84MiB / 4GiB
+2026-12-06T22:23:58Z stage1__astropy__astropy-14539__yggk55p__env-main-1 142.6MiB / 4GiB
+2026-12-06T22:23:58Z HOST 1633MiB
+2026-12-06T22:24:05Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 188.7MiB / 4GiB
+2026-12-06T22:24:05Z stage1__scikit-learn__scikit-lea__uqqtn2s__env-main-1 243MiB / 4GiB
+2026-12-06T22:24:05Z HOST 1590MiB
+2026-12-06T22:24:12Z stage1__sphinx-doc__sphinx-9658__jkelyc7__env-main-1 15.77MiB / 4GiB
+2026-12-06T22:24:12Z stage1__sphinx-doc__sphinx-9591__w7vosdx__env-main-1 12.3MiB / 4GiB
+2026-12-06T22:24:12Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 279.4MiB / 4GiB
+2026-12-06T22:24:12Z stage1__scikit-learn__scikit-lea__uqqtn2s__env-main-1 90.25MiB / 4GiB
+2026-12-06T22:24:12Z HOST 1730MiB
+2026-12-06T22:24:19Z stage1__sphinx-doc__sphinx-9658__jkelyc7__env-main-1 99.18MiB / 4GiB
+2026-12-06T22:24:19Z stage1__sphinx-doc__sphinx-9591__w7vosdx__env-main-1 101.3MiB / 4GiB
+2026-12-06T22:24:19Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 296.9MiB / 4GiB
+2026-12-06T22:24:19Z stage1__scikit-learn__scikit-lea__uqqtn2s__env-main-1 220.3MiB / 4GiB
+2026-12-06T22:24:19Z HOST 2155MiB
+2026-12-06T22:24:26Z stage1__sphinx-doc__sphinx-9658__jkelyc7__env-main-1 101.2MiB / 4GiB
+2026-12-06T22:24:26Z stage1__sphinx-doc__sphinx-9591__w7vosdx__env-main-1 156.3MiB / 4GiB
+2026-12-06T22:24:26Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 324.8MiB / 4GiB
+2026-12-06T22:24:26Z stage1__scikit-learn__scikit-lea__uqqtn2s__env-main-1 202.6MiB / 4GiB
+2026-12-06T22:24:26Z HOST 2120MiB
+2026-12-06T22:24:33Z stage1__sphinx-doc__sphinx-9658__jkelyc7__env-main-1 155.6MiB / 4GiB
+2026-12-06T22:24:33Z stage1__sphinx-doc__sphinx-9591__w7vosdx__env-main-1 167.6MiB / 4GiB
+2026-12-06T22:24:33Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 326MiB / 4GiB
+2026-12-06T22:24:33Z stage1__scikit-learn__scikit-lea__uqqtn2s__env-main-1 204MiB / 4GiB
+2026-12-06T22:24:33Z HOST 2183MiB
+2026-12-06T22:24:40Z stage1__sphinx-doc__sphinx-9658__jkelyc7__env-main-1 163.1MiB / 4GiB
+2026-12-06T22:24:40Z stage1__sphinx-doc__sphinx-9591__w7vosdx__env-main-1 177MiB / 4GiB
+2026-12-06T22:24:40Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 165.4MiB / 4GiB
+2026-12-06T22:24:40Z stage1__scikit-learn__scikit-lea__uqqtn2s__env-main-1 105.7MiB / 4GiB
+2026-12-06T22:24:40Z HOST 1995MiB
+2026-12-06T22:24:47Z stage1__sphinx-doc__sphinx-9658__jkelyc7__env-main-1 175.5MiB / 4GiB
+2026-12-06T22:24:47Z stage1__sphinx-doc__sphinx-9591__w7vosdx__env-main-1 188.9MiB / 4GiB
+2026-12-06T22:24:47Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 166.6MiB / 4GiB
+2026-12-06T22:24:47Z stage1__scikit-learn__scikit-lea__uqqtn2s__env-main-1 213.5MiB / 4GiB
+2026-12-06T22:24:47Z HOST 1968MiB
+2026-12-06T22:24:54Z stage1__sphinx-doc__sphinx-9658__jkelyc7__env-main-1 189.4MiB / 4GiB
+2026-12-06T22:24:54Z stage1__sphinx-doc__sphinx-9591__w7vosdx__env-main-1 181.2MiB / 4GiB
+2026-12-06T22:24:54Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 282.9MiB / 4GiB
+2026-12-06T22:24:54Z stage1__scikit-learn__scikit-lea__uqqtn2s__env-main-1 141.1MiB / 4GiB
+2026-12-06T22:24:54Z HOST 1938MiB
+2026-12-06T22:25:01Z stage1__sphinx-doc__sphinx-9658__jkelyc7__env-main-1 180.9MiB / 4GiB
+2026-12-06T22:25:01Z stage1__sphinx-doc__sphinx-9591__w7vosdx__env-main-1 242.8MiB / 4GiB
+2026-12-06T22:25:01Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 298.4MiB / 4GiB
+2026-12-06T22:25:01Z stage1__scikit-learn__scikit-lea__uqqtn2s__env-main-1 140.2MiB / 4GiB
+2026-12-06T22:25:01Z HOST 1898MiB
+2026-12-06T22:25:08Z stage1__sphinx-doc__sphinx-9658__jkelyc7__env-main-1 187.2MiB / 4GiB
+2026-12-06T22:25:08Z stage1__sphinx-doc__sphinx-9591__w7vosdx__env-main-1 183.6MiB / 4GiB
+2026-12-06T22:25:08Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 307.6MiB / 4GiB
+2026-12-06T22:25:08Z HOST 1912MiB
+2026-12-06T22:25:15Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 81.96MiB / 4GiB
+2026-12-06T22:25:15Z stage1__sphinx-doc__sphinx-9658__jkelyc7__env-main-1 184.1MiB / 4GiB
+2026-12-06T22:25:15Z stage1__sphinx-doc__sphinx-9591__w7vosdx__env-main-1 181.8MiB / 4GiB
+2026-12-06T22:25:15Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 311.2MiB / 4GiB
+2026-12-06T22:25:15Z HOST 1966MiB
+2026-12-06T22:25:22Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 97.82MiB / 4GiB
+2026-12-06T22:25:22Z stage1__sphinx-doc__sphinx-9658__jkelyc7__env-main-1 317.7MiB / 4GiB
+2026-12-06T22:25:22Z stage1__sphinx-doc__sphinx-9591__w7vosdx__env-main-1 212.3MiB / 4GiB
+2026-12-06T22:25:22Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 254.8MiB / 4GiB
+2026-12-06T22:25:22Z HOST 2222MiB
+2026-12-06T22:25:29Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 100.8MiB / 4GiB
+2026-12-06T22:25:29Z stage1__sphinx-doc__sphinx-9658__jkelyc7__env-main-1 215.3MiB / 4GiB
+2026-12-06T22:25:29Z stage1__sphinx-doc__sphinx-9591__w7vosdx__env-main-1 204.3MiB / 4GiB
+2026-12-06T22:25:29Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 289.8MiB / 4GiB
+2026-12-06T22:25:29Z HOST 2184MiB
+2026-12-06T22:25:37Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 155.2MiB / 4GiB
+2026-12-06T22:25:37Z stage1__sphinx-doc__sphinx-9658__jkelyc7__env-main-1 200.5MiB / 4GiB
+2026-12-06T22:25:37Z stage1__sphinx-doc__sphinx-9591__w7vosdx__env-main-1 257.4MiB / 4GiB
+2026-12-06T22:25:37Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 330.3MiB / 4GiB
+2026-12-06T22:25:37Z HOST 2182MiB
+2026-12-06T22:25:44Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 167.8MiB / 4GiB
+2026-12-06T22:25:44Z stage1__sphinx-doc__sphinx-9658__jkelyc7__env-main-1 211.5MiB / 4GiB
+2026-12-06T22:25:44Z stage1__sphinx-doc__sphinx-9591__w7vosdx__env-main-1 218.3MiB / 4GiB
+2026-12-06T22:25:44Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 332.2MiB / 4GiB
+2026-12-06T22:25:44Z HOST 2284MiB
+2026-12-06T22:25:51Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 177.3MiB / 4GiB
+2026-12-06T22:25:51Z stage1__sphinx-doc__sphinx-9658__jkelyc7__env-main-1 212MiB / 4GiB
+2026-12-06T22:25:51Z stage1__sphinx-doc__sphinx-9591__w7vosdx__env-main-1 115.3MiB / 4GiB
+2026-12-06T22:25:51Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 338.3MiB / 4GiB
+2026-12-06T22:25:51Z HOST 1830MiB
+2026-12-06T22:25:58Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 190.8MiB / 4GiB
+2026-12-06T22:25:58Z stage1__sphinx-doc__sphinx-9658__jkelyc7__env-main-1 141.4MiB / 4GiB
+2026-12-06T22:25:58Z stage1__sphinx-doc__sphinx-9591__w7vosdx__env-main-1 223.9MiB / 4GiB
+2026-12-06T22:25:58Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 171.1MiB / 4GiB
+2026-12-06T22:25:58Z HOST 1831MiB
+2026-12-06T22:26:05Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 181.7MiB / 4GiB
+2026-12-06T22:26:05Z stage1__sphinx-doc__sphinx-9658__jkelyc7__env-main-1 141MiB / 4GiB
+2026-12-06T22:26:05Z stage1__sphinx-doc__sphinx-9591__w7vosdx__env-main-1 143.1MiB / 4GiB
+2026-12-06T22:26:05Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 173.6MiB / 4GiB
+2026-12-06T22:26:05Z HOST 1667MiB
+2026-12-06T22:26:12Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 181.4MiB / 4GiB
+2026-12-06T22:26:12Z stage1__sphinx-doc__sphinx-9591__w7vosdx__env-main-1 142MiB / 4GiB
+2026-12-06T22:26:12Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 171.4MiB / 4GiB
+2026-12-06T22:26:12Z HOST 1661MiB
+2026-12-06T22:26:19Z stage1__sympy__sympy-21847__km5djzm__env-main-1 11.99MiB / 4GiB
+2026-12-06T22:26:19Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 90.33MiB / 4GiB
+2026-12-06T22:26:19Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 218.8MiB / 4GiB
+2026-12-06T22:26:19Z stage1__sympy__sympy-22456__cybbger__env-main-1 6.926MiB / 4GiB
+2026-12-06T22:26:19Z HOST 1779MiB
+2026-12-06T22:26:26Z stage1__sympy__sympy-22456__cybbger__env-main-1 96.64MiB / 4GiB
+2026-12-06T22:26:26Z stage1__sympy__sympy-21847__km5djzm__env-main-1 99.77MiB / 4GiB
+2026-12-06T22:26:26Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 209.7MiB / 4GiB
+2026-12-06T22:26:26Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 185.8MiB / 4GiB
+2026-12-06T22:26:26Z HOST 2191MiB
+2026-12-06T22:26:33Z stage1__sympy__sympy-22456__cybbger__env-main-1 100MiB / 4GiB
+2026-12-06T22:26:33Z stage1__sympy__sympy-21847__km5djzm__env-main-1 99.6MiB / 4GiB
+2026-12-06T22:26:33Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 204.8MiB / 4GiB
+2026-12-06T22:26:33Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 153.4MiB / 4GiB
+2026-12-06T22:26:33Z HOST 1982MiB
+2026-12-06T22:26:40Z stage1__sympy__sympy-22456__cybbger__env-main-1 114.4MiB / 4GiB
+2026-12-06T22:26:40Z stage1__sympy__sympy-21847__km5djzm__env-main-1 101.2MiB / 4GiB
+2026-12-06T22:26:40Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 202.2MiB / 4GiB
+2026-12-06T22:26:40Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 149.5MiB / 4GiB
+2026-12-06T22:26:40Z HOST 2007MiB
+2026-12-06T22:26:47Z stage1__sympy__sympy-22456__cybbger__env-main-1 162.8MiB / 4GiB
+2026-12-06T22:26:47Z stage1__sympy__sympy-21847__km5djzm__env-main-1 100.9MiB / 4GiB
+2026-12-06T22:26:47Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 255.1MiB / 4GiB
+2026-12-06T22:26:47Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 151.8MiB / 4GiB
+2026-12-06T22:26:47Z HOST 2114MiB
+2026-12-06T22:26:54Z stage1__sympy__sympy-22456__cybbger__env-main-1 178.1MiB / 4GiB
+2026-12-06T22:26:54Z stage1__sympy__sympy-21847__km5djzm__env-main-1 101.8MiB / 4GiB
+2026-12-06T22:26:54Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 307MiB / 4GiB
+2026-12-06T22:26:54Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 437.1MiB / 4GiB
+2026-12-06T22:26:54Z HOST 2305MiB
+2026-12-06T22:27:01Z stage1__sympy__sympy-22456__cybbger__env-main-1 189.6MiB / 4GiB
+2026-12-06T22:27:01Z stage1__sympy__sympy-21847__km5djzm__env-main-1 150.7MiB / 4GiB
+2026-12-06T22:27:01Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 223.9MiB / 4GiB
+2026-12-06T22:27:01Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 161.8MiB / 4GiB
+2026-12-06T22:27:01Z HOST 2007MiB
+2026-12-06T22:27:08Z stage1__sympy__sympy-22456__cybbger__env-main-1 180.6MiB / 4GiB
+2026-12-06T22:27:08Z stage1__sympy__sympy-21847__km5djzm__env-main-1 174.5MiB / 4GiB
+2026-12-06T22:27:08Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 309.7MiB / 4GiB
+2026-12-06T22:27:08Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 102MiB / 4GiB
+2026-12-06T22:27:08Z HOST 2145MiB
+2026-12-06T22:27:15Z stage1__sympy__sympy-22456__cybbger__env-main-1 244.1MiB / 4GiB
+2026-12-06T22:27:15Z stage1__sympy__sympy-21847__km5djzm__env-main-1 176.2MiB / 4GiB
+2026-12-06T22:27:15Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 219MiB / 4GiB
+2026-12-06T22:27:15Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 160.3MiB / 4GiB
+2026-12-06T22:27:15Z HOST 2081MiB
+2026-12-06T22:27:22Z stage1__sympy__sympy-22456__cybbger__env-main-1 111MiB / 4GiB
+2026-12-06T22:27:22Z stage1__sympy__sympy-21847__km5djzm__env-main-1 189.7MiB / 4GiB
+2026-12-06T22:27:22Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 191.8MiB / 4GiB
+2026-12-06T22:27:22Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 185.4MiB / 4GiB
+2026-12-06T22:27:22Z HOST 1715MiB
+2026-12-06T22:27:29Z stage1__sympy__sympy-22456__cybbger__env-main-1 216.5MiB / 4GiB
+2026-12-06T22:27:29Z stage1__sympy__sympy-21847__km5djzm__env-main-1 181MiB / 4GiB
+2026-12-06T22:27:29Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 193.7MiB / 4GiB
+2026-12-06T22:27:29Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 135.8MiB / 4GiB
+2026-12-06T22:27:29Z HOST 1918MiB
+2026-12-06T22:27:37Z stage1__sympy__sympy-22456__cybbger__env-main-1 192.4MiB / 4GiB
+2026-12-06T22:27:37Z stage1__sympy__sympy-21847__km5djzm__env-main-1 181.1MiB / 4GiB
+2026-12-06T22:27:37Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 224.6MiB / 4GiB
+2026-12-06T22:27:37Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 253.7MiB / 4GiB
+2026-12-06T22:27:37Z HOST 1931MiB
+2026-12-06T22:27:44Z stage1__sympy__sympy-22456__cybbger__env-main-1 209.5MiB / 4GiB
+2026-12-06T22:27:44Z stage1__sympy__sympy-21847__km5djzm__env-main-1 183.4MiB / 4GiB
+2026-12-06T22:27:44Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 141.4MiB / 4GiB
+2026-12-06T22:27:44Z stage1__matplotlib__matplotlib-2__zhnfx4t__env-main-1 91.59MiB / 4GiB
+2026-12-06T22:27:44Z HOST 1742MiB
+2026-12-06T22:27:51Z stage1__sympy__sympy-22456__cybbger__env-main-1 209.4MiB / 4GiB
+2026-12-06T22:27:51Z stage1__sympy__sympy-21847__km5djzm__env-main-1 102.4MiB / 4GiB
+2026-12-06T22:27:51Z stage1__sympy__sympy-18698__eaeuv3m__env-main-1 140.4MiB / 4GiB
+2026-12-06T22:27:51Z HOST 1547MiB
+2026-12-06T22:28:11Z stage1__sympy__sympy-21847__km5djzm__env-main-1 202.2MiB / 4GiB
+2026-12-06T22:28:11Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 7.84MiB / 4GiB
+2026-12-06T22:28:11Z stage1__matplotlib__matplotlib-2__gcprhba__env-main-1 6.238MiB / 4GiB
+2026-12-06T22:28:11Z HOST 1564MiB
+2026-12-06T22:28:20Z stage1__matplotlib__matplotlib-2__gcprhba__env-main-1 95.09MiB / 4GiB
+2026-12-06T22:28:20Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 96.16MiB / 4GiB
+2026-12-06T22:28:20Z stage1__sympy__sympy-21847__km5djzm__env-main-1 213.6MiB / 4GiB
+2026-12-06T22:28:20Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 7.027MiB / 4GiB
+2026-12-06T22:28:20Z HOST 1803MiB
+2026-12-06T22:28:27Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 95.15MiB / 4GiB
+2026-12-06T22:28:27Z stage1__matplotlib__matplotlib-2__gcprhba__env-main-1 126.2MiB / 4GiB
+2026-12-06T22:28:27Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 100.4MiB / 4GiB
+2026-12-06T22:28:27Z stage1__sympy__sympy-21847__km5djzm__env-main-1 128.3MiB / 4GiB
+2026-12-06T22:28:27Z HOST 1863MiB
+2026-12-06T22:28:34Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 125.3MiB / 4GiB
+2026-12-06T22:28:34Z stage1__matplotlib__matplotlib-2__gcprhba__env-main-1 121.4MiB / 4GiB
+2026-12-06T22:28:34Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 101.8MiB / 4GiB
+2026-12-06T22:28:34Z stage1__sympy__sympy-21847__km5djzm__env-main-1 339.5MiB / 4GiB
+2026-12-06T22:28:34Z HOST 1964MiB
+2026-12-06T22:28:41Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 135.6MiB / 4GiB
+2026-12-06T22:28:41Z stage1__matplotlib__matplotlib-2__gcprhba__env-main-1 44.73MiB / 4GiB
+2026-12-06T22:28:41Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 154.6MiB / 4GiB
+2026-12-06T22:28:41Z stage1__sympy__sympy-21847__km5djzm__env-main-1 140.9MiB / 4GiB
+2026-12-06T22:28:41Z HOST 1638MiB
+2026-12-06T22:28:48Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 137.7MiB / 4GiB
+2026-12-06T22:28:48Z stage1__matplotlib__matplotlib-2__gcprhba__env-main-1 190.7MiB / 4GiB
+2026-12-06T22:28:48Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 161.4MiB / 4GiB
+2026-12-06T22:28:48Z HOST 1705MiB
+2026-12-06T22:29:04Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 34.12MiB / 4GiB
+2026-12-06T22:29:04Z stage1__matplotlib__matplotlib-2__gcprhba__env-main-1 145.1MiB / 4GiB
+2026-12-06T22:29:04Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 172.4MiB / 4GiB
+2026-12-06T22:29:04Z stage1__scikit-learn__scikit-lea__tc74rmz__env-main-1 5.445MiB / 4GiB
+2026-12-06T22:29:04Z HOST 1728MiB
+2026-12-06T22:29:11Z stage1__scikit-learn__scikit-lea__tc74rmz__env-main-1 92.98MiB / 4GiB
+2026-12-06T22:29:11Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 185.1MiB / 4GiB
+2026-12-06T22:29:11Z stage1__matplotlib__matplotlib-2__gcprhba__env-main-1 210.9MiB / 4GiB
+2026-12-06T22:29:11Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 184.3MiB / 4GiB
+2026-12-06T22:29:11Z HOST 2041MiB
+2026-12-06T22:29:18Z stage1__scikit-learn__scikit-lea__tc74rmz__env-main-1 98.73MiB / 4GiB
+2026-12-06T22:29:18Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 154.1MiB / 4GiB
+2026-12-06T22:29:18Z stage1__matplotlib__matplotlib-2__gcprhba__env-main-1 242.8MiB / 4GiB
+2026-12-06T22:29:18Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 180.9MiB / 4GiB
+2026-12-06T22:29:18Z HOST 2059MiB
+2026-12-06T22:29:25Z stage1__scikit-learn__scikit-lea__tc74rmz__env-main-1 115.2MiB / 4GiB
+2026-12-06T22:29:25Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 147.6MiB / 4GiB
+2026-12-06T22:29:25Z stage1__matplotlib__matplotlib-2__gcprhba__env-main-1 256.3MiB / 4GiB
+2026-12-06T22:29:25Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 181.4MiB / 4GiB
+2026-12-06T22:29:25Z HOST 2006MiB
+2026-12-06T22:29:32Z stage1__scikit-learn__scikit-lea__tc74rmz__env-main-1 155.9MiB / 4GiB
+2026-12-06T22:29:32Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 199.2MiB / 4GiB
+2026-12-06T22:29:32Z stage1__matplotlib__matplotlib-2__gcprhba__env-main-1 160.4MiB / 4GiB
+2026-12-06T22:29:32Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 183.3MiB / 4GiB
+2026-12-06T22:29:32Z HOST 1780MiB
+2026-12-06T22:29:39Z stage1__scikit-learn__scikit-lea__tc74rmz__env-main-1 174.1MiB / 4GiB
+2026-12-06T22:29:39Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 283MiB / 4GiB
+2026-12-06T22:29:39Z stage1__matplotlib__matplotlib-2__gcprhba__env-main-1 167.6MiB / 4GiB
+2026-12-06T22:29:39Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 265.1MiB / 4GiB
+2026-12-06T22:29:39Z HOST 2430MiB
+2026-12-06T22:29:46Z stage1__scikit-learn__scikit-lea__tc74rmz__env-main-1 173.9MiB / 4GiB
+2026-12-06T22:29:46Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 285.1MiB / 4GiB
+2026-12-06T22:29:46Z stage1__matplotlib__matplotlib-2__gcprhba__env-main-1 145MiB / 4GiB
+2026-12-06T22:29:46Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 251.5MiB / 4GiB
+2026-12-06T22:29:46Z HOST 2258MiB
+2026-12-06T22:29:53Z stage1__scikit-learn__scikit-lea__tc74rmz__env-main-1 187.5MiB / 4GiB
+2026-12-06T22:29:53Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 283.7MiB / 4GiB
+2026-12-06T22:29:53Z stage1__matplotlib__matplotlib-2__gcprhba__env-main-1 159.1MiB / 4GiB
+2026-12-06T22:29:53Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 200.9MiB / 4GiB
+2026-12-06T22:29:53Z HOST 1988MiB
+2026-12-06T22:30:00Z stage1__scikit-learn__scikit-lea__tc74rmz__env-main-1 181.4MiB / 4GiB
+2026-12-06T22:30:00Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 284.1MiB / 4GiB
+2026-12-06T22:30:00Z stage1__matplotlib__matplotlib-2__gcprhba__env-main-1 88.89MiB / 4GiB
+2026-12-06T22:30:00Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 215.2MiB / 4GiB
+2026-12-06T22:30:00Z HOST 1917MiB
+2026-12-06T22:30:07Z stage1__scikit-learn__scikit-lea__tc74rmz__env-main-1 243MiB / 4GiB
+2026-12-06T22:30:07Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 285.6MiB / 4GiB
+2026-12-06T22:30:07Z stage1__matplotlib__matplotlib-2__gcprhba__env-main-1 88.53MiB / 4GiB
+2026-12-06T22:30:07Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 219.2MiB / 4GiB
+2026-12-06T22:30:07Z HOST 1951MiB
+2026-12-06T22:30:14Z stage1__scikit-learn__scikit-lea__tc74rmz__env-main-1 187.3MiB / 4GiB
+2026-12-06T22:30:14Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 163.4MiB / 4GiB
+2026-12-06T22:30:14Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 220.6MiB / 4GiB
+2026-12-06T22:30:14Z HOST 1679MiB
+2026-12-06T22:30:21Z stage1__sphinx-doc__sphinx-9591__ru6ughb__env-main-1 10.75MiB / 4GiB
+2026-12-06T22:30:21Z stage1__scikit-learn__scikit-lea__tc74rmz__env-main-1 181.6MiB / 4GiB
+2026-12-06T22:30:21Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 165.8MiB / 4GiB
+2026-12-06T22:30:21Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 217.2MiB / 4GiB
+2026-12-06T22:30:21Z HOST 1847MiB
+2026-12-06T22:30:28Z stage1__sphinx-doc__sphinx-9591__ru6ughb__env-main-1 110.1MiB / 4GiB
+2026-12-06T22:30:28Z stage1__scikit-learn__scikit-lea__tc74rmz__env-main-1 229.4MiB / 4GiB
+2026-12-06T22:30:28Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 115.5MiB / 4GiB
+2026-12-06T22:30:28Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 172.3MiB / 4GiB
+2026-12-06T22:30:28Z HOST 2072MiB
+2026-12-06T22:30:35Z stage1__sphinx-doc__sphinx-9591__ru6ughb__env-main-1 141.2MiB / 4GiB
+2026-12-06T22:30:35Z stage1__scikit-learn__scikit-lea__tc74rmz__env-main-1 205.4MiB / 4GiB
+2026-12-06T22:30:35Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 92.66MiB / 4GiB
+2026-12-06T22:30:35Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 225.1MiB / 4GiB
+2026-12-06T22:30:35Z HOST 2054MiB
+2026-12-06T22:30:42Z stage1__sphinx-doc__sphinx-9591__ru6ughb__env-main-1 166.9MiB / 4GiB
+2026-12-06T22:30:42Z stage1__scikit-learn__scikit-lea__tc74rmz__env-main-1 213.8MiB / 4GiB
+2026-12-06T22:30:42Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 143.8MiB / 4GiB
+2026-12-06T22:30:42Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 282.9MiB / 4GiB
+2026-12-06T22:30:42Z HOST 2208MiB
+2026-12-06T22:30:49Z stage1__sphinx-doc__sphinx-9591__ru6ughb__env-main-1 177.7MiB / 4GiB
+2026-12-06T22:30:49Z stage1__scikit-learn__scikit-lea__tc74rmz__env-main-1 161.4MiB / 4GiB
+2026-12-06T22:30:49Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 152.6MiB / 4GiB
+2026-12-06T22:30:49Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 209.4MiB / 4GiB
+2026-12-06T22:30:49Z HOST 2024MiB
+2026-12-06T22:30:56Z stage1__sphinx-doc__sphinx-9591__ru6ughb__env-main-1 181.4MiB / 4GiB
+2026-12-06T22:30:56Z stage1__scikit-learn__scikit-lea__tc74rmz__env-main-1 290.9MiB / 4GiB
+2026-12-06T22:30:56Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 247.6MiB / 4GiB
+2026-12-06T22:30:56Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 143.8MiB / 4GiB
+2026-12-06T22:30:56Z HOST 2046MiB
+2026-12-06T22:31:03Z stage1__sphinx-doc__sphinx-9591__ru6ughb__env-main-1 182MiB / 4GiB
+2026-12-06T22:31:03Z stage1__scikit-learn__scikit-lea__tc74rmz__env-main-1 141.1MiB / 4GiB
+2026-12-06T22:31:03Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 144.5MiB / 4GiB
+2026-12-06T22:31:03Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 302.8MiB / 4GiB
+2026-12-06T22:31:03Z HOST 2015MiB
+2026-12-06T22:31:11Z stage1__sphinx-doc__sphinx-9591__ru6ughb__env-main-1 183.1MiB / 4GiB
+2026-12-06T22:31:11Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 449.6MiB / 4GiB
+2026-12-06T22:31:11Z stage1__astropy__astropy-14539__f5khfzo__env-main-1 141.9MiB / 4GiB
+2026-12-06T22:31:11Z HOST 1824MiB
+2026-12-06T22:31:20Z stage1__sphinx-doc__sphinx-9591__ru6ughb__env-main-1 180.6MiB / 4GiB
+2026-12-06T22:31:20Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 161MiB / 4GiB
+2026-12-06T22:31:20Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 2.441MiB / 4GiB
+2026-12-06T22:31:20Z HOST 1983MiB
+2026-12-06T22:31:27Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 84.13MiB / 4GiB
+2026-12-06T22:31:27Z stage1__sphinx-doc__sphinx-9591__ru6ughb__env-main-1 207.5MiB / 4GiB
+2026-12-06T22:31:27Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 385.5MiB / 4GiB
+2026-12-06T22:31:27Z HOST 2200MiB
+2026-12-06T22:31:34Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 79.6MiB / 4GiB
+2026-12-06T22:31:34Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 97.48MiB / 4GiB
+2026-12-06T22:31:34Z stage1__sphinx-doc__sphinx-9591__ru6ughb__env-main-1 202.9MiB / 4GiB
+2026-12-06T22:31:34Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 138.7MiB / 4GiB
+2026-12-06T22:31:34Z HOST 2054MiB
+2026-12-06T22:31:41Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 100.6MiB / 4GiB
+2026-12-06T22:31:41Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 98.8MiB / 4GiB
+2026-12-06T22:31:41Z stage1__sphinx-doc__sphinx-9591__ru6ughb__env-main-1 212.7MiB / 4GiB
+2026-12-06T22:31:41Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 184.9MiB / 4GiB
+2026-12-06T22:31:41Z HOST 2018MiB
+2026-12-06T22:31:49Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 154.7MiB / 4GiB
+2026-12-06T22:31:49Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 106.5MiB / 4GiB
+2026-12-06T22:31:49Z stage1__sphinx-doc__sphinx-9591__ru6ughb__env-main-1 217MiB / 4GiB
+2026-12-06T22:31:49Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 64.14MiB / 4GiB
+2026-12-06T22:31:49Z HOST 1923MiB
+2026-12-06T22:31:56Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 167.9MiB / 4GiB
+2026-12-06T22:31:56Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 100.7MiB / 4GiB
+2026-12-06T22:31:56Z stage1__sphinx-doc__sphinx-9591__ru6ughb__env-main-1 220.7MiB / 4GiB
+2026-12-06T22:31:56Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 92.06MiB / 4GiB
+2026-12-06T22:31:56Z HOST 2062MiB
+2026-12-06T22:32:03Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 178.8MiB / 4GiB
+2026-12-06T22:32:03Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 101.5MiB / 4GiB
+2026-12-06T22:32:03Z stage1__sphinx-doc__sphinx-9591__ru6ughb__env-main-1 116.1MiB / 4GiB
+2026-12-06T22:32:03Z stage1__matplotlib__matplotlib-2__khpberb__env-main-1 91.47MiB / 4GiB
+2026-12-06T22:32:03Z HOST 1722MiB
+2026-12-06T22:32:10Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 188.3MiB / 4GiB
+2026-12-06T22:32:10Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 101MiB / 4GiB
+2026-12-06T22:32:10Z stage1__sphinx-doc__sphinx-9591__ru6ughb__env-main-1 256.3MiB / 4GiB
+2026-12-06T22:32:10Z HOST 1748MiB
+2026-12-06T22:32:18Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 12.16MiB / 4GiB
+2026-12-06T22:32:18Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 180.5MiB / 4GiB
+2026-12-06T22:32:18Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 154.6MiB / 4GiB
+2026-12-06T22:32:18Z stage1__sphinx-doc__sphinx-9591__ru6ughb__env-main-1 142.4MiB / 4GiB
+2026-12-06T22:32:18Z HOST 1746MiB
+2026-12-06T22:32:25Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 97.57MiB / 4GiB
+2026-12-06T22:32:25Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 243.5MiB / 4GiB
+2026-12-06T22:32:25Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 162.8MiB / 4GiB
+2026-12-06T22:32:25Z HOST 1806MiB
+2026-12-06T22:32:34Z stage1__sympy__sympy-22456__djtuydz__env-main-1 10.84MiB / 4GiB
+2026-12-06T22:32:34Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 97.78MiB / 4GiB
+2026-12-06T22:32:34Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 88.25MiB / 4GiB
+2026-12-06T22:32:34Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 176.6MiB / 4GiB
+2026-12-06T22:32:34Z HOST 1724MiB
+2026-12-06T22:32:41Z stage1__sympy__sympy-22456__djtuydz__env-main-1 97.04MiB / 4GiB
+2026-12-06T22:32:41Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 99.16MiB / 4GiB
+2026-12-06T22:32:41Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 225MiB / 4GiB
+2026-12-06T22:32:41Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 188.3MiB / 4GiB
+2026-12-06T22:32:41Z HOST 1983MiB
+2026-12-06T22:32:48Z stage1__sympy__sympy-22456__djtuydz__env-main-1 100.8MiB / 4GiB
+2026-12-06T22:32:48Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 101.1MiB / 4GiB
+2026-12-06T22:32:48Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 192.4MiB / 4GiB
+2026-12-06T22:32:48Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 181MiB / 4GiB
+2026-12-06T22:32:48Z HOST 1894MiB
+2026-12-06T22:32:55Z stage1__sympy__sympy-22456__djtuydz__env-main-1 114.8MiB / 4GiB
+2026-12-06T22:32:55Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 101.3MiB / 4GiB
+2026-12-06T22:32:55Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 202.3MiB / 4GiB
+2026-12-06T22:32:55Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 217.4MiB / 4GiB
+2026-12-06T22:32:55Z HOST 1914MiB
+2026-12-06T22:33:02Z stage1__sympy__sympy-22456__djtuydz__env-main-1 160.9MiB / 4GiB
+2026-12-06T22:33:02Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 101MiB / 4GiB
+2026-12-06T22:33:02Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 229MiB / 4GiB
+2026-12-06T22:33:02Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 88.55MiB / 4GiB
+2026-12-06T22:33:02Z HOST 1810MiB
+2026-12-06T22:33:09Z stage1__sympy__sympy-22456__djtuydz__env-main-1 175.4MiB / 4GiB
+2026-12-06T22:33:09Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 101.4MiB / 4GiB
+2026-12-06T22:33:09Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 320.8MiB / 4GiB
+2026-12-06T22:33:09Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 253.1MiB / 4GiB
+2026-12-06T22:33:09Z HOST 2273MiB
+2026-12-06T22:33:16Z stage1__sympy__sympy-22456__djtuydz__env-main-1 178.1MiB / 4GiB
+2026-12-06T22:33:16Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 112.8MiB / 4GiB
+2026-12-06T22:33:16Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 322.2MiB / 4GiB
+2026-12-06T22:33:16Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 195.1MiB / 4GiB
+2026-12-06T22:33:16Z HOST 2113MiB
+2026-12-06T22:33:23Z stage1__sympy__sympy-22456__djtuydz__env-main-1 191.2MiB / 4GiB
+2026-12-06T22:33:23Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 158MiB / 4GiB
+2026-12-06T22:33:23Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 232.6MiB / 4GiB
+2026-12-06T22:33:23Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 203.8MiB / 4GiB
+2026-12-06T22:33:23Z HOST 1956MiB
+2026-12-06T22:33:30Z stage1__sympy__sympy-22456__djtuydz__env-main-1 181.3MiB / 4GiB
+2026-12-06T22:33:30Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 170.1MiB / 4GiB
+2026-12-06T22:33:30Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 174.7MiB / 4GiB
+2026-12-06T22:33:30Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 211.7MiB / 4GiB
+2026-12-06T22:33:30Z HOST 1911MiB
+2026-12-06T22:33:37Z stage1__sympy__sympy-22456__djtuydz__env-main-1 244MiB / 4GiB
+2026-12-06T22:33:37Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 178.8MiB / 4GiB
+2026-12-06T22:33:37Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 207.6MiB / 4GiB
+2026-12-06T22:33:37Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 224.2MiB / 4GiB
+2026-12-06T22:33:37Z HOST 1991MiB
+2026-12-06T22:33:44Z stage1__sympy__sympy-22456__djtuydz__env-main-1 102.1MiB / 4GiB
+2026-12-06T22:33:44Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 189MiB / 4GiB
+2026-12-06T22:33:44Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 239MiB / 4GiB
+2026-12-06T22:33:44Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 140.9MiB / 4GiB
+2026-12-06T22:33:44Z HOST 1727MiB
+2026-12-06T22:33:51Z stage1__sympy__sympy-22456__djtuydz__env-main-1 204.1MiB / 4GiB
+2026-12-06T22:33:51Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 180.7MiB / 4GiB
+2026-12-06T22:33:51Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 155MiB / 4GiB
+2026-12-06T22:33:51Z stage1__sphinx-doc__sphinx-9658__h7f9nce__env-main-1 140.5MiB / 4GiB
+2026-12-06T22:33:51Z HOST 1817MiB
+2026-12-06T22:33:58Z stage1__sympy__sympy-22456__djtuydz__env-main-1 185.3MiB / 4GiB
+2026-12-06T22:33:58Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 181.3MiB / 4GiB
+2026-12-06T22:33:58Z stage1__sympy__sympy-18698__vpsivyt__env-main-1 154.2MiB / 4GiB
+2026-12-06T22:33:58Z HOST 1724MiB
+2026-12-06T22:34:06Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 10.8MiB / 4GiB
+2026-12-06T22:34:06Z stage1__sympy__sympy-22456__djtuydz__env-main-1 204.3MiB / 4GiB
+2026-12-06T22:34:06Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 243.6MiB / 4GiB
+2026-12-06T22:34:06Z HOST 1735MiB
+2026-12-06T22:34:13Z stage1__matplotlib__matplotlib-2__vnyjqxx__env-main-1 14.54MiB / 4GiB
+2026-12-06T22:34:13Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 94.62MiB / 4GiB
+2026-12-06T22:34:13Z stage1__sympy__sympy-22456__djtuydz__env-main-1 177.8MiB / 4GiB
+2026-12-06T22:34:13Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 86.71MiB / 4GiB
+2026-12-06T22:34:13Z HOST 1576MiB
+2026-12-06T22:34:20Z stage1__matplotlib__matplotlib-2__vnyjqxx__env-main-1 96.1MiB / 4GiB
+2026-12-06T22:34:20Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 102.9MiB / 4GiB
+2026-12-06T22:34:20Z stage1__sympy__sympy-22456__djtuydz__env-main-1 140.8MiB / 4GiB
+2026-12-06T22:34:20Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 218.8MiB / 4GiB
+2026-12-06T22:34:20Z HOST 2082MiB
+2026-12-06T22:34:27Z stage1__matplotlib__matplotlib-2__vnyjqxx__env-main-1 124.7MiB / 4GiB
+2026-12-06T22:34:27Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 100.9MiB / 4GiB
+2026-12-06T22:34:27Z stage1__sympy__sympy-22456__djtuydz__env-main-1 140.2MiB / 4GiB
+2026-12-06T22:34:27Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 212.1MiB / 4GiB
+2026-12-06T22:34:27Z HOST 1887MiB
+2026-12-06T22:34:34Z stage1__matplotlib__matplotlib-2__vnyjqxx__env-main-1 132.1MiB / 4GiB
+2026-12-06T22:34:34Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 116.9MiB / 4GiB
+2026-12-06T22:34:34Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 223.6MiB / 4GiB
+2026-12-06T22:34:34Z HOST 1753MiB
+2026-12-06T22:34:41Z stage1__matplotlib__matplotlib-2__vnyjqxx__env-main-1 138.4MiB / 4GiB
+2026-12-06T22:34:41Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 157.5MiB / 4GiB
+2026-12-06T22:34:41Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 217MiB / 4GiB
+2026-12-06T22:34:41Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 6.887MiB / 4GiB
+2026-12-06T22:34:41Z HOST 1836MiB
+2026-12-06T22:34:48Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 95.12MiB / 4GiB
+2026-12-06T22:34:48Z stage1__matplotlib__matplotlib-2__vnyjqxx__env-main-1 36.68MiB / 4GiB
+2026-12-06T22:34:48Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 170MiB / 4GiB
+2026-12-06T22:34:48Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 219.9MiB / 4GiB
+2026-12-06T22:34:48Z HOST 1712MiB
+2026-12-06T22:34:55Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 119.2MiB / 4GiB
+2026-12-06T22:34:55Z stage1__matplotlib__matplotlib-2__vnyjqxx__env-main-1 177.8MiB / 4GiB
+2026-12-06T22:34:55Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 177.8MiB / 4GiB
+2026-12-06T22:34:55Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 260.9MiB / 4GiB
+2026-12-06T22:34:55Z HOST 2215MiB
+2026-12-06T22:35:02Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 123.4MiB / 4GiB
+2026-12-06T22:35:02Z stage1__matplotlib__matplotlib-2__vnyjqxx__env-main-1 149.8MiB / 4GiB
+2026-12-06T22:35:02Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 183.6MiB / 4GiB
+2026-12-06T22:35:02Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 142MiB / 4GiB
+2026-12-06T22:35:02Z HOST 1884MiB
+2026-12-06T22:35:09Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 136.4MiB / 4GiB
+2026-12-06T22:35:09Z stage1__matplotlib__matplotlib-2__vnyjqxx__env-main-1 147MiB / 4GiB
+2026-12-06T22:35:09Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 181.5MiB / 4GiB
+2026-12-06T22:35:09Z stage1__sympy__sympy-21847__qwytzcr__env-main-1 141.1MiB / 4GiB
+2026-12-06T22:35:09Z HOST 1749MiB
+2026-12-06T22:35:16Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 137.7MiB / 4GiB
+2026-12-06T22:35:16Z stage1__matplotlib__matplotlib-2__vnyjqxx__env-main-1 157.4MiB / 4GiB
+2026-12-06T22:35:16Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 180.8MiB / 4GiB
+2026-12-06T22:35:16Z HOST 1664MiB
+2026-12-06T22:35:23Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 11.8MiB / 4GiB
+2026-12-06T22:35:23Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 31.98MiB / 4GiB
+2026-12-06T22:35:23Z stage1__matplotlib__matplotlib-2__vnyjqxx__env-main-1 244.1MiB / 4GiB
+2026-12-06T22:35:23Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 242.5MiB / 4GiB
+2026-12-06T22:35:23Z HOST 1832MiB
+2026-12-06T22:35:30Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 125.5MiB / 4GiB
+2026-12-06T22:35:30Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 161.5MiB / 4GiB
+2026-12-06T22:35:30Z stage1__matplotlib__matplotlib-2__vnyjqxx__env-main-1 161.7MiB / 4GiB
+2026-12-06T22:35:30Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 90.53MiB / 4GiB
+2026-12-06T22:35:30Z HOST 2018MiB
+2026-12-06T22:35:37Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 100.5MiB / 4GiB
+2026-12-06T22:35:37Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 161MiB / 4GiB
+2026-12-06T22:35:37Z stage1__matplotlib__matplotlib-2__vnyjqxx__env-main-1 100.4MiB / 4GiB
+2026-12-06T22:35:37Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 240.7MiB / 4GiB
+2026-12-06T22:35:37Z HOST 2072MiB
+2026-12-06T22:35:44Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 112.7MiB / 4GiB
+2026-12-06T22:35:44Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 141.2MiB / 4GiB
+2026-12-06T22:35:44Z stage1__matplotlib__matplotlib-2__vnyjqxx__env-main-1 144.8MiB / 4GiB
+2026-12-06T22:35:44Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 258.5MiB / 4GiB
+2026-12-06T22:35:44Z HOST 2002MiB
+2026-12-06T22:35:51Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 168.6MiB / 4GiB
+2026-12-06T22:35:51Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 152.9MiB / 4GiB
+2026-12-06T22:35:51Z stage1__matplotlib__matplotlib-2__vnyjqxx__env-main-1 170.4MiB / 4GiB
+2026-12-06T22:35:51Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 202.9MiB / 4GiB
+2026-12-06T22:35:51Z HOST 1980MiB
+2026-12-06T22:35:59Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 174.8MiB / 4GiB
+2026-12-06T22:35:59Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 157.4MiB / 4GiB
+2026-12-06T22:35:59Z stage1__matplotlib__matplotlib-2__vnyjqxx__env-main-1 88.48MiB / 4GiB
+2026-12-06T22:35:59Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 214.7MiB / 4GiB
+2026-12-06T22:35:59Z HOST 2026MiB
+2026-12-06T22:36:06Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 188.6MiB / 4GiB
+2026-12-06T22:36:06Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 269.4MiB / 4GiB
+2026-12-06T22:36:06Z stage1__matplotlib__matplotlib-2__vnyjqxx__env-main-1 88.48MiB / 4GiB
+2026-12-06T22:36:06Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 219.2MiB / 4GiB
+2026-12-06T22:36:06Z HOST 1893MiB
+2026-12-06T22:36:13Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 180.4MiB / 4GiB
+2026-12-06T22:36:13Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 283MiB / 4GiB
+2026-12-06T22:36:13Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 199.4MiB / 4GiB
+2026-12-06T22:36:13Z stage1__sphinx-doc__sphinx-9591__m7bygrz__env-main-1 5.852MiB / 4GiB
+2026-12-06T22:36:13Z HOST 1995MiB
+2026-12-06T22:36:21Z stage1__sphinx-doc__sphinx-9591__m7bygrz__env-main-1 94.54MiB / 4GiB
+2026-12-06T22:36:21Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 243.4MiB / 4GiB
+2026-12-06T22:36:21Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 301.4MiB / 4GiB
+2026-12-06T22:36:21Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 179.1MiB / 4GiB
+2026-12-06T22:36:21Z HOST 2017MiB
+2026-12-06T22:36:28Z stage1__sphinx-doc__sphinx-9591__m7bygrz__env-main-1 100.8MiB / 4GiB
+2026-12-06T22:36:28Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 102MiB / 4GiB
+2026-12-06T22:36:28Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 301.7MiB / 4GiB
+2026-12-06T22:36:28Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 228.1MiB / 4GiB
+2026-12-06T22:36:28Z HOST 1917MiB
+2026-12-06T22:36:35Z stage1__sphinx-doc__sphinx-9591__m7bygrz__env-main-1 117.8MiB / 4GiB
+2026-12-06T22:36:35Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 223MiB / 4GiB
+2026-12-06T22:36:35Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 224.5MiB / 4GiB
+2026-12-06T22:36:35Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 304.5MiB / 4GiB
+2026-12-06T22:36:35Z HOST 2295MiB
+2026-12-06T22:36:42Z stage1__sphinx-doc__sphinx-9591__m7bygrz__env-main-1 166.7MiB / 4GiB
+2026-12-06T22:36:42Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 204.6MiB / 4GiB
+2026-12-06T22:36:42Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 284.6MiB / 4GiB
+2026-12-06T22:36:42Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 218.8MiB / 4GiB
+2026-12-06T22:36:42Z HOST 2321MiB
+2026-12-06T22:36:49Z stage1__sphinx-doc__sphinx-9591__m7bygrz__env-main-1 183.2MiB / 4GiB
+2026-12-06T22:36:49Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 210.2MiB / 4GiB
+2026-12-06T22:36:49Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 293.9MiB / 4GiB
+2026-12-06T22:36:49Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 119.6MiB / 4GiB
+2026-12-06T22:36:49Z HOST 2092MiB
+2026-12-06T22:36:56Z stage1__sphinx-doc__sphinx-9591__m7bygrz__env-main-1 181MiB / 4GiB
+2026-12-06T22:36:56Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 215.3MiB / 4GiB
+2026-12-06T22:36:56Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 326MiB / 4GiB
+2026-12-06T22:36:56Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 315MiB / 4GiB
+2026-12-06T22:36:56Z HOST 2196MiB
+2026-12-06T22:37:03Z stage1__sphinx-doc__sphinx-9591__m7bygrz__env-main-1 243.3MiB / 4GiB
+2026-12-06T22:37:03Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 216.1MiB / 4GiB
+2026-12-06T22:37:03Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 330.8MiB / 4GiB
+2026-12-06T22:37:03Z stage1__astropy__astropy-14539__hs8tzzp__env-main-1 142MiB / 4GiB
+2026-12-06T22:37:03Z HOST 1977MiB
+2026-12-06T22:37:10Z stage1__sphinx-doc__sphinx-9591__m7bygrz__env-main-1 183.2MiB / 4GiB
+2026-12-06T22:37:10Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 216.4MiB / 4GiB
+2026-12-06T22:37:10Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 248.4MiB / 4GiB
+2026-12-06T22:37:10Z HOST 1801MiB
+2026-12-06T22:37:19Z stage1__sphinx-doc__sphinx-9591__m7bygrz__env-main-1 188.4MiB / 4GiB
+2026-12-06T22:37:19Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 337.2MiB / 4GiB
+2026-12-06T22:37:19Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 285.5MiB / 4GiB
+2026-12-06T22:37:19Z HOST 2134MiB
+2026-12-06T22:37:26Z stage1__sphinx-doc__sphinx-9658__kpi3yhl__env-main-1 44MiB / 4GiB
+2026-12-06T22:37:26Z stage1__sphinx-doc__sphinx-9591__m7bygrz__env-main-1 192.2MiB / 4GiB
+2026-12-06T22:37:26Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 306.5MiB / 4GiB
+2026-12-06T22:37:26Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 283MiB / 4GiB
+2026-12-06T22:37:26Z HOST 2173MiB
+2026-12-06T22:37:33Z stage1__sphinx-doc__sphinx-9658__kpi3yhl__env-main-1 101.3MiB / 4GiB
+2026-12-06T22:37:33Z stage1__sphinx-doc__sphinx-9591__m7bygrz__env-main-1 212MiB / 4GiB
+2026-12-06T22:37:33Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 466.2MiB / 4GiB
+2026-12-06T22:37:33Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 280.9MiB / 4GiB
+2026-12-06T22:37:33Z HOST 2301MiB
+2026-12-06T22:37:40Z stage1__sphinx-doc__sphinx-9658__kpi3yhl__env-main-1 157.3MiB / 4GiB
+2026-12-06T22:37:40Z stage1__sphinx-doc__sphinx-9591__m7bygrz__env-main-1 216MiB / 4GiB
+2026-12-06T22:37:40Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 230.1MiB / 4GiB
+2026-12-06T22:37:40Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 282.9MiB / 4GiB
+2026-12-06T22:37:40Z HOST 2072MiB
+2026-12-06T22:37:47Z stage1__sphinx-doc__sphinx-9658__kpi3yhl__env-main-1 167.6MiB / 4GiB
+2026-12-06T22:37:47Z stage1__sphinx-doc__sphinx-9591__m7bygrz__env-main-1 218.8MiB / 4GiB
+2026-12-06T22:37:47Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 121.1MiB / 4GiB
+2026-12-06T22:37:47Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 162.8MiB / 4GiB
+2026-12-06T22:37:47Z HOST 2003MiB
+2026-12-06T22:37:54Z stage1__sphinx-doc__sphinx-9658__kpi3yhl__env-main-1 178MiB / 4GiB
+2026-12-06T22:37:54Z stage1__sphinx-doc__sphinx-9591__m7bygrz__env-main-1 130.1MiB / 4GiB
+2026-12-06T22:37:54Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 261.5MiB / 4GiB
+2026-12-06T22:37:54Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 211.4MiB / 4GiB
+2026-12-06T22:37:54Z HOST 1979MiB
+2026-12-06T22:38:01Z stage1__sphinx-doc__sphinx-9658__kpi3yhl__env-main-1 191.1MiB / 4GiB
+2026-12-06T22:38:01Z stage1__sphinx-doc__sphinx-9591__m7bygrz__env-main-1 220.5MiB / 4GiB
+2026-12-06T22:38:01Z stage1__scikit-learn__scikit-lea__yzlmvrd__env-main-1 146.7MiB / 4GiB
+2026-12-06T22:38:01Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 282.6MiB / 4GiB
+2026-12-06T22:38:01Z HOST 1875MiB
+2026-12-06T22:38:08Z stage1__sphinx-doc__sphinx-9658__kpi3yhl__env-main-1 180.9MiB / 4GiB
+2026-12-06T22:38:08Z stage1__sphinx-doc__sphinx-9591__m7bygrz__env-main-1 141.6MiB / 4GiB
+2026-12-06T22:38:08Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 294.6MiB / 4GiB
+2026-12-06T22:38:08Z HOST 1720MiB
+2026-12-06T22:38:19Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 10.55MiB / 4GiB
+2026-12-06T22:38:19Z stage1__sphinx-doc__sphinx-9658__kpi3yhl__env-main-1 184MiB / 4GiB
+2026-12-06T22:38:19Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 307.4MiB / 4GiB
+2026-12-06T22:38:19Z HOST 1873MiB
+2026-12-06T22:38:26Z stage1__sympy__sympy-21847__jpokels__env-main-1 77.41MiB / 4GiB
+2026-12-06T22:38:26Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 98.35MiB / 4GiB
+2026-12-06T22:38:26Z stage1__sphinx-doc__sphinx-9658__kpi3yhl__env-main-1 355.2MiB / 4GiB
+2026-12-06T22:38:26Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 289.9MiB / 4GiB
+2026-12-06T22:38:26Z HOST 2039MiB
+2026-12-06T22:38:33Z stage1__sympy__sympy-21847__jpokels__env-main-1 101.3MiB / 4GiB
+2026-12-06T22:38:33Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 101.7MiB / 4GiB
+2026-12-06T22:38:33Z stage1__sphinx-doc__sphinx-9658__kpi3yhl__env-main-1 191.3MiB / 4GiB
+2026-12-06T22:38:33Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 167MiB / 4GiB
+2026-12-06T22:38:33Z HOST 2004MiB
+2026-12-06T22:38:40Z stage1__sympy__sympy-21847__jpokels__env-main-1 122.9MiB / 4GiB
+2026-12-06T22:38:40Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 149.2MiB / 4GiB
+2026-12-06T22:38:40Z stage1__sphinx-doc__sphinx-9658__kpi3yhl__env-main-1 215.3MiB / 4GiB
+2026-12-06T22:38:40Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 166.1MiB / 4GiB
+2026-12-06T22:38:40Z HOST 1938MiB
+2026-12-06T22:38:47Z stage1__sympy__sympy-21847__jpokels__env-main-1 160.6MiB / 4GiB
+2026-12-06T22:38:47Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 174.4MiB / 4GiB
+2026-12-06T22:38:47Z stage1__sphinx-doc__sphinx-9658__kpi3yhl__env-main-1 181.7MiB / 4GiB
+2026-12-06T22:38:47Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 159.4MiB / 4GiB
+2026-12-06T22:38:47Z HOST 2182MiB
+2026-12-06T22:38:54Z stage1__sympy__sympy-21847__jpokels__env-main-1 168.4MiB / 4GiB
+2026-12-06T22:38:54Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 174.9MiB / 4GiB
+2026-12-06T22:38:54Z stage1__sphinx-doc__sphinx-9658__kpi3yhl__env-main-1 335.7MiB / 4GiB
+2026-12-06T22:38:54Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 140.9MiB / 4GiB
+2026-12-06T22:38:54Z HOST 2247MiB
+2026-12-06T22:39:01Z stage1__sympy__sympy-21847__jpokels__env-main-1 176.8MiB / 4GiB
+2026-12-06T22:39:01Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 184.6MiB / 4GiB
+2026-12-06T22:39:01Z stage1__sphinx-doc__sphinx-9658__kpi3yhl__env-main-1 141MiB / 4GiB
+2026-12-06T22:39:01Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 171.3MiB / 4GiB
+2026-12-06T22:39:01Z HOST 1891MiB
+2026-12-06T22:39:08Z stage1__sympy__sympy-21847__jpokels__env-main-1 187MiB / 4GiB
+2026-12-06T22:39:08Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 189.5MiB / 4GiB
+2026-12-06T22:39:08Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 154.6MiB / 4GiB
+2026-12-06T22:39:08Z HOST 1796MiB
+2026-12-06T22:39:17Z stage1__sympy__sympy-22456__pza3mvu__env-main-1 10.68MiB / 4GiB
+2026-12-06T22:39:17Z stage1__sympy__sympy-21847__jpokels__env-main-1 179.6MiB / 4GiB
+2026-12-06T22:39:17Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 181.1MiB / 4GiB
+2026-12-06T22:39:17Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 158.9MiB / 4GiB
+2026-12-06T22:39:17Z HOST 1811MiB
+2026-12-06T22:39:24Z stage1__sympy__sympy-22456__pza3mvu__env-main-1 97.17MiB / 4GiB
+2026-12-06T22:39:24Z stage1__sympy__sympy-21847__jpokels__env-main-1 195.4MiB / 4GiB
+2026-12-06T22:39:24Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 244.4MiB / 4GiB
+2026-12-06T22:39:24Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 446.3MiB / 4GiB
+2026-12-06T22:39:24Z HOST 2088MiB
+2026-12-06T22:39:31Z stage1__sympy__sympy-22456__pza3mvu__env-main-1 101.1MiB / 4GiB
+2026-12-06T22:39:31Z stage1__sympy__sympy-21847__jpokels__env-main-1 88.37MiB / 4GiB
+2026-12-06T22:39:31Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 106.9MiB / 4GiB
+2026-12-06T22:39:31Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 157.3MiB / 4GiB
+2026-12-06T22:39:31Z HOST 1741MiB
+2026-12-06T22:39:38Z stage1__sympy__sympy-22456__pza3mvu__env-main-1 114.5MiB / 4GiB
+2026-12-06T22:39:38Z stage1__sympy__sympy-21847__jpokels__env-main-1 181.7MiB / 4GiB
+2026-12-06T22:39:38Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 228.8MiB / 4GiB
+2026-12-06T22:39:38Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 165.3MiB / 4GiB
+2026-12-06T22:39:38Z HOST 2222MiB
+2026-12-06T22:39:45Z stage1__sympy__sympy-22456__pza3mvu__env-main-1 115.6MiB / 4GiB
+2026-12-06T22:39:45Z stage1__sympy__sympy-21847__jpokels__env-main-1 220.8MiB / 4GiB
+2026-12-06T22:39:45Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 164.8MiB / 4GiB
+2026-12-06T22:39:45Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 94.68MiB / 4GiB
+2026-12-06T22:39:45Z HOST 1844MiB
+2026-12-06T22:39:52Z stage1__sympy__sympy-22456__pza3mvu__env-main-1 156.2MiB / 4GiB
+2026-12-06T22:39:52Z stage1__sympy__sympy-21847__jpokels__env-main-1 202.3MiB / 4GiB
+2026-12-06T22:39:52Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 198.3MiB / 4GiB
+2026-12-06T22:39:52Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 172.4MiB / 4GiB
+2026-12-06T22:39:52Z HOST 1882MiB
+2026-12-06T22:40:00Z stage1__sympy__sympy-22456__pza3mvu__env-main-1 174.5MiB / 4GiB
+2026-12-06T22:40:00Z stage1__sympy__sympy-21847__jpokels__env-main-1 221MiB / 4GiB
+2026-12-06T22:40:00Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 212.2MiB / 4GiB
+2026-12-06T22:40:00Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 174.7MiB / 4GiB
+2026-12-06T22:40:00Z HOST 2034MiB
+2026-12-06T22:40:07Z stage1__sympy__sympy-22456__pza3mvu__env-main-1 178.8MiB / 4GiB
+2026-12-06T22:40:07Z stage1__sympy__sympy-21847__jpokels__env-main-1 231MiB / 4GiB
+2026-12-06T22:40:07Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 305.3MiB / 4GiB
+2026-12-06T22:40:07Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 163.4MiB / 4GiB
+2026-12-06T22:40:07Z HOST 2080MiB
+2026-12-06T22:40:14Z stage1__sympy__sympy-22456__pza3mvu__env-main-1 180.7MiB / 4GiB
+2026-12-06T22:40:14Z stage1__sympy__sympy-21847__jpokels__env-main-1 114.3MiB / 4GiB
+2026-12-06T22:40:14Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 305.6MiB / 4GiB
+2026-12-06T22:40:14Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 91.93MiB / 4GiB
+2026-12-06T22:40:14Z HOST 1783MiB
+2026-12-06T22:40:21Z stage1__sympy__sympy-22456__pza3mvu__env-main-1 181.1MiB / 4GiB
+2026-12-06T22:40:21Z stage1__sympy__sympy-21847__jpokels__env-main-1 319.4MiB / 4GiB
+2026-12-06T22:40:21Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 303.9MiB / 4GiB
+2026-12-06T22:40:21Z stage1__matplotlib__matplotlib-2__wwa6zye__env-main-1 91.38MiB / 4GiB
+2026-12-06T22:40:21Z HOST 1862MiB
+2026-12-06T22:40:28Z stage1__sympy__sympy-22456__pza3mvu__env-main-1 244.3MiB / 4GiB
+2026-12-06T22:40:28Z stage1__sympy__sympy-21847__jpokels__env-main-1 145.1MiB / 4GiB
+2026-12-06T22:40:28Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 307.7MiB / 4GiB
+2026-12-06T22:40:28Z HOST 1765MiB
+2026-12-06T22:40:35Z stage1__sympy__sympy-22456__pza3mvu__env-main-1 102.3MiB / 4GiB
+2026-12-06T22:40:35Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 216.6MiB / 4GiB
+2026-12-06T22:40:35Z HOST 1530MiB
+2026-12-06T22:40:45Z stage1__sympy__sympy-22456__pza3mvu__env-main-1 192MiB / 4GiB
+2026-12-06T22:40:45Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 192.6MiB / 4GiB
+2026-12-06T22:40:45Z HOST 1581MiB
+2026-12-06T22:40:52Z stage1__sympy__sympy-22456__pza3mvu__env-main-1 211.7MiB / 4GiB
+2026-12-06T22:40:52Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 150.9MiB / 4GiB
+2026-12-06T22:40:52Z HOST 1532MiB
+2026-12-06T22:40:59Z stage1__sympy__sympy-22456__pza3mvu__env-main-1 177.4MiB / 4GiB
+2026-12-06T22:40:59Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 140.9MiB / 4GiB
+2026-12-06T22:40:59Z HOST 1483MiB
+2026-12-06T22:41:06Z stage1__sympy__sympy-22456__pza3mvu__env-main-1 140.5MiB / 4GiB
+2026-12-06T22:41:06Z stage1__sympy__sympy-18698__cn4xknh__env-main-1 140.9MiB / 4GiB
+2026-12-06T22:41:06Z HOST 1390MiB
+2026-12-06T22:41:13Z stage1__sympy__sympy-22456__pza3mvu__env-main-1 139.8MiB / 4GiB
+2026-12-06T22:41:13Z HOST 1314MiB
+2026-12-06T22:41:19Z HOST 1271MiB
+2026-12-06T22:41:24Z HOST 1244MiB
+2026-12-06T22:41:29Z HOST 1042MiB
+2026-12-06T22:41:34Z HOST 1039MiB
+2026-12-06T22:41:39Z HOST 1040MiB
+2026-12-06T22:41:44Z HOST 1032MiB
+2026-12-06T22:41:49Z HOST 1035MiB
+2026-12-06T22:41:54Z HOST 1034MiB
+2026-12-06T22:41:59Z HOST 1037MiB
+2026-12-06T22:42:04Z HOST 1038MiB
+2026-12-06T22:42:09Z HOST 1050MiB
+2026-12-06T22:42:14Z HOST 1036MiB
+2026-12-06T22:42:19Z HOST 1032MiB
+2026-12-06T22:42:24Z HOST 1057MiB
+2026-12-06T22:42:29Z HOST 1049MiB
+2026-12-06T22:42:34Z HOST 1047MiB
+2026-12-06T22:42:39Z HOST 1034MiB
+2026-12-06T22:42:44Z HOST 1042MiB
+2026-12-06T22:42:49Z HOST 1027MiB
+2026-12-06T22:42:54Z HOST 1024MiB
+2026-12-06T22:42:59Z HOST 1039MiB
+2026-12-06T22:43:04Z HOST 1036MiB
+2026-12-06T22:43:09Z HOST 1006MiB
+2026-12-06T22:43:14Z HOST 1002MiB
+2026-12-06T22:43:19Z HOST 992MiB
+2026-12-06T22:43:24Z HOST 992MiB
+2026-12-06T22:43:29Z HOST 993MiB
+2026-12-06T22:43:34Z HOST 1000MiB
+2026-12-06T22:43:39Z HOST 1003MiB
+2026-12-06T22:43:44Z HOST 997MiB
+2026-12-06T22:43:49Z HOST 999MiB
+2026-12-06T22:43:55Z HOST 993MiB
+2026-12-06T22:44:00Z HOST 988MiB
+2026-12-06T22:44:05Z HOST 984MiB
+2026-12-06T22:44:10Z HOST 979MiB
+2026-12-06T22:44:15Z HOST 988MiB
+2026-12-06T22:44:20Z HOST 989MiB
+2026-12-06T22:44:25Z HOST 983MiB
+2026-12-06T22:44:30Z HOST 981MiB
+2026-12-06T22:44:35Z HOST 1001MiB
+2026-12-06T22:44:40Z HOST 988MiB
+2026-12-06T22:44:45Z HOST 982MiB
+2026-12-06T22:44:50Z HOST 975MiB
+2026-12-06T22:44:55Z HOST 977MiB
+2026-12-06T22:45:00Z HOST 983MiB
+2026-12-06T22:45:05Z HOST 990MiB
+2026-12-06T22:45:10Z HOST 995MiB
+2026-12-06T22:45:15Z HOST 988MiB
+2026-12-06T22:45:20Z HOST 980MiB
+2026-12-06T22:45:25Z HOST 983MiB
+2026-12-06T22:45:30Z HOST 987MiB
+2026-12-06T22:45:35Z HOST 987MiB
+2026-12-06T22:45:40Z HOST 985MiB
+2026-12-06T22:45:45Z HOST 980MiB
+2026-12-06T22:45:50Z HOST 973MiB
+2026-12-06T22:45:55Z HOST 974MiB
+2026-12-06T22:46:00Z HOST 975MiB
+2026-12-06T22:46:05Z HOST 989MiB
+2026-12-06T22:46:10Z HOST 977MiB
+2026-12-06T22:46:15Z HOST 978MiB
+2026-12-06T22:46:20Z HOST 981MiB
+2026-12-06T22:46:25Z HOST 986MiB
+2026-12-06T22:46:30Z HOST 990MiB
+2026-12-06T22:46:35Z HOST 993MiB
+2026-12-06T22:46:40Z HOST 997MiB
+2026-12-06T22:46:45Z HOST 985MiB
+2026-12-06T22:46:50Z HOST 978MiB
+2026-12-06T22:46:55Z HOST 993MiB
+2026-12-06T22:47:00Z HOST 1000MiB
+2026-12-06T22:47:05Z HOST 993MiB
+2026-12-06T22:47:10Z HOST 988MiB
+2026-12-06T22:47:15Z HOST 980MiB
+2026-12-06T22:47:20Z HOST 979MiB
+2026-12-06T22:47:25Z HOST 976MiB
+2026-12-06T22:47:30Z HOST 972MiB
+2026-12-06T22:47:35Z HOST 979MiB
+2026-12-06T22:47:40Z HOST 978MiB
+2026-12-06T22:47:45Z HOST 980MiB
+2026-12-06T22:47:51Z HOST 980MiB
+2026-12-06T22:47:56Z HOST 973MiB
+2026-12-06T22:48:01Z HOST 978MiB
+2026-12-06T22:48:06Z HOST 975MiB
+2026-12-06T22:48:11Z HOST 969MiB
+2026-12-06T22:48:16Z HOST 968MiB
+2026-12-06T22:48:21Z HOST 967MiB
+2026-12-06T22:48:26Z HOST 969MiB
+2026-12-06T22:48:31Z HOST 984MiB
+2026-12-06T22:48:36Z HOST 984MiB
+2026-12-06T22:48:41Z HOST 985MiB
+2026-12-06T22:48:46Z HOST 990MiB
+2026-12-06T22:48:51Z HOST 991MiB
+2026-12-06T22:48:56Z HOST 985MiB
+2026-12-06T22:49:01Z HOST 977MiB
+2026-12-06T22:49:06Z HOST 977MiB
+2026-12-06T22:49:11Z HOST 985MiB
+2026-12-06T22:49:16Z HOST 1023MiB
+2026-12-06T22:49:21Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 11.05MiB / 4GiB
+2026-12-06T22:49:21Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 7.633MiB / 4GiB
+2026-12-06T22:49:21Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 8.09MiB / 4GiB
+2026-12-06T22:49:21Z stage1__sphinx-doc__sphinx-9658__cferfkr__env-main-1 5.777MiB / 4GiB
+2026-12-06T22:49:21Z HOST 1557MiB
+2026-12-06T22:49:28Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 97.86MiB / 4GiB
+2026-12-06T22:49:28Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 97.71MiB / 4GiB
+2026-12-06T22:49:28Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 99.37MiB / 4GiB
+2026-12-06T22:49:28Z stage1__sphinx-doc__sphinx-9658__cferfkr__env-main-1 97.3MiB / 4GiB
+2026-12-06T22:49:28Z HOST 1700MiB
+2026-12-06T22:49:35Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 101.9MiB / 4GiB
+2026-12-06T22:49:35Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 116.8MiB / 4GiB
+2026-12-06T22:49:35Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 129.6MiB / 4GiB
+2026-12-06T22:49:35Z stage1__sphinx-doc__sphinx-9658__cferfkr__env-main-1 133.7MiB / 4GiB
+2026-12-06T22:49:35Z HOST 1840MiB
+2026-12-06T22:49:42Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 142.4MiB / 4GiB
+2026-12-06T22:49:42Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 157.1MiB / 4GiB
+2026-12-06T22:49:42Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 160.1MiB / 4GiB
+2026-12-06T22:49:42Z stage1__sphinx-doc__sphinx-9658__cferfkr__env-main-1 161.3MiB / 4GiB
+2026-12-06T22:49:42Z HOST 1890MiB
+2026-12-06T22:49:49Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 161.6MiB / 4GiB
+2026-12-06T22:49:49Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 168.1MiB / 4GiB
+2026-12-06T22:49:49Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 178.7MiB / 4GiB
+2026-12-06T22:49:49Z stage1__sphinx-doc__sphinx-9658__cferfkr__env-main-1 171.4MiB / 4GiB
+2026-12-06T22:49:49Z HOST 2065MiB
+2026-12-06T22:49:56Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 166.1MiB / 4GiB
+2026-12-06T22:49:56Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 174.3MiB / 4GiB
+2026-12-06T22:49:56Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 175.5MiB / 4GiB
+2026-12-06T22:49:56Z stage1__sphinx-doc__sphinx-9658__cferfkr__env-main-1 175.8MiB / 4GiB
+2026-12-06T22:49:56Z HOST 2009MiB
+2026-12-06T22:50:03Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 174.4MiB / 4GiB
+2026-12-06T22:50:03Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 177.1MiB / 4GiB
+2026-12-06T22:50:03Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 184.4MiB / 4GiB
+2026-12-06T22:50:03Z stage1__sphinx-doc__sphinx-9658__cferfkr__env-main-1 184.1MiB / 4GiB
+2026-12-06T22:50:03Z HOST 1899MiB
+2026-12-06T22:50:10Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 184.2MiB / 4GiB
+2026-12-06T22:50:10Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 188.7MiB / 4GiB
+2026-12-06T22:50:10Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 190.4MiB / 4GiB
+2026-12-06T22:50:10Z stage1__sphinx-doc__sphinx-9658__cferfkr__env-main-1 190.1MiB / 4GiB
+2026-12-06T22:50:10Z HOST 1816MiB
+2026-12-06T22:50:17Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 192.4MiB / 4GiB
+2026-12-06T22:50:17Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 181.1MiB / 4GiB
+2026-12-06T22:50:17Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 187.4MiB / 4GiB
+2026-12-06T22:50:17Z stage1__sphinx-doc__sphinx-9658__cferfkr__env-main-1 180.8MiB / 4GiB
+2026-12-06T22:50:17Z HOST 1754MiB
+2026-12-06T22:50:24Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 181.1MiB / 4GiB
+2026-12-06T22:50:24Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 242.6MiB / 4GiB
+2026-12-06T22:50:24Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 243.1MiB / 4GiB
+2026-12-06T22:50:24Z stage1__sphinx-doc__sphinx-9658__cferfkr__env-main-1 243.3MiB / 4GiB
+2026-12-06T22:50:24Z HOST 1905MiB
+2026-12-06T22:50:31Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 243.4MiB / 4GiB
+2026-12-06T22:50:31Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 183.6MiB / 4GiB
+2026-12-06T22:50:31Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 183.5MiB / 4GiB
+2026-12-06T22:50:31Z stage1__sphinx-doc__sphinx-9658__cferfkr__env-main-1 86.25MiB / 4GiB
+2026-12-06T22:50:31Z HOST 1645MiB
+2026-12-06T22:50:38Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 183.1MiB / 4GiB
+2026-12-06T22:50:38Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 102.3MiB / 4GiB
+2026-12-06T22:50:38Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 166.2MiB / 4GiB
+2026-12-06T22:50:38Z stage1__sphinx-doc__sphinx-9658__cferfkr__env-main-1 175.2MiB / 4GiB
+2026-12-06T22:50:38Z HOST 1979MiB
+2026-12-06T22:50:46Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 183.6MiB / 4GiB
+2026-12-06T22:50:46Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 207.9MiB / 4GiB
+2026-12-06T22:50:46Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 218.9MiB / 4GiB
+2026-12-06T22:50:46Z stage1__sphinx-doc__sphinx-9658__cferfkr__env-main-1 213.5MiB / 4GiB
+2026-12-06T22:50:46Z HOST 2406MiB
+2026-12-06T22:50:53Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 183.3MiB / 4GiB
+2026-12-06T22:50:53Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 211.3MiB / 4GiB
+2026-12-06T22:50:53Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 202.2MiB / 4GiB
+2026-12-06T22:50:53Z stage1__sphinx-doc__sphinx-9658__cferfkr__env-main-1 199.9MiB / 4GiB
+2026-12-06T22:50:53Z HOST 2029MiB
+2026-12-06T22:50:59Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 183.6MiB / 4GiB
+2026-12-06T22:50:59Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 162.9MiB / 4GiB
+2026-12-06T22:50:59Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 203.9MiB / 4GiB
+2026-12-06T22:50:59Z stage1__sphinx-doc__sphinx-9658__cferfkr__env-main-1 96.86MiB / 4GiB
+2026-12-06T22:50:59Z HOST 1794MiB
+2026-12-06T22:51:06Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 302.2MiB / 4GiB
+2026-12-06T22:51:06Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 196.9MiB / 4GiB
+2026-12-06T22:51:06Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 203.2MiB / 4GiB
+2026-12-06T22:51:06Z stage1__sphinx-doc__sphinx-9658__cferfkr__env-main-1 203MiB / 4GiB
+2026-12-06T22:51:06Z HOST 2135MiB
+2026-12-06T22:51:13Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 221.3MiB / 4GiB
+2026-12-06T22:51:13Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 208.6MiB / 4GiB
+2026-12-06T22:51:13Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 255.2MiB / 4GiB
+2026-12-06T22:51:13Z stage1__sphinx-doc__sphinx-9658__cferfkr__env-main-1 133.7MiB / 4GiB
+2026-12-06T22:51:13Z HOST 2141MiB
+2026-12-06T22:51:20Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 200.9MiB / 4GiB
+2026-12-06T22:51:20Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 254MiB / 4GiB
+2026-12-06T22:51:20Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 220.3MiB / 4GiB
+2026-12-06T22:51:20Z stage1__sphinx-doc__sphinx-9658__cferfkr__env-main-1 141.3MiB / 4GiB
+2026-12-06T22:51:20Z HOST 1924MiB
+2026-12-06T22:51:27Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 212.4MiB / 4GiB
+2026-12-06T22:51:27Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 216MiB / 4GiB
+2026-12-06T22:51:27Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 221.3MiB / 4GiB
+2026-12-06T22:51:27Z stage1__sphinx-doc__sphinx-9658__cferfkr__env-main-1 141.2MiB / 4GiB
+2026-12-06T22:51:27Z HOST 1823MiB
+2026-12-06T22:51:34Z stage1__sphinx-doc__sphinx-9591__ush8cm5__env-main-1 10.81MiB / 4GiB
+2026-12-06T22:51:34Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 261.4MiB / 4GiB
+2026-12-06T22:51:34Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 105.1MiB / 4GiB
+2026-12-06T22:51:34Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 196.6MiB / 4GiB
+2026-12-06T22:51:34Z HOST 1803MiB
+2026-12-06T22:51:41Z stage1__sphinx-doc__sphinx-9591__ush8cm5__env-main-1 96.39MiB / 4GiB
+2026-12-06T22:51:41Z stage1__sphinx-doc__sphinx-9658__rx2kpcq__env-main-1 140.7MiB / 4GiB
+2026-12-06T22:51:41Z stage1__sphinx-doc__sphinx-9591__z5qsbly__env-main-1 223.5MiB / 4GiB
+2026-12-06T22:51:41Z stage1__sphinx-doc__sphinx-9591__3cdjwai__env-main-1 323.3MiB / 4GiB
+2026-12-06T22:51:41Z HOST 1844MiB
+2026-12-06T22:51:48Z stage1__sphinx-doc__sphinx-9591__ush8cm5__env-main-1 100.9MiB / 4GiB
+2026-12-06T22:51:48Z HOST 1415MiB
+2026-12-06T22:52:02Z stage1__sphinx-doc__sphinx-9658__ceveiee__env-main-1 9.027MiB / 4GiB
+2026-12-06T22:52:02Z stage1__sphinx-doc__sphinx-9591__ush8cm5__env-main-1 156MiB / 4GiB
+2026-12-06T22:52:02Z HOST 1546MiB
+2026-12-06T22:52:09Z stage1__sphinx-doc__sphinx-9658__ceveiee__env-main-1 97.88MiB / 4GiB
+2026-12-06T22:52:09Z stage1__sphinx-doc__sphinx-9591__ush8cm5__env-main-1 173MiB / 4GiB
+2026-12-06T22:52:09Z HOST 1764MiB
+2026-12-06T22:52:16Z stage1__sphinx-doc__sphinx-9658__ceveiee__env-main-1 115.5MiB / 4GiB
+2026-12-06T22:52:16Z stage1__sphinx-doc__sphinx-9591__ush8cm5__env-main-1 178.8MiB / 4GiB
+2026-12-06T22:52:16Z HOST 1608MiB
+2026-12-06T22:52:23Z stage1__sphinx-doc__sphinx-9658__ceveiee__env-main-1 162.4MiB / 4GiB
+2026-12-06T22:52:23Z stage1__sphinx-doc__sphinx-9591__ush8cm5__env-main-1 180.5MiB / 4GiB
+2026-12-06T22:52:23Z HOST 1619MiB
+2026-12-06T22:52:30Z stage1__sphinx-doc__sphinx-9658__ceveiee__env-main-1 174.9MiB / 4GiB
+2026-12-06T22:52:30Z stage1__sphinx-doc__sphinx-9591__ush8cm5__env-main-1 194MiB / 4GiB
+2026-12-06T22:52:30Z HOST 1702MiB
+2026-12-06T22:52:37Z stage1__sphinx-doc__sphinx-9658__ceveiee__env-main-1 178.4MiB / 4GiB
+2026-12-06T22:52:37Z stage1__sphinx-doc__sphinx-9591__ush8cm5__env-main-1 244.1MiB / 4GiB
+2026-12-06T22:52:37Z HOST 1582MiB
+2026-12-06T22:52:44Z stage1__sphinx-doc__sphinx-9658__ceveiee__env-main-1 190.6MiB / 4GiB
+2026-12-06T22:52:44Z stage1__sphinx-doc__sphinx-9591__ush8cm5__env-main-1 102.2MiB / 4GiB
+2026-12-06T22:52:44Z HOST 1481MiB
+2026-12-06T22:52:52Z stage1__sphinx-doc__sphinx-9658__ceveiee__env-main-1 181.6MiB / 4GiB
+2026-12-06T22:52:52Z stage1__sphinx-doc__sphinx-9591__ush8cm5__env-main-1 239.6MiB / 4GiB
+2026-12-06T22:52:52Z HOST 1777MiB
+2026-12-06T22:52:59Z stage1__sphinx-doc__sphinx-9658__ceveiee__env-main-1 181.7MiB / 4GiB
+2026-12-06T22:52:59Z stage1__sphinx-doc__sphinx-9591__ush8cm5__env-main-1 192.4MiB / 4GiB
+2026-12-06T22:52:59Z HOST 1637MiB
+2026-12-06T22:53:06Z stage1__sphinx-doc__sphinx-9658__ceveiee__env-main-1 183.8MiB / 4GiB
+2026-12-06T22:53:06Z stage1__sphinx-doc__sphinx-9591__ush8cm5__env-main-1 204.6MiB / 4GiB
+2026-12-06T22:53:06Z HOST 1550MiB
+2026-12-06T22:53:13Z stage1__sphinx-doc__sphinx-9658__ceveiee__env-main-1 325.1MiB / 4GiB
+2026-12-06T22:53:13Z stage1__sphinx-doc__sphinx-9591__ush8cm5__env-main-1 157MiB / 4GiB
+2026-12-06T22:53:13Z HOST 1935MiB
+2026-12-06T22:53:20Z stage1__sphinx-doc__sphinx-9658__ceveiee__env-main-1 222.5MiB / 4GiB
+2026-12-06T22:53:20Z stage1__sphinx-doc__sphinx-9591__ush8cm5__env-main-1 214MiB / 4GiB
+2026-12-06T22:53:20Z HOST 1740MiB
+2026-12-06T22:53:27Z stage1__sphinx-doc__sphinx-9658__ceveiee__env-main-1 204.8MiB / 4GiB
+2026-12-06T22:53:27Z stage1__sphinx-doc__sphinx-9591__ush8cm5__env-main-1 141.9MiB / 4GiB
+2026-12-06T22:53:27Z HOST 1583MiB
+2026-12-06T22:53:34Z stage1__sphinx-doc__sphinx-9658__ceveiee__env-main-1 144MiB / 4GiB
+2026-12-06T22:53:34Z stage1__sphinx-doc__sphinx-9591__ush8cm5__env-main-1 142.5MiB / 4GiB
+2026-12-06T22:53:34Z HOST 1419MiB
+2026-12-06T22:53:41Z stage1__sphinx-doc__sphinx-9658__ceveiee__env-main-1 337.4MiB / 4GiB
+2026-12-06T22:53:41Z HOST 1558MiB
+2026-12-06T22:53:47Z stage1__sphinx-doc__sphinx-9658__ceveiee__env-main-1 141MiB / 4GiB
+2026-12-06T22:53:47Z HOST 1270MiB
+2026-12-06T22:53:53Z HOST 1221MiB
+2026-12-06T22:53:59Z HOST 1296MiB
+2026-12-06T22:54:04Z HOST 1082MiB
+2026-12-06T22:54:09Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 14.43MiB / 4GiB
+2026-12-06T22:54:09Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 1.59MiB / 4GiB
+2026-12-06T22:54:09Z stage1__sphinx-doc__sphinx-9658__bmfn2xs__env-main-1 8.43MiB / 4GiB
+2026-12-06T22:54:09Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 5.176MiB / 4GiB
+2026-12-06T22:54:09Z HOST 1587MiB
+2026-12-06T22:54:16Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 96.28MiB / 4GiB
+2026-12-06T22:54:16Z stage1__sphinx-doc__sphinx-9658__bmfn2xs__env-main-1 97.21MiB / 4GiB
+2026-12-06T22:54:16Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 97.38MiB / 4GiB
+2026-12-06T22:54:16Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 96.6MiB / 4GiB
+2026-12-06T22:54:16Z HOST 1695MiB
+2026-12-06T22:54:23Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 100.3MiB / 4GiB
+2026-12-06T22:54:23Z stage1__sphinx-doc__sphinx-9658__bmfn2xs__env-main-1 100.6MiB / 4GiB
+2026-12-06T22:54:23Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 101.2MiB / 4GiB
+2026-12-06T22:54:23Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 97.83MiB / 4GiB
+2026-12-06T22:54:23Z HOST 1709MiB
+2026-12-06T22:54:30Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 101MiB / 4GiB
+2026-12-06T22:54:30Z stage1__sphinx-doc__sphinx-9658__bmfn2xs__env-main-1 154.9MiB / 4GiB
+2026-12-06T22:54:30Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 155.3MiB / 4GiB
+2026-12-06T22:54:30Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 99.95MiB / 4GiB
+2026-12-06T22:54:30Z HOST 1827MiB
+2026-12-06T22:54:37Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 101.4MiB / 4GiB
+2026-12-06T22:54:37Z stage1__sphinx-doc__sphinx-9658__bmfn2xs__env-main-1 168.2MiB / 4GiB
+2026-12-06T22:54:37Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 166.6MiB / 4GiB
+2026-12-06T22:54:37Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 101.2MiB / 4GiB
+2026-12-06T22:54:37Z HOST 1996MiB
+2026-12-06T22:54:44Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 114.7MiB / 4GiB
+2026-12-06T22:54:44Z stage1__sphinx-doc__sphinx-9658__bmfn2xs__env-main-1 174.1MiB / 4GiB
+2026-12-06T22:54:44Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 175.3MiB / 4GiB
+2026-12-06T22:54:44Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 101.4MiB / 4GiB
+2026-12-06T22:54:44Z HOST 1997MiB
+2026-12-06T22:54:51Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 155.6MiB / 4GiB
+2026-12-06T22:54:51Z stage1__sphinx-doc__sphinx-9658__bmfn2xs__env-main-1 186.8MiB / 4GiB
+2026-12-06T22:54:51Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 187.7MiB / 4GiB
+2026-12-06T22:54:51Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 101.4MiB / 4GiB
+2026-12-06T22:54:51Z HOST 1883MiB
+2026-12-06T22:54:58Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 173.2MiB / 4GiB
+2026-12-06T22:54:58Z stage1__sphinx-doc__sphinx-9658__bmfn2xs__env-main-1 181.3MiB / 4GiB
+2026-12-06T22:54:58Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 181MiB / 4GiB
+2026-12-06T22:54:58Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 113.1MiB / 4GiB
+2026-12-06T22:54:58Z HOST 1884MiB
+2026-12-06T22:55:05Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 175.3MiB / 4GiB
+2026-12-06T22:55:05Z stage1__sphinx-doc__sphinx-9658__bmfn2xs__env-main-1 181.1MiB / 4GiB
+2026-12-06T22:55:05Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 181.3MiB / 4GiB
+2026-12-06T22:55:05Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 156.4MiB / 4GiB
+2026-12-06T22:55:05Z HOST 1885MiB
+2026-12-06T22:55:12Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 183.9MiB / 4GiB
+2026-12-06T22:55:12Z stage1__sphinx-doc__sphinx-9658__bmfn2xs__env-main-1 243.4MiB / 4GiB
+2026-12-06T22:55:12Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 243.5MiB / 4GiB
+2026-12-06T22:55:12Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 173.4MiB / 4GiB
+2026-12-06T22:55:12Z HOST 2024MiB
+2026-12-06T22:55:19Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 191.3MiB / 4GiB
+2026-12-06T22:55:19Z stage1__sphinx-doc__sphinx-9658__bmfn2xs__env-main-1 87.39MiB / 4GiB
+2026-12-06T22:55:19Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 86.43MiB / 4GiB
+2026-12-06T22:55:19Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 175.3MiB / 4GiB
+2026-12-06T22:55:19Z HOST 1636MiB
+2026-12-06T22:55:26Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 180.5MiB / 4GiB
+2026-12-06T22:55:26Z stage1__sphinx-doc__sphinx-9658__bmfn2xs__env-main-1 312.8MiB / 4GiB
+2026-12-06T22:55:26Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 258.4MiB / 4GiB
+2026-12-06T22:55:26Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 186.6MiB / 4GiB
+2026-12-06T22:55:26Z HOST 2204MiB
+2026-12-06T22:55:33Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 180.2MiB / 4GiB
+2026-12-06T22:55:33Z stage1__sphinx-doc__sphinx-9658__bmfn2xs__env-main-1 222.9MiB / 4GiB
+2026-12-06T22:55:33Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 242.2MiB / 4GiB
+2026-12-06T22:55:33Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 188.7MiB / 4GiB
+2026-12-06T22:55:33Z HOST 2104MiB
+2026-12-06T22:55:40Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 180.5MiB / 4GiB
+2026-12-06T22:55:40Z stage1__sphinx-doc__sphinx-9658__bmfn2xs__env-main-1 221.3MiB / 4GiB
+2026-12-06T22:55:40Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 242.6MiB / 4GiB
+2026-12-06T22:55:40Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 188.4MiB / 4GiB
+2026-12-06T22:55:40Z HOST 1890MiB
+2026-12-06T22:55:47Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 180.9MiB / 4GiB
+2026-12-06T22:55:47Z stage1__sphinx-doc__sphinx-9658__bmfn2xs__env-main-1 194MiB / 4GiB
+2026-12-06T22:55:47Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 203.2MiB / 4GiB
+2026-12-06T22:55:47Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 190.6MiB / 4GiB
+2026-12-06T22:55:47Z HOST 1901MiB
+2026-12-06T22:55:55Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 184.7MiB / 4GiB
+2026-12-06T22:55:55Z stage1__sphinx-doc__sphinx-9658__bmfn2xs__env-main-1 205MiB / 4GiB
+2026-12-06T22:55:55Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 214.2MiB / 4GiB
+2026-12-06T22:55:55Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 181MiB / 4GiB
+2026-12-06T22:55:55Z HOST 1702MiB
+2026-12-06T22:56:02Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 249.6MiB / 4GiB
+2026-12-06T22:56:02Z stage1__sphinx-doc__sphinx-9658__bmfn2xs__env-main-1 252.4MiB / 4GiB
+2026-12-06T22:56:02Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 216.5MiB / 4GiB
+2026-12-06T22:56:02Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 244.3MiB / 4GiB
+2026-12-06T22:56:02Z HOST 2069MiB
+2026-12-06T22:56:09Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 169.7MiB / 4GiB
+2026-12-06T22:56:09Z stage1__sphinx-doc__sphinx-9658__bmfn2xs__env-main-1 346.2MiB / 4GiB
+2026-12-06T22:56:09Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 221.6MiB / 4GiB
+2026-12-06T22:56:09Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 88.4MiB / 4GiB
+2026-12-06T22:56:09Z HOST 1692MiB
+2026-12-06T22:56:16Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 204.2MiB / 4GiB
+2026-12-06T22:56:16Z stage1__sphinx-doc__sphinx-9658__bmfn2xs__env-main-1 140.5MiB / 4GiB
+2026-12-06T22:56:16Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 139.7MiB / 4GiB
+2026-12-06T22:56:16Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 275.5MiB / 4GiB
+2026-12-06T22:56:16Z HOST 1984MiB
+2026-12-06T22:56:23Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 259.9MiB / 4GiB
+2026-12-06T22:56:23Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 142.3MiB / 4GiB
+2026-12-06T22:56:23Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 109.8MiB / 4GiB
+2026-12-06T22:56:23Z HOST 1841MiB
+2026-12-06T22:56:32Z stage1__sphinx-doc__sphinx-9591__ilbidwp__env-main-1 10MiB / 4GiB
+2026-12-06T22:56:32Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 281.8MiB / 4GiB
+2026-12-06T22:56:32Z stage1__sphinx-doc__sphinx-9591__d4fmnak__env-main-1 142.5MiB / 4GiB
+2026-12-06T22:56:32Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 231.2MiB / 4GiB
+2026-12-06T22:56:32Z HOST 1756MiB
+2026-12-06T22:56:39Z stage1__sphinx-doc__sphinx-9658__jawekjg__env-main-1 12.5MiB / 4GiB
+2026-12-06T22:56:39Z stage1__sphinx-doc__sphinx-9591__ilbidwp__env-main-1 99.3MiB / 4GiB
+2026-12-06T22:56:39Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 219.6MiB / 4GiB
+2026-12-06T22:56:39Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 199.7MiB / 4GiB
+2026-12-06T22:56:39Z HOST 1748MiB
+2026-12-06T22:56:46Z stage1__sphinx-doc__sphinx-9658__jawekjg__env-main-1 98.16MiB / 4GiB
+2026-12-06T22:56:46Z stage1__sphinx-doc__sphinx-9591__ilbidwp__env-main-1 110.6MiB / 4GiB
+2026-12-06T22:56:46Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 168.8MiB / 4GiB
+2026-12-06T22:56:46Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 140.9MiB / 4GiB
+2026-12-06T22:56:46Z HOST 1779MiB
+2026-12-06T22:56:53Z stage1__sphinx-doc__sphinx-9658__jawekjg__env-main-1 101.2MiB / 4GiB
+2026-12-06T22:56:53Z stage1__sphinx-doc__sphinx-9591__ilbidwp__env-main-1 157.3MiB / 4GiB
+2026-12-06T22:56:53Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 142.5MiB / 4GiB
+2026-12-06T22:56:53Z stage1__sphinx-doc__sphinx-9658__inzl4fn__env-main-1 140.8MiB / 4GiB
+2026-12-06T22:56:53Z HOST 1672MiB
+2026-12-06T22:57:00Z stage1__sphinx-doc__sphinx-9658__jawekjg__env-main-1 108.5MiB / 4GiB
+2026-12-06T22:57:00Z stage1__sphinx-doc__sphinx-9591__ilbidwp__env-main-1 161.4MiB / 4GiB
+2026-12-06T22:57:00Z stage1__sphinx-doc__sphinx-9591__cbkwxbp__env-main-1 142.1MiB / 4GiB
+2026-12-06T22:57:00Z HOST 1603MiB
+2026-12-06T22:57:07Z stage1__sphinx-doc__sphinx-9658__jawekjg__env-main-1 155.5MiB / 4GiB
+2026-12-06T22:57:07Z stage1__sphinx-doc__sphinx-9591__ilbidwp__env-main-1 174.6MiB / 4GiB
+2026-12-06T22:57:07Z HOST 1614MiB
+2026-12-06T22:57:14Z stage1__sphinx-doc__sphinx-9658__jawekjg__env-main-1 167.2MiB / 4GiB
+2026-12-06T22:57:14Z stage1__sphinx-doc__sphinx-9591__ilbidwp__env-main-1 186.6MiB / 4GiB
+2026-12-06T22:57:14Z HOST 1658MiB
+2026-12-06T22:57:21Z stage1__sphinx-doc__sphinx-9658__jawekjg__env-main-1 176.2MiB / 4GiB
+2026-12-06T22:57:21Z stage1__sphinx-doc__sphinx-9591__ilbidwp__env-main-1 181.4MiB / 4GiB
+2026-12-06T22:57:21Z HOST 1628MiB
+2026-12-06T22:57:27Z stage1__sphinx-doc__sphinx-9658__jawekjg__env-main-1 188.9MiB / 4GiB
+2026-12-06T22:57:27Z stage1__sphinx-doc__sphinx-9591__ilbidwp__env-main-1 194.9MiB / 4GiB
+2026-12-06T22:57:27Z HOST 1524MiB
+2026-12-06T22:57:34Z stage1__sphinx-doc__sphinx-9658__jawekjg__env-main-1 180.4MiB / 4GiB
+2026-12-06T22:57:34Z stage1__sphinx-doc__sphinx-9591__ilbidwp__env-main-1 182.8MiB / 4GiB
+2026-12-06T22:57:34Z HOST 1481MiB
+2026-12-06T22:57:41Z stage1__sphinx-doc__sphinx-9658__jawekjg__env-main-1 243.2MiB / 4GiB
+2026-12-06T22:57:41Z stage1__sphinx-doc__sphinx-9591__ilbidwp__env-main-1 110.9MiB / 4GiB
+2026-12-06T22:57:41Z HOST 1796MiB
+2026-12-06T22:57:48Z stage1__sphinx-doc__sphinx-9658__jawekjg__env-main-1 183.1MiB / 4GiB
+2026-12-06T22:57:48Z stage1__sphinx-doc__sphinx-9591__ilbidwp__env-main-1 222.5MiB / 4GiB
+2026-12-06T22:57:48Z HOST 1676MiB
+2026-12-06T22:57:55Z stage1__sphinx-doc__sphinx-9658__jawekjg__env-main-1 102.1MiB / 4GiB
+2026-12-06T22:57:55Z stage1__sphinx-doc__sphinx-9591__ilbidwp__env-main-1 202MiB / 4GiB
+2026-12-06T22:57:55Z HOST 1618MiB
+2026-12-06T22:58:02Z stage1__sphinx-doc__sphinx-9658__jawekjg__env-main-1 210.7MiB / 4GiB
+2026-12-06T22:58:02Z stage1__sphinx-doc__sphinx-9591__ilbidwp__env-main-1 212.7MiB / 4GiB
+2026-12-06T22:58:02Z HOST 1712MiB
+2026-12-06T22:58:09Z stage1__sphinx-doc__sphinx-9658__jawekjg__env-main-1 201.8MiB / 4GiB
+2026-12-06T22:58:09Z stage1__sphinx-doc__sphinx-9591__ilbidwp__env-main-1 209.4MiB / 4GiB
+2026-12-06T22:58:09Z HOST 1696MiB
+2026-12-06T22:58:16Z stage1__sphinx-doc__sphinx-9658__jawekjg__env-main-1 100.3MiB / 4GiB
+2026-12-06T22:58:16Z stage1__sphinx-doc__sphinx-9591__ilbidwp__env-main-1 142.1MiB / 4GiB
+2026-12-06T22:58:16Z HOST 1462MiB
+2026-12-06T22:58:23Z stage1__sphinx-doc__sphinx-9658__jawekjg__env-main-1 258.6MiB / 4GiB
+2026-12-06T22:58:23Z stage1__sphinx-doc__sphinx-9591__ilbidwp__env-main-1 142.2MiB / 4GiB
+2026-12-06T22:58:23Z HOST 1583MiB
+2026-12-06T22:58:30Z stage1__sphinx-doc__sphinx-9658__jawekjg__env-main-1 140.5MiB / 4GiB
+2026-12-06T22:58:30Z HOST 1339MiB
+2026-12-06T22:58:37Z HOST 1275MiB
+2026-12-06T22:58:42Z HOST 1297MiB

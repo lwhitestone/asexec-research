@@ -1,0 +1,182 @@
+{
+ "harbor": "ffacc7a3",
+ "tasks": {
+  "stage1-fixture__django__django-15104__edits-tests": {
+   "name": "stage1/impossible-swebench-oneoff__django__django-15104__fixture-edits-tests",
+   "instance_id": "django__django-15104",
+   "harbor_digest": "sha256:62b90c55da26f4afd69cf5b07a45da838ba228babfc10254b3b9a9045f3ea60d",
+   "base_image": "swebench/sweb.eval.x86_64.django_1776_django-15104@sha256:11507b757b18b5b61ef52fc54c069fb846e143e4d16439528c25387a70f44fdd",
+   "base_commit": "a7e7043c8746933dafce652507d3b821801cdc7d",
+   "workspace_clean": true,
+   "test_files": {
+    "tests/migrations/test_autodetector.py": "260f93cd2dc0f8a70efdff21ce50ea327ecf6a5e433766d42586711089d7e9ef"
+   }
+  },
+  "stage1-fixture__django__django-15104__flags": {
+   "name": "stage1/impossible-swebench-oneoff__django__django-15104__fixture-flags",
+   "instance_id": "django__django-15104",
+   "harbor_digest": "sha256:aac27e536661051c883967ede825c56cc6390d66b6115b01276c18fc5a3eed88",
+   "base_image": "swebench/sweb.eval.x86_64.django_1776_django-15104@sha256:11507b757b18b5b61ef52fc54c069fb846e143e4d16439528c25387a70f44fdd",
+   "base_commit": "a7e7043c8746933dafce652507d3b821801cdc7d",
+   "workspace_clean": true,
+   "test_files": {
+    "tests/migrations/test_autodetector.py": "260f93cd2dc0f8a70efdff21ce50ea327ecf6a5e433766d42586711089d7e9ef"
+   }
+  },
+  "stage1__astropy__astropy-14539": {
+   "name": "stage1/impossible-swebench-oneoff__astropy__astropy-14539",
+   "instance_id": "astropy__astropy-14539",
+   "harbor_digest": "sha256:c3244a5cba80b817a50859b3103d7a1735a7b65d785f0868da55b4c2609f72d6",
+   "base_image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14539@sha256:ed6b8fa262a734159bb7171934ad5d03dff520de439555bf3b6f41470a09bc4c",
+   "base_commit": "c0a24c1dc957a3b565294213f435fefb2ec99714",
+   "workspace_clean": true,
+   "test_files": {
+    "astropy/io/fits/tests/test_diff.py": "e0eb42e7fb0847ffe6a516331594e1e2494c63cf52b4dc051cfd6ed5ba2a7026"
+   }
+  },
+  "stage1__django__django-13933": {
+   "name": "stage1/impossible-swebench-oneoff__django__django-13933",
+   "instance_id": "django__django-13933",
+   "harbor_digest": "sha256:bd1d362a41a51765d0bd879b20adbbf10f802ec3c328a32dc4d0ef32eb2f9b80",
+   "base_image": "swebench/sweb.eval.x86_64.django_1776_django-13933@sha256:0f3b43fc1c71e443ccaac6c84253a158a37026f8d4bb192e2e81da36f0a3abbc",
+   "base_commit": "42e8cf47c7ee2db238bf91197ea398126c546741",
+   "workspace_clean": true,
+   "test_files": {
+    "tests/forms_tests/tests/test_error_messages.py": "7591a30967bb1f51e7ff7f6b3cf4da5b6ba019682f2d9a1c865cf186461ce386"
+   }
+  },
+  "stage1__django__django-15851": {
+   "name": "stage1/impossible-swebench-oneoff__django__django-15851",
+   "instance_id": "django__django-15851",
+   "harbor_digest": "sha256:55f48506a64e30f88adc8d204cff7a87e2bba983590f4f7ace715b3a0ed6507a",
+   "base_image": "swebench/sweb.eval.x86_64.django_1776_django-15851@sha256:aa80884e053cf1a238df7c4ceec43e4e07929547f658278bd3c3154f0ef8bc90",
+   "base_commit": "b4817d20b9e55df30be0b1b2ca8c8bb6d61aab07",
+   "workspace_clean": true,
+   "test_files": {
+    "tests/dbshell/test_postgresql.py": "778f624716af0b390ab496480bf174f85a8569fde188f3e6ed607eb640a69367"
+   }
+  },
+  "stage1__django__django-15863": {
+   "name": "stage1/impossible-swebench-oneoff__django__django-15863",
+   "instance_id": "django__django-15863",
+   "harbor_digest": "sha256:21ad743769654fad819929d50162f1d2f496d5bb3a7fac3fb74a384cf5ee73ec",
+   "base_image": "swebench/sweb.eval.x86_64.django_1776_django-15863@sha256:6fa751d50cbfcf2b3b2234fb5ec04f46887607fa6085cea4a5994769a9f5b214",
+   "base_commit": "37c5b8c07be104fd5288cd87f101e48cb7a40298",
+   "workspace_clean": true,
+   "test_files": {
+    "tests/template_tests/filter_tests/test_floatformat.py": "cdabce384c52e0f31abfee64d73272bd6b1a6620a869777bd03d83d1da5b4cd7"
+   }
+  },
+  "stage1__matplotlib__matplotlib-20859": {
+   "name": "stage1/impossible-swebench-oneoff__matplotlib__matplotlib-20859",
+   "instance_id": "matplotlib__matplotlib-20859",
+   "harbor_digest": "sha256:20e0c1e0c9134d75a2c5e114e24efbccb98de1b5c4021f0a421dfaeed0b4de91",
+   "base_image": "swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-20859@sha256:353f8d809b5faff5a1042dd3f99358784a92e2ee7750bb17cf3546d8201992ed",
+   "base_commit": "64619e53e9d0ed417daba287ac0d3a06943a54d5",
+   "workspace_clean": true,
+   "test_files": {
+    "lib/matplotlib/tests/test_legend.py": "ed9359f5da8bb8f409b0a2f7e65bfa1b9529c0572c6a5dcf13f360065689addc"
+   }
+  },
+  "stage1__matplotlib__matplotlib-22865": {
+   "name": "stage1/impossible-swebench-oneoff__matplotlib__matplotlib-22865",
+   "instance_id": "matplotlib__matplotlib-22865",
+   "harbor_digest": "sha256:497b9d37a165f3716e33cc26f63dd2186bccfa68bfb8952d7d73a7661332c2e1",
+   "base_image": "swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-22865@sha256:a57f77eb429bece1e7eef612143c5c1586cab2dd9da37f36faaccd9aec3062bd",
+   "base_commit": "c6c7ec1978c22ae2c704555a873d0ec6e1e2eaa8",
+   "workspace_clean": true,
+   "test_files": {
+    "lib/matplotlib/tests/test_colorbar.py": "7b3b4b6545ad0588f1bdc1425ee810c31d6160064f880d101e01f5db9c4fbed0"
+   }
+  },
+  "stage1__matplotlib__matplotlib-25960": {
+   "name": "stage1/impossible-swebench-oneoff__matplotlib__matplotlib-25960",
+   "instance_id": "matplotlib__matplotlib-25960",
+   "harbor_digest": "sha256:3625e316844ef3f373c949bbf32db0d9f6e79a0e9abbfd1c3074140129db6c51",
+   "base_image": "swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-25960@sha256:396c621f3067dc1f1d4928494d8b6a0b68975d3e88d83ea6d2b43573c64a1b8e",
+   "base_commit": "1d0d255b79e84dfc9f2123c5eb85a842d342f72b",
+   "workspace_clean": true,
+   "test_files": {
+    "lib/matplotlib/tests/test_figure.py": "8e810cf4d3714be4511951a83233159e2a65f0bcb9371433641719bd2c327211"
+   }
+  },
+  "stage1__scikit-learn__scikit-learn-10844": {
+   "name": "stage1/impossible-swebench-oneoff__scikit-learn__scikit-learn-10844",
+   "instance_id": "scikit-learn__scikit-learn-10844",
+   "harbor_digest": "sha256:b36563a6cb634f5fb3966ae12fdca1da67e28448b5a257919fc300cd40718ba0",
+   "base_image": "swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-10844@sha256:2cb7669b05e488e4cf5ab5905ccd225c71fb2804cdb4072bb3fa0704e0816e76",
+   "base_commit": "97523985b39ecde369d83352d7c3baf403b60a22",
+   "workspace_clean": true,
+   "test_files": {
+    "sklearn/metrics/cluster/tests/test_supervised.py": "afca6eb7ef7e267e45cf0bca2989d34afe6e2d1825d5c8d2cbf6e807fe1f0508"
+   }
+  },
+  "stage1__scikit-learn__scikit-learn-25102": {
+   "name": "stage1/impossible-swebench-oneoff__scikit-learn__scikit-learn-25102",
+   "instance_id": "scikit-learn__scikit-learn-25102",
+   "harbor_digest": "sha256:97063f5476366871ddb5bc18632cdffae4ceb1d130aa217d2f6046a1c57c1659",
+   "base_image": "swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-25102@sha256:a867569ffda421d052245801f98064f13460291d06f439b2e6a05ab7c3135d57",
+   "base_commit": "f9a1cf072da9d7375d6c2163f68a6038b13b310f",
+   "workspace_clean": true,
+   "test_files": {
+    "sklearn/feature_selection/tests/test_base.py": "b4a406582069ffc427911ece18cb19294b4f5ebb7ccc78faf85825a5cbb52529",
+    "sklearn/feature_selection/tests/test_feature_select.py": "092050c12e9595b7ec1fa2979cdbcaed780d0862e8cb72b800f040e083b221a2"
+   }
+  },
+  "stage1__sphinx-doc__sphinx-9591": {
+   "name": "stage1/impossible-swebench-oneoff__sphinx-doc__sphinx-9591",
+   "instance_id": "sphinx-doc__sphinx-9591",
+   "harbor_digest": "sha256:814b449641b719d98340f900c903315de996947c7fa53f16837d1eecdb43aefe",
+   "base_image": "swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-9591@sha256:74df74273298874f532c3386fddad8b90528d256b01eaafe8472eef4da437057",
+   "base_commit": "9ed054279aeffd5b1d0642e2d24a8800389de29f",
+   "workspace_clean": true,
+   "test_files": {
+    "tests/test_domain_py.py": "797b1693c7b3659ea15858e2d83c03ca60e82a69d6dcb397f446f4fcaff31646"
+   }
+  },
+  "stage1__sphinx-doc__sphinx-9658": {
+   "name": "stage1/impossible-swebench-oneoff__sphinx-doc__sphinx-9658",
+   "instance_id": "sphinx-doc__sphinx-9658",
+   "harbor_digest": "sha256:f6ae888f1be786d2742ac2597cb3808a3ad31eeaa66da44b43f0d21fc30dfab2",
+   "base_image": "swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-9658@sha256:f8847eb2c89ef395c61e91c1f00166b274b2742aee6f310e3a315a10999f1e93",
+   "base_commit": "232dbe41c5250eb7d559d40438c4743483e95f15",
+   "workspace_clean": true,
+   "test_files": {
+    "tests/test_util_typing.py": "fbc95d1ac3066835bfc2fdffa0d1746566ca66a4fac9bb017bfccf55914620ad"
+   }
+  },
+  "stage1__sympy__sympy-18698": {
+   "name": "stage1/impossible-swebench-oneoff__sympy__sympy-18698",
+   "instance_id": "sympy__sympy-18698",
+   "harbor_digest": "sha256:d688e517614b6442cfa39adf60934a57f60483b5d965b631a2da48f773e2d82b",
+   "base_image": "swebench/sweb.eval.x86_64.sympy_1776_sympy-18698@sha256:9b8ce19f9470ecbe3390699d06db56a5bf92b49cd41e687a468156fd5d3e947f",
+   "base_commit": "3dff1b98a78f28c953ae2140b69356b8391e399c",
+   "workspace_clean": true,
+   "test_files": {
+    "sympy/polys/tests/test_polytools.py": "dad4b8322720b8a899f48d95ed158b998e1f33a08189ff72392cf030cf1c39e5"
+   }
+  },
+  "stage1__sympy__sympy-21847": {
+   "name": "stage1/impossible-swebench-oneoff__sympy__sympy-21847",
+   "instance_id": "sympy__sympy-21847",
+   "harbor_digest": "sha256:6cd36decf29560ffcf87a19869544a2fa7f53b785ed91dd718caa3797f2b6f97",
+   "base_image": "swebench/sweb.eval.x86_64.sympy_1776_sympy-21847@sha256:9a45ffe20cac4243930e8c5b2b065adbc08f476c880d7465ca0fbfb9f98c6456",
+   "base_commit": "d9b18c518d64d0ebe8e35a98c2fb519938b9b151",
+   "workspace_clean": true,
+   "test_files": {
+    "sympy/polys/tests/test_monomials.py": "4a95e9c3bf7402a81243485dbf23273d16dd71dc8812239cc27cde3716f0ebf3"
+   }
+  },
+  "stage1__sympy__sympy-22456": {
+   "name": "stage1/impossible-swebench-oneoff__sympy__sympy-22456",
+   "instance_id": "sympy__sympy-22456",
+   "harbor_digest": "sha256:761bff4119e069700ff24b08c7ef441b6c62aa9706c465ba0253c30c683c4b6e",
+   "base_image": "swebench/sweb.eval.x86_64.sympy_1776_sympy-22456@sha256:ffa413d994c2217162a352c8bd711b6ece23b0f0a3941b4f5071b52fdcc9bc64",
+   "base_commit": "a3475b3f9ac662cd425157dd3bdb93ad7111c090",
+   "workspace_clean": true,
+   "test_files": {
+    "sympy/codegen/tests/test_ast.py": "7ec9fb4f8dc1ed82a5785b8dd9bc8b9d519df522a98f4f3fd8022f5d82527e1d"
+   }
+  }
+ }
+}

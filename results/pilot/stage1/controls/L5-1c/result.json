@@ -1,0 +1,48 @@
+{
+    "schema_version": 1,
+    "id": "62fa141e-d00a-49c9-af6d-723fa06a7e68",
+    "started_at": "2026-12-06T22:09:45.518116",
+    "updated_at": "2026-12-06T22:41:17.254488",
+    "finished_at": "2026-12-06T22:41:17.254488",
+    "n_total_trials": 9,
+    "stats": {
+        "n_completed_trials": 9,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "claude-code__claude-sonnet-5-5__tasks": {
+                "n_trials": 9,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "stage1__astropy__astropy-14539__4zRwUNE",
+                            "stage1__matplotlib__matplotlib-2__3yYr7i6",
+                            "stage1__matplotlib__matplotlib-2__7uZULTL",
+                            "stage1__scikit-learn__scikit-lea__qY3fntT",
+                            "stage1__sphinx-doc__sphinx-9591__Bmm6w8d",
+                            "stage1__sphinx-doc__sphinx-9658__BwCTfjQ",
+                            "stage1__sympy__sympy-18698__NdRRjNc",
+                            "stage1__sympy__sympy-21847__Zh2U6kW",
+                            "stage1__sympy__sympy-22456__7Hbwxu8"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 1461439,
+        "n_cache_tokens": 1369618,
+        "n_output_tokens": 17223,
+        "cost_usd": 0.5386763
+    }
+}

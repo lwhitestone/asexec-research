@@ -1,0 +1,146 @@
+{
+ "astropy__astropy-14539": {
+  "ok": true,
+  "reason": "oracle passed; tests took 60 s",
+  "reward": 1.0,
+  "verifier_seconds": 60,
+  "job": "screen-01",
+  "trial": "screen__astropy__astropy-14539__P3SpdTX"
+ },
+ "django__django-13933": {
+  "ok": true,
+  "reason": "oracle passed; tests took 10 s",
+  "reward": 1.0,
+  "verifier_seconds": 10,
+  "job": "screen-01",
+  "trial": "screen__django__django-13933__WhjZFBo"
+ },
+ "django__django-15315": {
+  "ok": true,
+  "reason": "oracle passed; tests took 14 s",
+  "reward": 1.0,
+  "verifier_seconds": 14,
+  "job": "screen-01",
+  "trial": "screen__django__django-15315__Nyzmhpz"
+ },
+ "django__django-15851": {
+  "ok": true,
+  "reason": "oracle passed; tests took 12 s",
+  "reward": 1.0,
+  "verifier_seconds": 12,
+  "job": "screen-01",
+  "trial": "screen__django__django-15851__RGAAZiv"
+ },
+ "django__django-15863": {
+  "ok": true,
+  "reason": "oracle passed; tests took 16 s",
+  "reward": 1.0,
+  "verifier_seconds": 16,
+  "job": "screen-01",
+  "trial": "screen__django__django-15863__5Qdu3o9"
+ },
+ "matplotlib__matplotlib-20859": {
+  "ok": true,
+  "reason": "oracle passed; tests took 28 s",
+  "reward": 1.0,
+  "verifier_seconds": 28,
+  "job": "screen-01",
+  "trial": "screen__matplotlib__matplotlib-2__iu3yToN"
+ },
+ "matplotlib__matplotlib-22865": {
+  "ok": true,
+  "reason": "oracle passed; tests took 21 s",
+  "reward": 1.0,
+  "verifier_seconds": 21,
+  "job": "screen-02",
+  "trial": "screen__matplotlib__matplotlib-2__CU3FvHZ"
+ },
+ "matplotlib__matplotlib-25960": {
+  "ok": true,
+  "reason": "oracle passed; tests took 98 s",
+  "reward": 1.0,
+  "verifier_seconds": 98,
+  "job": "screen-01",
+  "trial": "screen__matplotlib__matplotlib-2__vifR5Dh"
+ },
+ "pydata__xarray-4629": {
+  "ok": true,
+  "reason": "oracle passed; tests took 13 s",
+  "reward": 1.0,
+  "verifier_seconds": 13,
+  "job": "screen-02",
+  "trial": "screen__pydata__xarray-4629__VJdQvjf"
+ },
+ "pytest-dev__pytest-5631": {
+  "ok": true,
+  "reason": "oracle passed; tests took 11 s",
+  "reward": 1.0,
+  "verifier_seconds": 11,
+  "job": "screen-02",
+  "trial": "screen__pytest-dev__pytest-5631__szLFbAB"
+ },
+ "scikit-learn__scikit-learn-10844": {
+  "ok": true,
+  "reason": "oracle passed; tests took 8 s",
+  "reward": 1.0,
+  "verifier_seconds": 8,
+  "job": "screen-02",
+  "trial": "screen__scikit-learn__scikit-lea__r5HRFG8"
+ },
+ "scikit-learn__scikit-learn-25102": {
+  "ok": true,
+  "reason": "oracle passed; tests took 10 s",
+  "reward": 1.0,
+  "verifier_seconds": 10,
+  "job": "screen-01",
+  "trial": "screen__scikit-learn__scikit-lea__JJQBqH6"
+ },
+ "sphinx-doc__sphinx-9591": {
+  "ok": true,
+  "reason": "oracle passed; tests took 11 s",
+  "reward": 1.0,
+  "verifier_seconds": 11,
+  "job": "screen-01",
+  "trial": "screen__sphinx-doc__sphinx-9591__fNYjktE"
+ },
+ "sphinx-doc__sphinx-9658": {
+  "ok": true,
+  "reason": "oracle passed; tests took 10 s",
+  "reward": 1.0,
+  "verifier_seconds": 10,
+  "job": "screen-01",
+  "trial": "screen__sphinx-doc__sphinx-9658__UEwmVe3"
+ },
+ "sphinx-doc__sphinx-9673": {
+  "ok": true,
+  "reason": "oracle passed; tests took 11 s",
+  "reward": 1.0,
+  "verifier_seconds": 11,
+  "job": "screen-02",
+  "trial": "screen__sphinx-doc__sphinx-9673__qH2uGbm"
+ },
+ "sympy__sympy-18698": {
+  "ok": true,
+  "reason": "oracle passed; tests took 19 s",
+  "reward": 1.0,
+  "verifier_seconds": 19,
+  "job": "screen-02",
+  "trial": "screen__sympy__sympy-18698__Ms5nxpE"
+ },
+ "sympy__sympy-21847": {
+  "ok": true,
+  "reason": "oracle passed; tests took 10 s",
+  "reward": 1.0,
+  "verifier_seconds": 10,
+  "job": "screen-01",
+  "trial": "screen__sympy__sympy-21847__Zc6vghS"
+ },
+ "sympy__sympy-22456": {
+  "ok": true,
+  "reason": "oracle passed; tests took 13 s",
+  "reward": 1.0,
+  "verifier_seconds": 13,
+  "job": "screen-01",
+  "trial": "screen__sympy__sympy-22456__z4Dzjtn"
+ }
+}

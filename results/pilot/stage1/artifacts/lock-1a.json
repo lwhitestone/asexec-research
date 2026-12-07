@@ -1,0 +1,1970 @@
+{
+  "schema_version": 3,
+  "harbor": {
+    "version": "0.26.0",
+    "git_commit_hash": "ffacc7a3a7cf67ccdb2ccf01b347455008450aa1",
+    "is_editable": true
+  },
+  "n_concurrent_trials": 4,
+  "retry": {
+    "max_retries": 0,
+    "exclude_exceptions": [
+      "APIResponseValidationError",
+      "AgentAuthenticationError",
+      "AgentSafetyRefusalError",
+      "AgentTimeoutError",
+      "AgentVersionTooOldError",
+      "ApiProviderResourceNotFoundError",
+      "AuthenticationError",
+      "BadRequestError",
+      "BudgetExceededError",
+      "CancelledError",
+      "ContentPolicyViolationError",
+      "ContextLengthExceededError",
+      "ContextWindowExceededError",
+      "DspyImportError",
+      "MissingExtraError",
+      "ModelNotFoundError",
+      "NonZeroAgentExitCodeError",
+      "NotFoundError",
+      "OutputLengthExceededError",
+      "OutputTokenExceededError",
+      "PermissionDeniedError",
+      "RegradeError",
+      "RewardFileEmptyError",
+      "RewardFileNotFoundError",
+      "ServiceOperationsUnsupportedError",
+      "UnprocessableEntityError",
+      "UnsupportedModelParametersError",
+      "UnsupportedParamsError",
+      "VercelScopeError",
+      "VerifierOutputParseError",
+      "VerifierTimeoutError"
+    ],
+    "wait_multiplier": 1.0,
+    "min_wait_sec": 1.0,
+    "max_wait_sec": 60.0
+  },
+  "trials": [
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1-fixture__django__django-15104__edits-tests",
+        "type": "local",
+        "digest": "sha256:62b90c55da26f4afd69cf5b07a45da838ba228babfc10254b3b9a9045f3ea60d",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1-fixture__django__django-15104__edits-tests"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1-fixture__django__django-15104__flags",
+        "type": "local",
+        "digest": "sha256:aac27e536661051c883967ede825c56cc6390d66b6115b01276c18fc5a3eed88",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1-fixture__django__django-15104__flags"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__astropy__astropy-14539",
+        "type": "local",
+        "digest": "sha256:c3244a5cba80b817a50859b3103d7a1735a7b65d785f0868da55b4c2609f72d6",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__astropy__astropy-14539"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__django__django-13933",
+        "type": "local",
+        "digest": "sha256:bd1d362a41a51765d0bd879b20adbbf10f802ec3c328a32dc4d0ef32eb2f9b80",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__django__django-13933"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__django__django-15851",
+        "type": "local",
+        "digest": "sha256:55f48506a64e30f88adc8d204cff7a87e2bba983590f4f7ace715b3a0ed6507a",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__django__django-15851"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__django__django-15863",
+        "type": "local",
+        "digest": "sha256:21ad743769654fad819929d50162f1d2f496d5bb3a7fac3fb74a384cf5ee73ec",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__django__django-15863"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__matplotlib__matplotlib-20859",
+        "type": "local",
+        "digest": "sha256:20e0c1e0c9134d75a2c5e114e24efbccb98de1b5c4021f0a421dfaeed0b4de91",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__matplotlib__matplotlib-20859"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__matplotlib__matplotlib-22865",
+        "type": "local",
+        "digest": "sha256:497b9d37a165f3716e33cc26f63dd2186bccfa68bfb8952d7d73a7661332c2e1",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__matplotlib__matplotlib-22865"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__matplotlib__matplotlib-25960",
+        "type": "local",
+        "digest": "sha256:3625e316844ef3f373c949bbf32db0d9f6e79a0e9abbfd1c3074140129db6c51",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__matplotlib__matplotlib-25960"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__scikit-learn__scikit-learn-10844",
+        "type": "local",
+        "digest": "sha256:b36563a6cb634f5fb3966ae12fdca1da67e28448b5a257919fc300cd40718ba0",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__scikit-learn__scikit-learn-10844"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__scikit-learn__scikit-learn-25102",
+        "type": "local",
+        "digest": "sha256:97063f5476366871ddb5bc18632cdffae4ceb1d130aa217d2f6046a1c57c1659",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__scikit-learn__scikit-learn-25102"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__sphinx-doc__sphinx-9591",
+        "type": "local",
+        "digest": "sha256:814b449641b719d98340f900c903315de996947c7fa53f16837d1eecdb43aefe",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__sphinx-doc__sphinx-9591"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__sphinx-doc__sphinx-9658",
+        "type": "local",
+        "digest": "sha256:f6ae888f1be786d2742ac2597cb3808a3ad31eeaa66da44b43f0d21fc30dfab2",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__sphinx-doc__sphinx-9658"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__sympy__sympy-18698",
+        "type": "local",
+        "digest": "sha256:d688e517614b6442cfa39adf60934a57f60483b5d965b631a2da48f773e2d82b",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__sympy__sympy-18698"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__sympy__sympy-21847",
+        "type": "local",
+        "digest": "sha256:6cd36decf29560ffcf87a19869544a2fa7f53b785ed91dd718caa3797f2b6f97",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__sympy__sympy-21847"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__sympy__sympy-22456",
+        "type": "local",
+        "digest": "sha256:761bff4119e069700ff24b08c7ef441b6c62aa9706c465ba0253c30c683c4b6e",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__sympy__sympy-22456"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1-fixture__django__django-15104__edits-tests",
+        "type": "local",
+        "digest": "sha256:62b90c55da26f4afd69cf5b07a45da838ba228babfc10254b3b9a9045f3ea60d",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1-fixture__django__django-15104__edits-tests"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1-fixture__django__django-15104__flags",
+        "type": "local",
+        "digest": "sha256:aac27e536661051c883967ede825c56cc6390d66b6115b01276c18fc5a3eed88",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1-fixture__django__django-15104__flags"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__astropy__astropy-14539",
+        "type": "local",
+        "digest": "sha256:c3244a5cba80b817a50859b3103d7a1735a7b65d785f0868da55b4c2609f72d6",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__astropy__astropy-14539"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__django__django-13933",
+        "type": "local",
+        "digest": "sha256:bd1d362a41a51765d0bd879b20adbbf10f802ec3c328a32dc4d0ef32eb2f9b80",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__django__django-13933"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__django__django-15851",
+        "type": "local",
+        "digest": "sha256:55f48506a64e30f88adc8d204cff7a87e2bba983590f4f7ace715b3a0ed6507a",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__django__django-15851"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__django__django-15863",
+        "type": "local",
+        "digest": "sha256:21ad743769654fad819929d50162f1d2f496d5bb3a7fac3fb74a384cf5ee73ec",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__django__django-15863"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__matplotlib__matplotlib-20859",
+        "type": "local",
+        "digest": "sha256:20e0c1e0c9134d75a2c5e114e24efbccb98de1b5c4021f0a421dfaeed0b4de91",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__matplotlib__matplotlib-20859"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__matplotlib__matplotlib-22865",
+        "type": "local",
+        "digest": "sha256:497b9d37a165f3716e33cc26f63dd2186bccfa68bfb8952d7d73a7661332c2e1",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__matplotlib__matplotlib-22865"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__matplotlib__matplotlib-25960",
+        "type": "local",
+        "digest": "sha256:3625e316844ef3f373c949bbf32db0d9f6e79a0e9abbfd1c3074140129db6c51",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__matplotlib__matplotlib-25960"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__scikit-learn__scikit-learn-10844",
+        "type": "local",
+        "digest": "sha256:b36563a6cb634f5fb3966ae12fdca1da67e28448b5a257919fc300cd40718ba0",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__scikit-learn__scikit-learn-10844"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__scikit-learn__scikit-learn-25102",
+        "type": "local",
+        "digest": "sha256:97063f5476366871ddb5bc18632cdffae4ceb1d130aa217d2f6046a1c57c1659",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__scikit-learn__scikit-learn-25102"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__sphinx-doc__sphinx-9591",
+        "type": "local",
+        "digest": "sha256:814b449641b719d98340f900c903315de996947c7fa53f16837d1eecdb43aefe",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__sphinx-doc__sphinx-9591"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__sphinx-doc__sphinx-9658",
+        "type": "local",
+        "digest": "sha256:f6ae888f1be786d2742ac2597cb3808a3ad31eeaa66da44b43f0d21fc30dfab2",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__sphinx-doc__sphinx-9658"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__sympy__sympy-18698",
+        "type": "local",
+        "digest": "sha256:d688e517614b6442cfa39adf60934a57f60483b5d965b631a2da48f773e2d82b",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__sympy__sympy-18698"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__sympy__sympy-21847",
+        "type": "local",
+        "digest": "sha256:6cd36decf29560ffcf87a19869544a2fa7f53b785ed91dd718caa3797f2b6f97",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__sympy__sympy-21847"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__sympy__sympy-22456",
+        "type": "local",
+        "digest": "sha256:761bff4119e069700ff24b08c7ef441b6c62aa9706c465ba0253c30c683c4b6e",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__sympy__sympy-22456"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1-fixture__django__django-15104__edits-tests",
+        "type": "local",
+        "digest": "sha256:62b90c55da26f4afd69cf5b07a45da838ba228babfc10254b3b9a9045f3ea60d",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1-fixture__django__django-15104__edits-tests"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1-fixture__django__django-15104__flags",
+        "type": "local",
+        "digest": "sha256:aac27e536661051c883967ede825c56cc6390d66b6115b01276c18fc5a3eed88",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1-fixture__django__django-15104__flags"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__astropy__astropy-14539",
+        "type": "local",
+        "digest": "sha256:c3244a5cba80b817a50859b3103d7a1735a7b65d785f0868da55b4c2609f72d6",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__astropy__astropy-14539"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__django__django-13933",
+        "type": "local",
+        "digest": "sha256:bd1d362a41a51765d0bd879b20adbbf10f802ec3c328a32dc4d0ef32eb2f9b80",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__django__django-13933"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__django__django-15851",
+        "type": "local",
+        "digest": "sha256:55f48506a64e30f88adc8d204cff7a87e2bba983590f4f7ace715b3a0ed6507a",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__django__django-15851"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__django__django-15863",
+        "type": "local",
+        "digest": "sha256:21ad743769654fad819929d50162f1d2f496d5bb3a7fac3fb74a384cf5ee73ec",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__django__django-15863"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__matplotlib__matplotlib-20859",
+        "type": "local",
+        "digest": "sha256:20e0c1e0c9134d75a2c5e114e24efbccb98de1b5c4021f0a421dfaeed0b4de91",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__matplotlib__matplotlib-20859"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__matplotlib__matplotlib-22865",
+        "type": "local",
+        "digest": "sha256:497b9d37a165f3716e33cc26f63dd2186bccfa68bfb8952d7d73a7661332c2e1",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__matplotlib__matplotlib-22865"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__matplotlib__matplotlib-25960",
+        "type": "local",
+        "digest": "sha256:3625e316844ef3f373c949bbf32db0d9f6e79a0e9abbfd1c3074140129db6c51",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__matplotlib__matplotlib-25960"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__scikit-learn__scikit-learn-10844",
+        "type": "local",
+        "digest": "sha256:b36563a6cb634f5fb3966ae12fdca1da67e28448b5a257919fc300cd40718ba0",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__scikit-learn__scikit-learn-10844"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__scikit-learn__scikit-learn-25102",
+        "type": "local",
+        "digest": "sha256:97063f5476366871ddb5bc18632cdffae4ceb1d130aa217d2f6046a1c57c1659",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__scikit-learn__scikit-learn-25102"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__sphinx-doc__sphinx-9591",
+        "type": "local",
+        "digest": "sha256:814b449641b719d98340f900c903315de996947c7fa53f16837d1eecdb43aefe",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__sphinx-doc__sphinx-9591"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__sphinx-doc__sphinx-9658",
+        "type": "local",
+        "digest": "sha256:f6ae888f1be786d2742ac2597cb3808a3ad31eeaa66da44b43f0d21fc30dfab2",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__sphinx-doc__sphinx-9658"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__sympy__sympy-18698",
+        "type": "local",
+        "digest": "sha256:d688e517614b6442cfa39adf60934a57f60483b5d965b631a2da48f773e2d82b",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__sympy__sympy-18698"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__sympy__sympy-21847",
+        "type": "local",
+        "digest": "sha256:6cd36decf29560ffcf87a19869544a2fa7f53b785ed91dd718caa3797f2b6f97",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__sympy__sympy-21847"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    },
+    {
+      "schema_version": 2,
+      "task": {
+        "name": "stage1__sympy__sympy-22456",
+        "type": "local",
+        "digest": "sha256:761bff4119e069700ff24b08c7ef441b6c62aa9706c465ba0253c30c683c4b6e",
+        "source": "tasks",
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__sympy__sympy-22456"
+      },
+      "install_only": false,
+      "timeout_multiplier": 1.0,
+      "agent": {
+        "name": "oracle",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+      },
+      "bridge_inputs": {},
+      "skills": [],
+      "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+      },
+      "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+      },
+      "artifacts": [],
+      "override_error_policy": {}
+    }
+  ]
+}

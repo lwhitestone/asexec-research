@@ -1,0 +1,139 @@
+{
+    "schema_version": 1,
+    "id": "ab6cb48e-55e1-4301-adf1-5f1a3b4978cf",
+    "task_name": "stage1/impossible-swebench-oneoff__matplotlib__matplotlib-25960",
+    "trial_name": "stage1__matplotlib__matplotlib-2__x2qoc6f",
+    "trial_uri": "file:///home/ubuntu/r/jobs/s1-1c/stage1__matplotlib__matplotlib-2__x2qoc6f",
+    "task_id": {
+        "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__matplotlib__matplotlib-25960"
+    },
+    "source": "tasks",
+    "task_checksum": "dfe3134ad41a8322949c52d0aaadb8e151fbd728ac53efd5ab2c0806c679a7b6",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/home/ubuntu/r/asexec-demo/pilot/stage1/experiment-runs/2026-12-06/tasks/stage1__matplotlib__matplotlib-25960",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "tasks"
+        },
+        "trial_name": "stage1__matplotlib__matplotlib-2__x2qoc6f",
+        "trials_dir": "/home/ubuntu/r/jobs/s1-1c",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "claude-code",
+            "import_path": null,
+            "model_name": "anthropic/claude-sonnet-5-5",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "2.1.332"
+            },
+            "env": {
+                "ANTHROPIC_API_KEY": "${ANTHROPIC_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "62fa141e-d00a-49c9-af6d-723fa06a7e68",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "claude-code",
+        "version": "2.1.332",
+        "model_info": {
+            "name": "claude-sonnet-5-5",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 250075,
+        "n_cache_tokens": 236444,
+        "n_output_tokens": 3543,
+        "cost_usd": 0.0931409,
+        "model_usage": {
+            "claude-sonnet-5-5": {
+                "n_input_tokens": 250075,
+                "n_cache_tokens": 236444,
+                "n_output_tokens": 3543,
+                "cost_usd": 0.0931409
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-06T22:16:38.611944Z",
+    "finished_at": "2026-12-06T22:20:29.830955Z",
+    "environment_setup": {
+        "started_at": "2026-12-06T22:16:38.614010Z",
+        "finished_at": "2026-12-06T22:16:50.430355Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-06T22:16:50.430382Z",
+        "finished_at": "2026-12-06T22:17:26.348878Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-06T22:17:26.391092Z",
+        "finished_at": "2026-12-06T22:18:36.382321Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-06T22:18:36.644342Z",
+        "finished_at": "2026-12-06T22:20:10.691566Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

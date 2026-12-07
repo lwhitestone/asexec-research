@@ -1,0 +1,22 @@
+Failed to download oracle.txt: Engine cp failed ('a357f5d8c7b5:/logs/agent/oracle.txt' -> '/home/ubuntu/r/jobs/s1-1a-retry/stage1__django__django-13933__ww2VsZf/agent/oracle.txt'): Error response from daemon: Could not find the file /logs/agent/oracle.txt in container a357f5d8c7b5
+
+  1/1 Running trials... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:03 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 28s
+Results written to /home/ubuntu/r/jobs/s1-1a-retry/result.json
+Inspect results by running `harbor view /home/ubuntu/r/jobs`
+Share results by running `harbor upload /home/ubuntu/r/jobs/s1-1a-retry`
+

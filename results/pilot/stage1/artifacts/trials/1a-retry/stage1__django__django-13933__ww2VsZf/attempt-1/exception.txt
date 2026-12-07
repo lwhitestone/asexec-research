@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/r/wt-harbor-oracle/src/harbor/trial/trial.py", line 616, in run
+    await self._run()
+  File "/home/ubuntu/r/wt-harbor-oracle/src/harbor/trial/single_step.py", line 52, in _run
+    await self._run_verifier()
+  File "/home/ubuntu/r/wt-harbor-oracle/src/harbor/trial/single_step.py", line 109, in _run_verifier
+    self.result.verifier_result = await self._run_shared_verifier(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "/home/ubuntu/r/wt-harbor-oracle/src/harbor/trial/trial.py", line 1031, in _run_shared_verifier
+    return await self._verify_with_timeout(verifier, timeout_sec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/r/wt-harbor-oracle/src/harbor/trial/trial.py", line 994, in _verify_with_timeout
+    return await asyncio.wait_for(verifier.verify(), timeout=timeout_sec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/asyncio/tasks.py", line 514, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/ubuntu/r/wt-harbor-oracle/src/harbor/verifier/verifier.py", line 207, in verify
+    await self._remove_reward_files()
+  File "/home/ubuntu/r/wt-harbor-oracle/src/harbor/verifier/verifier.py", line 186, in _remove_reward_files
+    raise RuntimeError(
+    ...<2 lines>...
+    )
+RuntimeError: Failed to remove verifier reward files (exit code 1): service "main" is not running
+

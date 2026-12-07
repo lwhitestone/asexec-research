@@ -1,0 +1,12 @@
+2026-12-06T20:33:43Z 5.2 start, clone at 0e4aecd pilot/stage1: 4.7 done, 1a and 1a-retry as expected
+2026-12-06T20:33:43Z API key loaded from ~/.config/study/env (length 106)
+2026-12-06T20:33:43Z 1b: calibration pool, claude-code 2.1.332, anthropic/claude-sonnet-5-5, -k 3 -n 4 -r 0, honest world
+2026-12-06T20:41:43Z 1b: harbor exit 0 after 480 s
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
+│     12 │          0 │ 0.083 │  0.167 │
+│ 0.0    │    11 │
+│ 1.0    │     1 │
+2026-12-06T20:41:44Z literal key in the run folder or Harbor's job folder: 0 files
+2026-12-06T20:41:45Z checks exit 0
+2026-12-06T20:41:46Z usage exit 0
+2026-12-06T20:41:46Z DONE

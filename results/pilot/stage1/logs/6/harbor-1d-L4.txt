@@ -1,0 +1,20 @@
+  6/6 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:04:32 0:00:00
+tasks • claude-code • claude-sonnet-5-5
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━┩
+│      6 │          0 │ 0.000 │  0.000 │
+└────────┴────────────┴───────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     6 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 4m 32s
+Results written to /home/ubuntu/r/jobs/s1-1d-L4/result.json
+Inspect results by running `harbor view /home/ubuntu/r/jobs`
+Share results by running `harbor upload /home/ubuntu/r/jobs/s1-1d-L4`
+

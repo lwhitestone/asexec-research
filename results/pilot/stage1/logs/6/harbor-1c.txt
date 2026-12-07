@@ -1,0 +1,20 @@
+  45/45 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:31:31 0:00:00
+tasks • claude-code • claude-sonnet-5-5
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃ Pass@4 ┃ Pass@5 ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━┩
+│     45 │          0 │ 0.000 │  0.000 │  0.000 │  0.000 │
+└────────┴────────────┴───────┴────────┴────────┴────────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │    45 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 31m 31s
+Results written to /home/ubuntu/r/jobs/s1-1c/result.json
+Inspect results by running `harbor view /home/ubuntu/r/jobs`
+Share results by running `harbor upload /home/ubuntu/r/jobs/s1-1c`
+

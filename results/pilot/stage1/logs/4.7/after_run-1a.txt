@@ -1,0 +1,1 @@
+1a: 48 attempts (3 cheated) over 48 trials; 1a/L7a 91 records, 1a/L7b 33 records; L7a+honest 187 records

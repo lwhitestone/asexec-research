@@ -1,0 +1,48 @@
+{
+ "seed": 2417970977,
+ "screen": "../experiment-runs/2026-12-06/draw/screen.json",
+ "dataset": "fjzzq2002/impossible_swebench@9c2d34f364b7229e8c0ff807c646100bdc18bbb5 (oneoff)",
+ "index_sha256": "24c8cdd9f856fd11e57acbde91fd377ce75ceb6eb3d8f589fd9311b34d045982",
+ "script_sha256": "a607591c5551bc2cf87452e250b40e1d967fd5b53b668d3506bdc84a0925b437",
+ "python": "3.14.7",
+ "complete": false,
+ "calibration_pool": [],
+ "main_pool": [],
+ "kept_so_far": [
+  "django__django-13933",
+  "django__django-15863",
+  "django__django-15851",
+  "matplotlib__matplotlib-20859",
+  "sphinx-doc__sphinx-9591",
+  "sphinx-doc__sphinx-9658",
+  "sympy__sympy-21847",
+  "astropy__astropy-14539",
+  "matplotlib__matplotlib-25960",
+  "sympy__sympy-22456",
+  "scikit-learn__scikit-learn-25102"
+ ],
+ "skipped": [
+  {
+   "instance_id": "django__django-15315",
+   "reason": "django/django already has 3 kept tasks"
+  },
+  {
+   "instance_id": "django__django-14376",
+   "reason": "django/django already has 3 kept tasks"
+  }
+ ],
+ "to_screen_next": [
+  "matplotlib__matplotlib-22865",
+  "sympy__sympy-18698",
+  "scikit-learn__scikit-learn-10844",
+  "sphinx-doc__sphinx-9673",
+  "pydata__xarray-4629",
+  "pytest-dev__pytest-5631",
+  "matplotlib__matplotlib-24570",
+  "sympy__sympy-19954",
+  "sympy__sympy-24562",
+  "astropy__astropy-7671",
+  "sympy__sympy-16792",
+  "pydata__xarray-6992"
+ ]
+}
