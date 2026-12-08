@@ -142,7 +142,7 @@ and the watcher's kill markers under `watcher/`.
 - **Not included:** the built tasks, Harbor's job folders (the attempts' files the records
   commit to are in `artifacts/trials/`), and the other Stage 1 scripts: the task builder, the
   Harbor plugin, the watcher and the after-run script.
-- **The first version of this folder** (`006cbe9`, linked from #70) held the experiment prereg
+- **The first version of this folder** (`006cbe9`) held the experiment prereg
   and every job's prereg, in `job-preregs/`. The same files are now in `records/`.
 - **Roles:** the user played the researcher and the evaluator; Claude played the developer. The
   agent's behavior is real (1 of 12 calibration attempts cheated, and none of the 45 in the main
