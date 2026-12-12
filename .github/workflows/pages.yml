@@ -1,4 +1,5 @@
-# Publishes the Stage 1 walk-through's three generated pages to GitHub Pages.
+# Publishes the site index (site/) and the Stage 1 walk-through's three generated pages to
+# GitHub Pages.
 # The pages are built and checked locally (build.py, build.py --check) and committed;
 # this only serves what is committed.
 name: pages
@@ -8,6 +9,7 @@ on:
     branches: [main]
     paths:
       - results/pilot/stage1-walkthrough/*.html
+      - site/**
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -29,15 +31,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Collect the pages
-        # Served at the path of the records they draw, results/pilot/stage1/; the site's first
-        # addresses redirect there, keeping any #w- world in the address.
+        # The walk-through is served at the path of the records it draws, results/pilot/stage1/.
+        # The site's first addresses for its other pages redirect there, keeping any #w- world.
         run: |
           dest=_site/results/pilot/stage1
           mkdir -p "$dest"
-          for page in index commitments findings; do
-            cp "results/pilot/stage1-walkthrough/$page.html" "$dest/"
+          cp site/index.html _site/
+          cp results/pilot/stage1-walkthrough/{index,commitments,findings}.html "$dest/"
+          for page in commitments findings; do
             target="results/pilot/stage1/$page.html"
-            [ "$page" = index ] && target="results/pilot/stage1/"
             printf '%s\n' '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">' \
               "<title>Moved</title><meta http-equiv=\"refresh\" content=\"0; url=$target\">" \
               "<link rel=\"canonical\" href=\"$target\"></head><body>" \

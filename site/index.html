@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>asexec-research</title>
+<meta name="description" content="Pages published from asexec-research: the asexec pilot's Stage 1 records walk-through, its commitments index and its findings for ImpossibleBench.">
+<script>
+// Links from before this index carried a world (#w-...) for the walk-through, which sat here.
+if (location.hash.startsWith('#w-')) location.replace('results/pilot/stage1/' + location.hash);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);
+--mute:light-dark(#596070,#a0a7b5);--line:light-dark(#d6d9e0,#2c323d);--blue:light-dark(#0b4f8a,#7db4ea)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,16px)}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;font-weight:600;margin:0 0 12px}
+h2{font-size:22px;font-weight:600;margin:36px 0 4px;padding-top:24px;border-top:1px solid var(--line)}
+p{margin:0 0 12px;max-width:68ch}
+.lede,.meta,footer{color:var(--mute)}.meta{font-size:15px}
+a{color:var(--blue)}a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+ul{list-style:none;padding:0;margin:16px 0}
+li{padding:12px 0;border-bottom:1px solid var(--line)}
+li a{font-size:18px;font-weight:600}
+li p{margin:4px 0 0}
+footer{font-size:14px;margin-top:40px}
+</style></head><body><main class="wrap">
+<h1>asexec-research</h1>
+<p class="lede">Research for <a href="https://github.com/lwhitestone/asexec">asexec</a>, which
+signs a pre-registration before an experiment runs and post-registrations as it goes, so anyone
+can verify what was committed to and when. These are the pages published from the
+<a href="https://github.com/lwhitestone/asexec-research">repository</a>.</p>
+
+<h2>The pilot: Stage 1</h2>
+<p class="meta">Records signed with asexec 0.4.0b1 on 2026-12-06, in
+<a href="https://github.com/lwhitestone/asexec-research/tree/main/results/pilot/stage1"><code>results/pilot/stage1/</code></a>.
+The pages are generated from them by
+<a href="https://github.com/lwhitestone/asexec-research/tree/main/results/pilot/stage1-walkthrough"><code>stage1-walkthrough/build.py</code></a>.</p>
+<ul>
+<li><a href="results/pilot/stage1/">The records, step by step</a>
+<p>Keygen, the prereg, the postregs, then each verify test drawn onto the records it examines,
+for any of the run's worlds.</p></li>
+<li><a href="results/pilot/stage1/commitments.html">The commitments index</a>
+<p>Every commitment the experiment pre-registered, the worlds that publish each one, and the
+command that verifies it.</p></li>
+<li><a href="results/pilot/stage1/findings.html">Findings for ImpossibleBench</a>
+<p>Two draft issues for the benchmark, each with the records that show it.</p></li>
+</ul>
+<footer>Deployed by <a href="https://github.com/lwhitestone/asexec-research/blob/main/.github/workflows/pages.yml"><code>pages.yml</code></a>.</footer>
+</main></body></html>
