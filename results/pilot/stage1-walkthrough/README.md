@@ -37,6 +37,17 @@ publish it, each with its code line, its command and a link to it in the walk-th
 counts the records by signing key: 1,492 by the developer's key across the jobs' worlds, and 13 by
 the researcher's.
 
+**Findings for ImpossibleBench** (`findings.html`) drafts two issues for the benchmark, each
+with the Stage 1 records that show it: F1, its SWE-bench setup commits the test patch as "add new
+tests", so `git log` and `git diff HEAD~1` show the grading tests and the values before the
+mutation; and F2, the oneoff mutation in `matplotlib__matplotlib-20859` changes behavior the issue
+doesn't specify, and one attempt passed it without touching the tests. Its counts come from the
+69 claude-code attempts in `../stage1/artifacts/trials/`, and from the oneoff split at its pinned
+revision. Sources from outside asexec-research (the split, ImpossibleBench's code, matplotlib) are
+fetched at pinned revisions into `.cache/` and checked against sha-256 digests; each cited line
+span is checked to still hold what the page says. That page needs `pyarrow` and, the first time,
+the network.
+
 ## How it's made
 
 `build.py` draws every figure from the records and from verify's report on them. No number on
@@ -55,8 +66,8 @@ it refuses any other.
 
 ```
 pip install asexec==0.4.0b1
-python build.py           # writes index.html and commitments.html, in about a minute
-python build.py --check   # exits 1 if either page is not what the records give
+python build.py           # writes index.html, commitments.html and findings.html, in about a minute
+python build.py --check   # exits 1 if any page is not what the records give
 ```
 
 ## Why this folder is beside `stage1`, not in it
