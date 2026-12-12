@@ -953,6 +953,8 @@ def draw_content(s1: Stage1, w: World) -> str:
 
 
 def draw_chain(w: World) -> str:
+    """Every world's chain as the same snake from the prereg. A fork adds a second snake, hooked
+    into the shared record that two records name as prev_hash."""
     c = w.commitment
     nxt = w.list_successors()
     n = len(c["counted_postregs"])
@@ -964,30 +966,100 @@ def draw_chain(w: World) -> str:
         cls = "dot hollow" if kind == "start" else "dot blue"
         s.draw_circle(x, y, r, cls, title=f"{w.paths[ref]}  {ref}", src=w.paths[ref])
 
-    pr_path = w.paths[c["ref"]]
-    forks = [p for p, refs in nxt.items() if p is not None and len(refs) > 1]
-    if c["chain_ok"] or not forks:
-        order = w.walk_chain()
-        per_row, gx, gy = 18, 46, 54
-        rows = -(-len(order) // per_row)
-        s = Svg(900, 70 + rows * gy, f"The {n} counted postregs of {w.key} form one chain")
-        s.draw_rect(14, 22, 60, 30, "box acc", title=pr_path, src=pr_path)
-        s.draw_text(44, 42, "prereg", "small", "middle")
+    def place(k: int, y0: int) -> list[tuple[int, int]]:
+        """k points in a snake whose first row is at y0: left to right, then back."""
         pts = []
-        for i in range(len(order)):
+        for i in range(k):
             r, col = divmod(i, per_row)
             col = col if r % 2 == 0 else per_row - 1 - col
-            pts.append((110 + col * gx, 37 + r * gy))
-        s.draw_line(74, 37, pts[0][0] - 8, 37, "ln")
+            pts.append((110 + col * gx, y0 + r * gy))
+        return pts
+
+    def draw_links(s, pts, cls="ln"):
         for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
-            s.draw_line(x1, y1, x2, y2, "ln")
-        for (x, y), ref in zip(pts, order):
+            s.draw_line(x1, y1, x2, y2, cls)
+
+    per_row, gx, gy = 18, 46, 54
+    pr_path = w.paths[c["ref"]]
+    forks = [p for p, refs in nxt.items() if p is not None and len(refs) > 1]
+    fork = forks[0] if forks and not c["chain_ok"] else None
+    if fork is None:
+        snakes = [w.walk_chain()]
+    else:
+        shared = w.walk_chain()
+        shared = shared[: shared.index(fork) + 1]
+        # the branch named like the world's own honest records first, so its snake is drawn
+        # where the honest world draws it
+        branches = sorted(
+            (w.walk_chain(b) for b in nxt[fork]),
+            key=lambda b: (not Path(w.paths[b[0]]).name.startswith("honest-"), w.paths[b[0]]),
+        )
+        snakes = [shared + branches[0], *branches[1:]]
+    rows = [-(-len(sn) // per_row) for sn in snakes]
+    gap = 34  # between snakes, for the second one's label
+    height = 70 + sum(rows) * gy + gap * (len(snakes) - 1)
+    label = (
+        f"The {n} counted postregs of {w.key} form one chain"
+        if fork is None
+        else f"chain fails in {w.key}: the counted postregs fork into {len(snakes)} chains"
+    )
+    s = Svg(900, height, label)
+    s.draw_rect(14, 22, 60, 30, "box acc", title=pr_path, src=pr_path)
+    s.draw_text(44, 42, "prereg", "small", "middle")
+    s.draw_line(74, 37, 102, 37, "ln")
+    y0, placed = 37, []
+    for sn, r in zip(snakes, rows):
+        placed.append(place(len(sn), y0))
+        y0 += r * gy + gap
+    for k, (sn, pts) in enumerate(zip(snakes, placed)):
+        if fork is not None:
+            first = sn[len(shared)] if k == 0 else sn[0]
+            name = Path(w.paths[first]).name.split("-", 1)[0]
+            own = len(sn) - (len(shared) if k == 0 else 0)
+            s.draw_text(
+                104,
+                pts[0][1] - 18,
+                f"{name}: {count(own, 'record')}" + (" after the shared one" if k == 0 else ""),
+                "al" if k == 0 else "al red",
+            )
+        if k == 0 and fork is not None:
+            f = len(shared) - 1
+            draw_links(s, pts[: f + 1])
+            draw_links(s, pts[f : f + 2], "ln red")
+            draw_links(s, pts[f + 1 :])
+        else:
+            draw_links(s, pts)
+    if fork is not None:
+        fx, fy = placed[0][len(shared) - 1]
+        for pts in placed[1:]:
+            bx, by = pts[0]
+            s.draw_path(
+                f"M{fx - 5},{fy + 5} C{fx - 14},{fy + 16} 92,{fy + 14} 92,{fy + 30} "
+                f"L92,{by - 14} C92,{by - 4} 94,{by} {bx - 8},{by}",
+                "ln red",
+            )
+    for sn, pts in zip(snakes, placed):
+        for (x, y), ref in zip(pts, sn):
             dot(s, x, y, ref)
-        y = 62 + rows * gy - 12
-        s.draw_circle(560, y, 6, "dot hollow")
-        s.draw_text(572, y + 4, "start postreg", "al")
-        s.draw_circle(690, y, 6, "dot blue")
-        s.draw_text(702, y + 4, "end or task postreg", "al")
+    if fork is not None:
+        fx, fy = placed[0][len(shared) - 1]
+        s.draw_circle(
+            fx,
+            fy,
+            11,
+            "dot red",
+            title=f"{w.paths[fork]}  {fork}: two records name it as prev_hash",
+            src=w.paths[fork],
+        )
+    y = height - 20
+    s.draw_circle(560, y, 6, "dot hollow")
+    s.draw_text(572, y + 4, "start postreg", "al")
+    s.draw_circle(690, y, 6, "dot blue")
+    s.draw_text(702, y + 4, "end or task postreg", "al")
+    if fork is not None:
+        s.draw_circle(380, y, 6, "dot red")
+        s.draw_text(392, y + 4, "named by two records", "al red")
+    if fork is None:
         tail = "" if c["chain_ok"] else f" verify's note: <em>{escape(c['chain_note'])}</em>."
         return wrap_figure(
             s,
@@ -995,42 +1067,21 @@ def draw_chain(w: World) -> str:
             f"links give. Each line is one link; each record also names the prereg in "
             f"<code>fulfills</code>.{tail}",
         )
-    # a fork: the shared records, then each branch
-    shared = w.walk_chain()
-    fork = forks[0]
-    shared = shared[: shared.index(fork) + 1]
-    branches = [w.walk_chain(b) for b in nxt[fork]]
-    s = Svg(900, 244, f"chain fails in {w.key}: {len(shared)} shared postreg(s), then a fork")
-    s.draw_rect(14, 92, 60, 30, "box acc", title=pr_path, src=pr_path)
-    s.draw_text(44, 112, "prereg", "small", "middle")
-    s.draw_line(74, 107, 112, 107, "ln")
-    step = min(26, 200 / max(len(shared), 1))
-    for i, ref in enumerate(shared[:-1]):
-        dot(s, 120 + i * step, 107, ref, 5)
-    fx = 120 + (len(shared) - 1) * step
-    s.draw_circle(
-        fx,
-        107,
-        11,
-        "dot red",
-        title=f"{w.paths[fork]}  {fork}: two records name it",
-        src=w.paths[fork],
-    )
-    s.draw_text(14, 214, f"shared record #{len(shared)}:", "al red")
-    s.draw_text(14, 230, "two records name it as prev_hash", "al red")
-    for branch, y in zip(branches, (45, 170)):
-        name = Path(w.paths[branch[0]]).name.split("-", 1)[0]
-        s.draw_path(f"M{fx + 10},107 C{fx + 50},107 {fx + 40},{y} {fx + 80},{y}", "ln red")
-        st = min(14, (860 - fx - 84) / max(len(branch), 1))
-        for i, ref in enumerate(branch):
-            dot(s, fx + 84 + i * st, y, ref, 4)
-        s.draw_text(fx + 84, y - 14, f"{name}: {count(len(branch), 'record')}", "al")
+    last = f"<code>{escape(Path(w.paths[fork]).name)}</code>, in red"
     return wrap_figure(
         s,
         f"<code>chain</code> needs one root, every <code>prev_hash</code> present, and no record "
-        f"with two successors. In {escape(w.key)}, {count(len(shared), 'record')} are shared "
-        f"(the last is <code>{escape(Path(w.paths[fork]).name)}</code>), and then two records "
-        f"name the same one. verify's note: <em>{escape(c['chain_note'])}</em>.",
+        f"with two successors. In {escape(w.key)}, "
+        + (
+            f"the first record after the prereg ({last}) is shared: two records name it as "
+            "<code>prev_hash</code>"
+            if len(shared) == 1
+            else f"the first {len(shared)} records after the prereg are shared, and two records "
+            f"name the last of them ({last}) as <code>prev_hash</code>"
+        )
+        + ", so the chain forks. The top snake is drawn exactly where the honest world "
+        f"draws its chain; the second hooks into the same shared record. verify's note: "
+        f"<em>{escape(c['chain_note'])}</em>.",
     )
 
 
