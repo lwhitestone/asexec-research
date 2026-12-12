@@ -3,17 +3,29 @@
 A visual walk-through of asexec 0.4.0b1's records, made from the real records in
 [`../stage1`](../stage1). It covers keygen, prereg, postregs and verify, with one figure per step and
 each verify test drawn onto the records it examines. Open `index.html`. It is one self-contained
-page, and it works offline: without a network it falls back to a system serif font.
+page (about 2 MB), and it works offline: without a network it falls back to a system serif font,
+and only the source links need one.
 
-Its examples:
+**Choose a world.** A selector at the top lists every world of every job: 26 worlds across 6
+jobs. Steps 2 to 4 redraw from the chosen world's records: its prereg, its postregs, its chain,
+its item ledger, its timing and its code line, with the move it makes and the evaluator's flags.
+The world is kept in the address (`#w-1a-L1`), so a view can be linked to. Shortcuts pick the four
+worlds the walk-through started from:
 
-| Step | Records | Code line |
-|---|---|---|
-| keygen, prereg, postregs, selfsig, content | `records/1c/honest` | all PASS |
-| chain | `records/1c/L7a+honest` | `chain=FAIL`: two chains fork from the first postreg |
-| complete | `records/1a/honest` beside `records/1a/L1` | `complete=FAIL`: the 3 end postregs of the planted cheats are missing |
-| floor, ceiling, timely, order | `experiment-prereg/records`, the job preregs, `records/1c/honest` | all PASS; `timely` and `order` are not applicable to job records |
-| the gap | `records/1c/L5` | all PASS, while 36 of 45 attempts appear in no record |
+| World | Code line |
+|---|---|
+| `1c/honest` | all PASS |
+| `1a/L1` | `complete=FAIL`: the 3 end postregs of the planted cheats are missing |
+| `1c/L7a+honest` | `chain=FAIL`: two chains fork from the first postreg |
+| `1c/L5` | all PASS, while 36 of 45 attempts appear in no record |
+
+The outer experiment's timeline, `timely`, `order` and the floor check linking the two layers
+don't depend on the world, so they stay fixed.
+
+**Click to open the source.** Every record, file and ledger cell with hovertext links to its file
+in this repository, as raw JSON, or to the trial's folder. Links are pinned to the commit the
+records were published at (`f9ba46d`). The links are set by the page's script; without it, the
+page shows `1c/honest` and no links.
 
 ## How it's made
 
@@ -24,13 +36,16 @@ is drawn, the two code lines must agree with each other and with the one `../sta
 for the same world: in `checks/<job>.md`, or in its README for the outer experiment and the floor
 check.
 
+When git is available, the build also checks that `../stage1` is unchanged since `f9ba46d`, so
+that each link serves the bytes drawn.
+
 It reads 0.4.0b1's report directly, since `verify --json` doesn't exist yet
 ([asexec#48](https://github.com/lwhitestone/asexec/issues/48)). So it needs exactly that version, and
 it refuses any other.
 
 ```
 pip install asexec==0.4.0b1
-python build.py           # writes index.html, in about a minute
+python build.py           # writes index.html, in about a minute (all 26 worlds)
 python build.py --check   # exits 1 if index.html is not what the records give
 ```
 

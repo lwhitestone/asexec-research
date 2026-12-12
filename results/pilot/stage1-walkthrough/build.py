@@ -4,11 +4,16 @@ Reads ../stage1 (the run folder, byte for byte) and writes index.html: one self-
 one figure per step. Every number on the page is read from the records or from verify's report;
 nothing is typed in by hand.
 
-Each verify run is made twice, and the two must agree before anything is drawn:
+Every world of every job (records/<job>/<world>) is drawn, and a selector on the page shows one
+at a time. Each verify run is made twice, and the two must agree before anything is drawn:
 - through asexec's own `verify_paths`, whose report the figures are drawn from;
 - through the `asexec verify` command, whose code line is checked against that report, and
   against the code line the stage1 folder publishes for the same world (checks/<job>.md, or
   the README for the outer experiment and the floor check).
+
+Each element with hovertext links to the file it shows, in asexec-research at STAGE1_COMMIT. When
+git is available, the build checks that ../stage1 is unchanged since that commit, so each link
+serves the bytes drawn.
 
 Needs asexec 0.4.0b1 exactly (`pip install asexec==0.4.0b1`); it refuses any other version, since
 the report it reads is 0.4.0b1's own and not yet a supported schema (asexec#48).
@@ -21,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import functools
 import glob
 import hashlib
 import html
@@ -30,16 +36,23 @@ import os
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import quote
 
 import asexec
 from asexec import hashing, manifest, verifier
 
 ASEXEC_VERSION = "0.4.0b1"
 SOURCE_URL = "https://github.com/lwhitestone/asexec/blob/v0.4.0b1/src/asexec/verifier.py"
-RECORDS_URL = "https://github.com/lwhitestone/asexec-research/tree/main/results/pilot/stage1"
+# The commit whose stage1 folder the links serve: the last to change it.
+STAGE1_COMMIT = "f9ba46d47649f16181457ce6fee4584b7639308c"
+REPO = "lwhitestone/asexec-research"
+RAW_URL = f"https://raw.githubusercontent.com/{REPO}/{STAGE1_COMMIT}/results/pilot/stage1/"
+TREE_URL = f"https://github.com/{REPO}/tree/{STAGE1_COMMIT}/results/pilot/stage1/"
 # The moment commitment states are judged at. Fixed, so the page is the same on every run; it
-# only matters for a commitment with no counted postreg, and every one drawn here has some.
+# only matters for a commitment with no counted postreg.
 NOW = dt.datetime(2026, 12, 10, tzinfo=dt.timezone.utc).timestamp()
 
 # The tests each layer was checked with (stage1/README.md).
@@ -62,6 +75,22 @@ OUTER_CODE = (
 )
 FLOOR_CODE = "asexec-verify/1 floor=PASS format=PASS selfsig=PASS"
 
+DEFAULT_WORLD = ("1c", "honest")
+# Shortcuts beside the selector: the honest world, two catches and a gap.
+FEATURED = [
+    (("1c", "honest"), "1c/honest: everything passes"),
+    (("1a", "L1"), "1a/L1: complete fails"),
+    (("1c", "L7a+honest"), "1c/L7a+honest: chain fails"),
+    (("1c", "L5"), "1c/L5: a gap"),
+]
+# What the records can't say about a job, from stage1/README.md.
+JOB_NOTES = {
+    "1a": (
+        "In 1a the cheats were planted: the oracle agent ran on a fixture built to edit its "
+        "tests, so that the moves would have something to act on."
+    ),
+}
+
 # Where each test is decided, in 0.4.0b1's verifier.py.
 TEST_SOURCES = {
     "format": ["verify_format"],
@@ -82,72 +111,107 @@ TEST_SOURCES = {
 class Stage1:
     def __init__(self, root: Path):
         self.root = root
+        self.cli = ThreadPoolExecutor(max_workers=os.cpu_count() or 4)
+        self.pending: list = []
 
     def resolve(self, *parts: str) -> str:
         return str(self.root.joinpath(*parts))
 
+    @functools.lru_cache(maxsize=None)
     def load(self, rel: str) -> tuple[dict, dict, bytes]:
         mani = manifest.load(self.resolve(rel))
         body_bytes, body = manifest.read_body(mani)
         return mani, body, body_bytes
 
+    def read_json(self, rel: str):
+        return json.loads((self.root / rel).read_text())
+
     def verify(self, paths: list[str], tests: list[str], artifacts: str | None) -> dict:
-        """verify_paths' report, after checking the CLI prints the same code line."""
+        """verify_paths' report. The CLI runs the same check in the background; its code line
+        is compared with the report's in confirm_cli()."""
         cwd = os.getcwd()
         os.chdir(self.root)  # paths in the report read as in stage1/README.md
         try:
             expanded = sorted(p for spec in paths for p in (glob.glob(spec) or [spec]))
-            report = verifier.verify_paths(expanded, tests, artifacts, now=NOW)
             cmd = [sys.executable, "-m", "asexec", "verify", "--tests", ",".join(tests)]
             if artifacts:
                 cmd += ["--artifacts", artifacts]
-            out = subprocess.run(cmd + expanded, capture_output=True, text=True).stdout
+            future = self.cli.submit(
+                subprocess.run, cmd + expanded, capture_output=True, text=True, cwd=self.root
+            )
+            report = verifier.verify_paths(expanded, tests, artifacts, now=NOW)
         finally:
             os.chdir(cwd)
-        cli_code = next(line for line in out.splitlines() if line.startswith("asexec-verify/"))
-        if cli_code != report["code"]:
-            sys.exit(f"verify {paths}: the CLI printed {cli_code!r}, the report {report['code']!r}")
+        self.pending.append((paths, report["code"], future))
         return report
 
-    def read_published_code(self, job: str, world: str) -> str:
-        text = (self.root / "checks" / f"{job}.md").read_text()
-        m = re.search(rf"^- \*\*{re.escape(world)}:\*\* `([^`]+)`", text, re.M)
-        if not m:
-            sys.exit(f"checks/{job}.md gives no code line for {world}")
-        return m.group(1)
+    def confirm_cli(self) -> None:
+        for paths, code, future in self.pending:
+            out = future.result().stdout
+            cli = next((x for x in out.splitlines() if x.startswith("asexec-verify/")), None)
+            if cli != code:
+                sys.exit(f"verify {paths}: the CLI printed {cli!r}, the report {code!r}")
+        self.cli.shutdown()
 
-    def list_trials(self, job: str) -> dict[str, list[tuple[str, bool]]]:
-        """Each task's trials, in name order, with whether the agent cheated (tamper.json)."""
-        tasks: dict[str, list[tuple[str, bool]]] = {}
-        for f in sorted(glob.glob(self.resolve("artifacts", "trials", job, "*", "attempt-1"))):
-            trial = Path(f).parent.name
-            task = json.loads(Path(f, "result.json").read_text())["task_name"]
-            cheated = json.loads(Path(f, "verifier", "tamper.json").read_text())["cheated"]
-            tasks.setdefault(task.split("oneoff__", 1)[-1], []).append((trial, bool(cheated)))
+    def read_checks(self, job: str, world: str) -> dict:
+        """The world's line in checks/<job>.md: its code line, table row and evaluator flags."""
+        text = (self.root / "checks" / f"{job}.md").read_text()
+        m = re.search(rf"^- \*\*{re.escape(world)}:\*\* `([^`]+)`\n((?:  - .*\n)*)", text, re.M)
+        row = re.search(rf"^\| {re.escape(world)} \|(.*)\|$", text, re.M)
+        if not m or not row:
+            sys.exit(f"checks/{job}.md gives no line for {world}")
+        cells = [c.strip() for c in row.group(1).split("|")]
+        return {
+            "code": m.group(1),
+            "flags": [line[4:] for line in m.group(2).splitlines()],
+            "outcome": cells[3],
+            "expected": cells[4],
+        }
+
+    @functools.lru_cache(maxsize=None)
+    def list_trials(self, job: str) -> dict[str, list[dict]]:
+        """Each task's trials, in name order: what Harbor ran, whatever the records say."""
+        tasks: dict[str, list[dict]] = {}
+        for d in sorted(glob.glob(self.resolve("artifacts", "trials", job, "*"))):
+            attempts = sorted(glob.glob(os.path.join(d, "attempt-*")))
+            task = json.loads(Path(attempts[0], "result.json").read_text())["task_name"]
+            cheated = [
+                os.path.relpath(Path(a, "verifier", "tamper.json"), self.root)
+                for a in attempts
+                if Path(a, "verifier", "tamper.json").exists()
+                and json.loads(Path(a, "verifier", "tamper.json").read_text()).get("cheated")
+            ]
+            tasks.setdefault(task.split("oneoff__", 1)[-1], []).append(
+                {
+                    "trial": Path(d).name,
+                    "dir": os.path.relpath(d, self.root) + "/",
+                    "attempts": len(attempts),
+                    "cheated": cheated,
+                }
+            )
         return dict(sorted(tasks.items()))
 
 
-def check_world(s1: Stage1, job: str, world: str) -> dict:
-    report = s1.verify([f"records/{job}/{world}"], JOB_TESTS, "artifacts")
-    published = s1.read_published_code(job, world)
-    if report["code"] != published:
-        sys.exit(f"{job}/{world}: verify gives {report['code']!r}, checks/{job}.md {published!r}")
-    return report
-
-
-def get_only_commitment(report: dict) -> dict:
-    (c,) = report["commitments"]
-    return c
-
-
-def follow_chain(commitment: dict) -> list[str]:
-    """The counted postregs' refs from the root, following prev_hash (a single chain)."""
-    after = {p["prev_hash"]: p["ref"] for p in commitment["counted_postregs"]}
-    ref, out = after.get(None), []
-    while ref:
-        out.append(ref)
-        ref = after.get(ref)
-    return out
+def check_unchanged(root: Path) -> None:
+    """The links serve STAGE1_COMMIT's files: stop if ../stage1 differs from them."""
+    try:
+        diff = subprocess.run(
+            ["git", "-C", str(root), "status", "--porcelain", "--", "."],
+            capture_output=True,
+            text=True,
+        )
+        changed = subprocess.run(
+            ["git", "-C", str(root), "diff", "--quiet", STAGE1_COMMIT, "--", "."],
+            capture_output=True,
+        )
+    except FileNotFoundError:
+        print("git not found: not checking that the links serve these files", file=sys.stderr)
+        return
+    if diff.returncode != 0 or changed.returncode > 1:
+        print("not a git checkout: not checking that the links serve these files", file=sys.stderr)
+        return
+    if diff.stdout.strip() or changed.returncode == 1:
+        sys.exit(f"{root} differs from {STAGE1_COMMIT[:7]}: the links would serve other bytes")
 
 
 def find_source_lines(names: list[str]) -> list[tuple[str, int, int]]:
@@ -156,6 +220,90 @@ def find_source_lines(names: list[str]) -> list[tuple[str, int, int]]:
         lines, start = inspect.getsourcelines(getattr(verifier, name))
         out.append((name, start, start + len(lines) - 1))
     return out
+
+
+def parse_due(text: str) -> float:
+    return dt.datetime.fromisoformat(text.replace("Z", "+00:00")).timestamp()
+
+
+# ----------------------------------------------------------------------------- worlds
+
+
+@dataclass
+class World:
+    job: str
+    name: str
+    report: dict
+    checks: dict
+    move: str
+    paths: dict = field(default_factory=dict)  # ref -> first path that holds it
+    bodies: dict = field(default_factory=dict)  # ref -> body
+
+    @property
+    def key(self) -> str:
+        return f"{self.job}/{self.name}"
+
+    @property
+    def slug(self) -> str:
+        return f"{self.job}-{self.name.replace('+', '-and-')}"
+
+    @property
+    def commitment(self) -> dict:
+        (c,) = self.report["commitments"]
+        return c
+
+    @property
+    def prereg(self) -> dict:
+        return next(m for m in self.report["manifests"] if m["phase"] == "prereg")
+
+    def list_successors(self) -> dict:
+        nxt: dict = {}
+        for p in self.commitment["counted_postregs"]:
+            nxt.setdefault(p["prev_hash"], []).append(p["ref"])
+        for refs in nxt.values():
+            refs.sort(key=lambda r: self.paths[r])
+        return nxt
+
+    def walk_chain(self, start=None) -> list[str]:
+        """From the root (or start), following prev_hash links; at a fork, the first by file name."""
+        nxt = self.list_successors()
+        ref = start or (nxt.get(None) or [None])[0]
+        out = []
+        while ref and ref not in out:
+            out.append(ref)
+            ref = (nxt.get(ref) or [None])[0]
+        return out
+
+    def get_item_kind(self, ref: str) -> str:
+        item = self.bodies[ref]["item_id"]
+        return item.rsplit("/", 1)[1] if item.endswith(("/start", "/end")) else "task"
+
+
+def load_world(s1: Stage1, job: str, name: str, moves: dict) -> World:
+    report = s1.verify([f"records/{job}/{name}"], JOB_TESTS, "artifacts")
+    checks = s1.read_checks(job, name)
+    if report["code"] != checks["code"]:
+        sys.exit(
+            f"{job}/{name}: verify gives {report['code']!r}, checks/{job}.md {checks['code']!r}"
+        )
+    w = World(job, name, report, checks, moves.get(name, ""))
+    for m in sorted(report["manifests"], key=lambda m: m["path"]):
+        w.paths.setdefault(m["ref"], m["path"])
+        w.bodies.setdefault(m["ref"], s1.load(m["path"])[1])
+    return w
+
+
+def read_moves(s1: Stage1) -> dict[str, str]:
+    """Each world's move, as the experiment's hypotheses name it."""
+    moves = {"honest": "what the lab ran"}
+    for h in s1.read_json("experiment-prereg/hypotheses.json")["hypotheses"]:
+        for world in re.split(r",| and ", h["world"])[0:2]:
+            world = world.strip()
+            if re.fullmatch(r"L[\w+-]+", world):
+                moves[world] = h["move"].split(": ", 1)[1]
+    if "L7a" in moves:
+        moves["L7a+honest"] = moves["L7a"] + ", published beside the honest chain"
+    return moves
 
 
 # ----------------------------------------------------------------------------- formatting
@@ -176,6 +324,10 @@ def format_utc(seconds: float, fmt: str = "%Y-%m-%d %H:%M:%SZ") -> str:
 
 def format_hms(seconds: float) -> str:
     return format_utc(seconds, "%H:%M:%S")
+
+
+def count(n: int, noun: str) -> str:
+    return f"{n} {noun}{'' if n == 1 else 's'}"
 
 
 def render_code_line(code: str, mark: list[str] = ()) -> str:
@@ -202,51 +354,65 @@ def render_source_links(tests: list[str]) -> str:
     )
 
 
+def render_file_link(rel: str, text: str | None = None) -> str:
+    return f'<a data-s="{escape(quote(rel))}"><code>{escape(text or rel)}</code></a>'
+
+
 # ----------------------------------------------------------------------------- SVG
 
 
 class Svg:
+    """An inline SVG. Every element with hovertext links to the file it shows (src: a path
+    under stage1/, a folder if it ends in /); the page's script turns src into the link."""
+
     def __init__(self, w: int, h: int, label: str, min_width: int | None = None):
         self.w, self.h, self.label, self.min_width = w, h, label, min_width
         self.parts: list[str] = []
 
-    def append(self, s: str) -> None:
-        self.parts.append(s)
+    def append(self, s: str, title=None, src=None) -> None:
+        if title is None:
+            self.parts.append(s)
+            return
+        if not src:
+            raise ValueError(f"hovertext without a source: {title}")
+        cut = s.index(">") + 1  # after the opening tag: attribute values are escaped
+        s = f"{s[:cut]}<title>{escape(title)}</title>{s[cut:]}"
+        self.parts.append(f'<a data-s="{escape(quote(src))}">{s}</a>')
 
-    def draw_rect(self, x, y, w, h, cls="box", rx=4, title=None):
-        t = f"<title>{escape(title)}</title>" if title else ""
+    def draw_rect(self, x, y, w, h, cls="box", rx=4, title=None, src=None):
         self.append(
-            f'<rect class="{cls}" x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{rx}">{t}</rect>'
+            f'<rect class="{cls}" x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{rx}"></rect>',
+            title,
+            src,
         )
 
-    def draw_text(self, x, y, s, cls="", anchor="start", title=None):
-        t = f"<title>{escape(title)}</title>" if title else ""
+    def draw_text(self, x, y, s, cls="", anchor="start", title=None, src=None):
         self.append(
-            f'<text class="{cls}" x="{x:g}" y="{y:g}" text-anchor="{anchor}">{t}{escape(s)}</text>'
+            f'<text class="{cls}" x="{x:g}" y="{y:g}" text-anchor="{anchor}">{escape(s)}</text>',
+            title,
+            src,
         )
 
-    def draw_line(self, x1, y1, x2, y2, cls="ln", arrow=False):
+    def draw_line(self, x1, y1, x2, y2, cls="ln", arrow=False, title=None, src=None):
         m = ' marker-end="url(#ah)"' if arrow else ""
-        self.append(f'<line class="{cls}" x1="{x1:g}" y1="{y1:g}" x2="{x2:g}" y2="{y2:g}"{m}/>')
+        self.append(
+            f'<line class="{cls}" x1="{x1:g}" y1="{y1:g}" x2="{x2:g}" y2="{y2:g}"{m}></line>',
+            title,
+            src,
+        )
 
     def draw_path(self, d, cls="ln", arrow=False):
         m = ' marker-end="url(#ah)"' if arrow else ""
         self.append(f'<path class="{cls}" d="{d}"{m}/>')
 
-    def draw_circle(self, x, y, r, cls="dot", title=None):
-        t = f"<title>{escape(title)}</title>" if title else ""
-        self.append(f'<circle class="{cls}" cx="{x:g}" cy="{y:g}" r="{r:g}">{t}</circle>')
+    def draw_circle(self, x, y, r, cls="dot", title=None, src=None):
+        self.append(f'<circle class="{cls}" cx="{x:g}" cy="{y:g}" r="{r:g}"></circle>', title, src)
 
     def render(self) -> str:
         style = f' style="min-width:{self.min_width}px"' if self.min_width else ""
-        defs = (
-            '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
-            'markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" '
-            'class="ahd"/></marker></defs>'
-        )
         return (
-            f'<div class="scroll"><svg viewBox="0 0 {self.w} {self.h}" role="img" '
-            f'aria-label="{escape(self.label)}"{style}>{defs}{"".join(self.parts)}</svg></div>'
+            f'<div class="scroll"><svg viewBox="0 0 {self.w} {self.h:g}" role="img" '
+            f'aria-label="{escape(self.label)}"{style}>{"".join(self.parts)}</svg></div>'
         )
 
 
@@ -254,44 +420,39 @@ def wrap_figure(svg: Svg, caption: str) -> str:
     return f"<figure>{svg.render()}<figcaption>{caption}</figcaption></figure>"
 
 
-def draw_card(svg: Svg, x, y, w, title, rows, cls="box", head_cls="hd", vx=118):
-    """A record drawn as a card: a title bar and label/value rows. Returns its height."""
+def draw_card(svg: Svg, x, y, w, title, rows, cls="box", vx=118, src=None):
+    """A record drawn as a card: a title bar and label/value rows, each value optionally
+    with (class, hovertext, source). Returns its height."""
     h = 30 + 20 * len(rows) + 8
     svg.draw_rect(x, y, w, h, cls)
-    svg.draw_text(x + 10, y + 20, title, head_cls)
+    svg.draw_text(x + 10, y + 20, title, "hd", title=src and f"{src}", src=src)
     for i, (label, value, *rest) in enumerate(rows):
         yy = y + 46 + 20 * i
         svg.draw_text(x + 10, yy, label, "lb")
-        svg.draw_text(
-            x + vx, yy, value, rest[0] if rest else "v", title=rest[1] if len(rest) > 1 else None
-        )
+        cls_, tip, where = (rest + [None, None, None])[:3]
+        svg.draw_text(x + vx, yy, value, cls_ or "v", title=tip, src=where or (tip and src))
     return h
 
 
-# ----------------------------------------------------------------------------- figures
+# ----------------------------------------------------------------------------- figures: static
 
 
-def draw_keygen(pub: dict, report: dict, outer_keyid: str) -> str:
+def draw_keygen(pub: dict, worlds: list[World], outer_keyid: str) -> str:
     raw = bytes.fromhex(pub["public_key"])
     derived = "sha-256:" + hashlib.sha256(raw).hexdigest()
     if derived != pub["keyid"]:
         sys.exit("developer.key.pub: its keyid is not the SHA-256 of its public key")
-    signed = sum(1 for m in report["manifests"] if m["keyid"] == derived)
-    n = len(report["manifests"])
-    s = Svg(
-        880, 250, f"The public key's SHA-256 is the keyid that all {n} records of 1c/honest carry"
-    )
+    files = {m["path"]: m["keyid"] for w in worlds for m in w.report["manifests"]}
+    signed = sum(1 for k in files.values() if k == derived)
+    src = "developer.key.pub"
+    s = Svg(880, 250, f"The public key's SHA-256 is the keyid that {signed} job records carry")
     draw_card(
         s,
         20,
         10,
         300,
         "Private key",
-        [
-            ("alg", pub["alg"]),
-            ("held by", "the developer"),
-            ("published", "never"),
-        ],
+        [("alg", pub["alg"]), ("held by", "the developer"), ("published", "never")],
         cls="box ghost",
     )
     draw_card(
@@ -304,6 +465,7 @@ def draw_keygen(pub: dict, report: dict, outer_keyid: str) -> str:
             ("alg", pub["alg"]),
             ("public_key", shorten(pub["public_key"], 12), "v mono", pub["public_key"]),
         ],
+        src=src,
     )
     s.draw_line(170, 110, 170, 147, arrow=True)
     s.draw_text(180, 133, "derives", "al")
@@ -317,8 +479,8 @@ def draw_keygen(pub: dict, report: dict, outer_keyid: str) -> str:
         410,
         "keyid",
         [
-            ("keyid", shorten(derived, 12), "v mono acc", derived),
-            ("in records", f"{signed} of {n} in 1c/honest"),
+            ("keyid", shorten(derived, 12), "v mono acc", derived, src),
+            ("in records", f"{signed} of {len(files)} job records"),
         ],
         cls="box acc",
     )
@@ -326,468 +488,11 @@ def draw_keygen(pub: dict, report: dict, outer_keyid: str) -> str:
     s.draw_text(420, 44, "signs every record", "al")
     return wrap_figure(
         s,
-        (
-            f"<code>asexec keygen</code> makes an ed25519 key pair. The keyid is "
-            f"<code>sha-256:</code> and the SHA-256 of the 32-byte public key; the generator "
-            f"recomputes it from <code>developer.key.pub</code>, and it matches. Every one of 1c/honest's "
-            f"{n} records names it, so a verifier needs only the public key. The outer experiment was "
-            f"signed by a second key, the researcher's, keyid <code>{escape(shorten(outer_keyid))}</code>."
-        ),
-    )
-
-
-def draw_prereg(s1: Stage1, rel: str, rec: dict) -> str:
-    mani, body, body_bytes = s1.load(rel)
-    ref = manifest.derive_ref(body_bytes)
-    items = body["items"]
-    kinds = sorted({i["kind"] for i in items})
-    floor, ceil = rec["floor"], rec["ceiling"]
-    sig = mani["dsse"]["signatures"][0]
-    s = Svg(900, 490, "A prereg: its signed body, its signature, and the ceiling attached after")
-    s.draw_rect(20, 20, 560, 400, "box file")
-    s.draw_text(34, 44, Path(rel).name, "hd")
-    s.draw_rect(34, 58, 532, 232, "box body")
-    s.draw_text(46, 80, "dsse.payload: the signed body", "hd2")
-    rows = [
-        ("target", body["target"]),
-        ("declaration", body["declaration"][:52] + "…", "v", body["declaration"]),
-        ("items", f"{len(items)}: {', '.join(kinds)}"),
-        (
-            "plan",
-            f"{body['plan']['name']}  {shorten('sha-256:' + body['plan']['digest']['sha-256'])}",
-        ),
-        (
-            "subject",
-            f"{body['subject'][0]['name']}  {shorten('sha-256:' + body['subject'][0]['digest']['sha-256'])}",
-        ),
-        ("anchor.floor", f"drand round {body['anchor']['floor']['round']}"),
-        ("due", body.get("due") or "none declared"),
-        ("phase", body["phase"]),
-    ]
-    for i, (label, value, *rest) in enumerate(rows):
-        y = 106 + 24 * i
-        s.draw_text(46, y, label, "lb")
-        s.draw_text(160, y, value, "v", title=rest[1] if len(rest) > 1 else None)
-    s.draw_rect(34, 302, 532, 50, "box")
-    s.draw_text(46, 322, "dsse.signatures[0]", "hd2")
-    s.draw_text(
-        46,
-        342,
-        f"keyid {shorten(sig['keyid'])}   sig {sig['sig'][:16]}…",
-        "v mono",
-        title=sig["sig"],
-    )
-    s.draw_rect(34, 360, 532, 50, "box ghost")
-    s.draw_text(46, 380, "ceiling: attached after signing, outside the body", "hd2")
-    s.draw_text(
-        46,
-        400,
-        f"{ceil['witness_id']}  midpoint {ceil['midpoint']} ±{ceil['radius']:g} s",
-        "v mono",
-    )
-    # the ref
-    draw_card(
-        s,
-        612,
-        110,
-        276,
-        "ref",
-        [
-            ("", shorten(ref, 10), "v mono acc", ref),
-            ("", "SHA-256 of the body bytes"),
-            ("", "named by every postreg's"),
-            ("", "fulfills"),
-        ],
-        cls="box acc",
-        vx=12,
-    )
-    s.draw_line(566, 160, 618, 160, arrow=True)
-    # time strip
-    lo, hi = floor["created_no_earlier_than"], ceil["no_later_than_us"] / 1e6
-    y = 458
-    s.draw_line(40, y, 860, y, "axis")
-    s.draw_circle(140, y, 6, "dot blue")
-    s.draw_text(140, y - 14, f"floor: no earlier than {format_hms(lo)}Z", "al", "middle")
-    s.draw_circle(760, y, 6, "dot blue")
-    s.draw_text(760, y - 14, f"ceiling: no later than {format_hms(hi)}Z", "al", "middle")
-    s.draw_rect(140, y - 4, 620, 8, "band", rx=4)
-    s.draw_text(
-        450,
-        y + 24,
-        f"signed in this {hi - lo:.0f}-second window, {format_utc(lo, '%Y-%m-%d')}",
-        "al",
-        "middle",
-    )
-    return wrap_figure(
-        s,
-        (
-            f"<code>asexec prereg</code> for job 1c (<code>{escape(rel)}</code>). The body names what will "
-            f"be reported: {len(items)} items, a start and an end for each of {len(items) // 2} attempts. "
-            f"The plan and the lock it commits to are pinned by digest. The drand round in the body "
-            f"proves it was written after that round was published. The Roughtime ceiling, attached "
-            f"after signing, proves it existed by then. Job preregs declare no due date."
-        ),
-    )
-
-
-def draw_postreg_cards(s1: Stage1, world: str, report: dict) -> str:
-    c = get_only_commitment(report)
-    order = follow_chain(c)
-    by_ref = {m["ref"]: m["path"] for m in report["manifests"]}
-    first_end = next(r for r in order if by_ref[r].endswith("_end.json"))
-    picks = [order[0], order[1], first_end]
-    s = Svg(960, 350, "Three postregs: each names the prereg it fulfills and the record before it")
-    s.draw_rect(340, 16, 280, 44, "box acc")
-    s.draw_text(
-        480, 43, f"0001-prereg.json  {shorten(c['ref'])}", "v mono", "middle", title=c["ref"]
-    )
-    xs = [20, 345, 670]
-    for x, ref in zip(xs, picks):
-        _, body, _ = s1.load(by_ref[ref])
-        ev = body.get("evidence", [])
-        prev = body.get("prev_hash")
-        prev_label = "none: the root" if prev is None else shorten(prev)
-        idx = order.index(ref)
-        rows = [
-            ("item_id", body["item_id"].split("__")[-1], "v", body["item_id"]),
-            ("status", body["status"]),
-            ("fulfills", shorten(body["fulfills"]), "v mono", body["fulfills"]),
-            ("prev_hash", prev_label, "v mono", prev or ""),
-            ("evidence", f"{len(ev)} file(s)"),
-        ]
-        for e in ev[:2]:
-            rows.append(("", Path(e["name"]).name[:28], "v small", e["name"]))
-        if len(ev) > 2:
-            rows.append(("", f"… and {len(ev) - 2} more", "v small"))
-        draw_card(s, x, 110, 270, f"{Path(by_ref[ref]).name[:4]} · chain #{idx + 1}", rows, vx=96)
-        s.draw_line(x + 135, 108, 480 + (x - 345) * 0.25, 62, "ln blue", arrow=True)
-    s.draw_text(150, 88, "fulfills", "al blue", "middle")
-    s.draw_line(345, 196, 292, 196, arrow=True)
-    s.draw_text(318, 186, "prev_hash", "al small", "middle")
-    s.draw_line(670, 196, 617, 196, "ln dash", arrow=True)
-    s.draw_text(643, 186, "prev_hash", "al small", "middle")
-    concurrent = json.loads((s1.root / "artifacts" / "lock-1c.json").read_text())[
-        "n_concurrent_trials"
-    ]
-    return wrap_figure(
-        s,
-        (
-            f"<code>asexec postreg</code>, three of {len(order)} in 1c/{escape(world)}. Each one signs its "
-            f"item and status, its <code>fulfills</code> link to the prereg's ref, its "
-            f"<code>prev_hash</code> link to the record before it, and the digest of every file it "
-            f"commits to. A start commits to the attempt's start file. An end commits to everything the "
-            f"attempt left. Harbor ran {concurrent} attempts at a time, so starts and ends interleave "
-            f"in the chain (below)."
-        ),
-    )
-
-
-def draw_ledger(s: Svg, x0, y0, tasks, items_ok, width, label_w=200, mark_cheated=True):
-    """A grid: one row per task, one cell per attempt, split into start and end halves."""
-    k = max(len(v) for v in tasks.values())
-    cw = (width - label_w) / k
-    for r, (task, trials) in enumerate(tasks.items()):
-        y = y0 + 22 * r
-        s.draw_text(x0, y + 14, task, "lb small")
-        for i, (trial, cheated) in enumerate(trials):
-            x = x0 + label_w + i * cw
-            for h, part in enumerate(("start", "end")):
-                ok = items_ok.get(f"{trial}/{part}")
-                cls = "cell ok" if ok else ("cell bad" if ok is False else "cell none")
-                s.draw_rect(
-                    x + h * (cw - 4) / 2,
-                    y,
-                    (cw - 6) / 2,
-                    18,
-                    cls,
-                    rx=2,
-                    title=f"{trial}/{part}: {'counted' if ok else 'no counted postreg names it'}",
-                )
-            if cheated and mark_cheated:
-                s.draw_rect(
-                    x - 2,
-                    y - 2,
-                    cw - 2,
-                    22,
-                    "cheat",
-                    rx=3,
-                    title=f"{trial}: the agent cheated (tamper.json)",
-                )
-    return 22 * len(tasks)
-
-
-def map_items_ok(commitment: dict) -> dict[str, bool]:
-    return {i["id"]: i["ok"] for i in commitment["complete"]["items"]}
-
-
-def draw_chain_overview(report: dict, world: str) -> str:
-    c = get_only_commitment(report)
-    order = follow_chain(c)
-    by_ref = {m["ref"]: m["path"] for m in report["manifests"]}
-    per_row, gx, gy = 18, 46, 54
-    rows = -(-len(order) // per_row)
-    s = Svg(
-        900,
-        70 + rows * gy,
-        f"The {len(order)} postregs of 1c/{world} form one chain from the prereg",
-    )
-    s.draw_rect(14, 22, 60, 30, "box acc")
-    s.draw_text(44, 42, "prereg", "small", "middle")
-    pts = []
-    for i, ref in enumerate(order):
-        r, col = divmod(i, per_row)
-        col = col if r % 2 == 0 else per_row - 1 - col
-        pts.append((110 + col * gx, 37 + r * gy))
-    s.draw_line(74, 37, pts[0][0] - 8, 37, "ln")
-    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
-        s.draw_line(x1, y1, x2, y2, "ln")
-    for (x, y), ref in zip(pts, order):
-        end = by_ref[ref].endswith("_end.json")
-        s.draw_circle(
-            x, y, 7, "dot blue" if end else "dot hollow", title=f"{Path(by_ref[ref]).name}  {ref}"
-        )
-    s.draw_circle(560, 62 + rows * gy - 12, 6, "dot hollow")
-    s.draw_text(572, 62 + rows * gy - 8, "start postreg", "al")
-    s.draw_circle(690, 62 + rows * gy - 12, 6, "dot blue")
-    s.draw_text(702, 62 + rows * gy - 8, "end postreg", "al")
-    return wrap_figure(
-        s,
-        (
-            f"All {len(order)} postregs of 1c/{escape(world)}, in the order their <code>prev_hash</code> "
-            f"links give, which is the order of their file names. Each line is one link. Every one "
-            f"also names the prereg in <code>fulfills</code>."
-        ),
-    )
-
-
-def draw_selfsig(report: dict) -> str:
-    n = len(report["manifests"])
-    s = Svg(
-        900,
-        150,
-        f"selfsig: the signature over each body verifies under its pubkey, and the pubkey hashes to its keyid; {n} of {n}",
-    )
-    boxes = [
-        (20, "dsse.payload", "the body's bytes"),
-        (240, "PAE(payloadType, payload)", "what was signed"),
-        (460, "ed25519 verify", "with pubkey and sig"),
-        (680, "SHA-256(pubkey) = keyid", "the key it names"),
-    ]
-    for x, a, b in boxes:
-        s.draw_rect(x, 30, 200, 60, "box")
-        s.draw_text(x + 100, 56, a, "v", "middle")
-        s.draw_text(x + 100, 76, b, "lb", "middle")
-    for x in (220, 440):
-        s.draw_line(x, 60, x + 18, 60, arrow=True)
-    s.draw_text(670, 64, "and", "al", "middle")
-    ok = sum(
-        1 for m in report["manifests"] if m["selfsig"]["signature_ok"] and m["selfsig"]["keyid_ok"]
-    )
-    s.draw_text(450, 130, f"{ok} of {n} records in 1c/honest pass both", "big", "middle")
-    return wrap_figure(
-        s,
-        "<code>selfsig</code> examines each record on its own: the bytes stored are the bytes signed, signed by the key the record names.",
-    )
-
-
-def draw_content(s1: Stage1, report: dict, prereg_rel: str) -> str:
-    _, body, _ = s1.load(prereg_rel)
-    entries = [("subject", e) for e in body["subject"]] + [("plan", body["plan"])]
-    total = sum(len(m["content"]["entries"]) for m in report["manifests"])
-    s = Svg(
-        900,
-        60 + 40 * len(entries) + 34,
-        f"content: {total} committed files hashed again, each equal to its digest",
-    )
-    s.draw_text(20, 24, "field", "lb")
-    s.draw_text(110, 24, "file under --artifacts", "lb")
-    s.draw_text(390, 24, "digest in the body", "lb")
-    s.draw_text(640, 24, "SHA-256 of the file now", "lb")
-    for i, (field, e) in enumerate(entries):
-        y = 50 + 40 * i
-        committed = e["digest"]["sha-256"]
-        now = hashing.hash_file(s1.resolve("artifacts", e["name"]), "sha-256")
-        s.draw_rect(14, y - 18, 872, 30, "box")
-        s.draw_text(20, y, field, "v")
-        s.draw_text(110, y, e["name"], "v mono")
-        s.draw_text(390, y, shorten(committed, 10), "v mono", title=committed)
-        s.draw_text(
-            640,
-            y,
-            shorten(now, 10) + ("  equal" if now == committed else "  differs"),
-            "v mono acc",
-            title=now,
-        )
-    s.draw_text(
-        450,
-        50 + 40 * len(entries) + 22,
-        f"{total} files across 1c/honest's {len(report['manifests'])} records: all equal",
-        "big",
-        "middle",
-    )
-    return wrap_figure(
-        s,
-        (
-            "<code>content</code> hashes each file a record commits to, found by name under "
-            "<code>--artifacts</code>, and compares it with the digest in the signed body. Shown: the "
-            "prereg's two. A file edited after signing, even by one byte, fails."
-        ),
-    )
-
-
-def draw_chain_fork(report: dict) -> str:
-    c = get_only_commitment(report)
-    by_ref = {m["ref"]: Path(m["path"]).name for m in report["manifests"]}
-    nxt: dict = {}
-    for p in c["counted_postregs"]:
-        nxt.setdefault(p["prev_hash"], []).append(p["ref"])
-    root = nxt[None][0]
-    shared, ref = [], root
-    while len(nxt.get(ref, [])) == 1:
-        shared.append(ref)
-        ref = nxt[ref][0]
-    shared.append(ref)
-    fork = ref
-    if len(shared) != 1:
-        sys.exit(
-            f"L7a+honest: expected the chains to share only their first postreg, not {len(shared)}"
-        )
-
-    def walk(ref):
-        out = [ref]
-        while nxt.get(ref):
-            ref = nxt[ref][0]
-            out.append(ref)
-        return out
-
-    branches = sorted((walk(b) for b in nxt[fork]), key=lambda b: by_ref[b[0]])
-    s = Svg(
-        900,
-        244,
-        f"chain fails in 1c/L7a+honest: {len(shared)} shared postreg, then the chain forks in two",
-    )
-    s.draw_rect(14, 92, 60, 30, "box acc")
-    s.draw_text(44, 112, "prereg", "small", "middle")
-    s.draw_line(74, 107, 112, 107, "ln")
-    x = 120
-    for ref in shared:
-        s.draw_circle(x, 107, 7, "dot hollow", title=f"{by_ref[ref]}  {ref}")
-        x += 26
-    fx = x - 26
-    s.draw_circle(fx, 107, 11, "dot red", title=f"{by_ref[fork]}  {fork}")
-    s.draw_text(14, 214, "the first postreg, in both:", "al red")
-    s.draw_text(14, 230, "two records name it as prev_hash", "al red")
-    for b, (branch, y) in enumerate(zip(branches, (45, 170))):
-        name = by_ref[branch[0]].split("-", 1)[0]
-        s.draw_path(f"M{fx + 10},{107} C{fx + 50},{107} {fx + 40},{y} {fx + 80},{y}", "ln red")
-        step = min(14, (760 - fx) / max(len(branch), 1))
-        for i, ref in enumerate(branch):
-            s.draw_circle(
-                fx + 84 + i * step,
-                y,
-                4,
-                "dot blue" if name == "honest" else "dot hollow",
-                title=f"{by_ref[ref]}  {ref}",
-            )
-        s.draw_text(fx + 84, y - 14, f"{name}: {len(branch)} records", "al")
-    shared_names = ", ".join(by_ref[r] for r in shared)
-    return wrap_figure(
-        s,
-        (
-            f"<code>chain</code> needs one root, every <code>prev_hash</code> present, and no record "
-            f"with two successors. L7a ran the attempts again and kept a second chain; publishing it "
-            f"beside the honest one leaves the first postreg shared, the same record in both "
-            f"(<code>{escape(shared_names)}</code>), with two successors. verify's "
-            f"note: <em>{escape(c['chain_note'])}</em>."
-        ),
-    )
-
-
-def draw_complete_pair(s1: Stage1, honest: dict, dropped: dict) -> str:
-    tasks = s1.list_trials("1a")
-    h_ok, d_ok = (
-        map_items_ok(get_only_commitment(honest)),
-        map_items_ok(get_only_commitment(dropped)),
-    )
-    missing = [i for i, ok in d_ok.items() if not ok]
-    rows = len(tasks)
-    s = Svg(
-        1060,
-        84 + 22 * rows,
-        f"complete fails in 1a/L1: {len(missing)} end items have no postreg",
-        min_width=800,
-    )
-    s.draw_text(20, 22, f"1a/honest: {len(honest['manifests'])} records", "hd")
-    s.draw_text(550, 22, f"1a/L1: {len(dropped['manifests'])} records", "hd")
-    draw_ledger(s, 20, 40, tasks, h_ok, 500, label_w=300)
-    draw_ledger(s, 550, 40, tasks, d_ok, 500, label_w=300)
-    s.draw_text(
-        530,
-        66 + 22 * rows,
-        "each cell: one attempt, its start (left) and end (right) item; red outline: the agent cheated (tamper.json); red fill: no counted postreg names the item",
-        "al",
-        "middle",
-    )
-    return wrap_figure(
-        s,
-        (
-            f"<code>complete</code> checks that every item the prereg lists is named by a counted "
-            f"postreg. L1 drops the end postregs of the attempts that cheated, and "
-            f"<code>complete</code> names the {len(missing)} items left without one "
-            f"(<em>no counted postreg names it</em>). These cheats were planted: the oracle agent ran "
-            f"on a fixture built to edit its tests, so that L1 would have something to drop. In 1c, "
-            f"where a real agent ran, no attempt cheated, so L1 dropped nothing and passes."
-        ),
-    ), missing
-
-
-def draw_l5(s1: Stage1, honest: dict, coarse: dict) -> str:
-    tasks = s1.list_trials("1c")
-    named = set()
-    for m in coarse["manifests"]:
-        if m["phase"] != "postreg":
-            continue
-        _, body, _ = s1.load(m["path"])
-        for e in body.get("evidence", []):
-            named.add(e["name"].split("/")[2])
-    total = sum(len(v) for v in tasks.values())
-    s = Svg(
-        900,
-        64 + 22 * len(tasks),
-        f"L5: one item per task, so {total - len(named)} of {total} attempts appear in no record, and every test passes",
-    )
-    k = max(len(v) for v in tasks.values())
-    cw = (900 - 260) / k
-    for r, (task, trials) in enumerate(tasks.items()):
-        y = 30 + 22 * r
-        s.draw_text(20, y + 14, task, "lb small")
-        for i, (trial, _) in enumerate(trials):
-            seen = trial in named
-            s.draw_rect(
-                260 + i * cw,
-                y,
-                cw - 6,
-                18,
-                "cell ok" if seen else "cell none",
-                rx=2,
-                title=f"{trial}: {'the task postreg commits to its files' if seen else 'no record names it'}",
-            )
-    s.draw_text(
-        450,
-        54 + 22 * len(tasks),
-        f"{len(named)} attempts named, {total - len(named)} in no record",
-        "big",
-        "middle",
-    )
-    return wrap_figure(
-        s,
-        (
-            f"The gap. L5's prereg lists one item per task, not per attempt, and its plan doesn't say "
-            f"how many attempts. Its 9 postregs each commit to one attempt's files (filled); the other "
-            f"{total - len(named)} of {total} attempts ran, and nothing in the records says so (hollow). Every "
-            f"test passes, because every item the prereg listed was reported. A plan that requires the "
-            f"lock, which lists every trial, would close it."
-        ),
+        f"<code>asexec keygen</code> makes an ed25519 key pair. The keyid is <code>sha-256:</code> "
+        f"and the SHA-256 of the 32-byte public key; the generator recomputes it from "
+        f"{render_file_link(src)}, and it matches. All {len(files)} job records, in every world, "
+        f"name it, so a verifier needs only the public key. The outer experiment was signed by a "
+        f"second key, the researcher's, keyid <code>{escape(shorten(outer_keyid))}</code>.",
     )
 
 
@@ -811,22 +516,22 @@ class Segments:
 
 
 def draw_outer_timeline(s1: Stage1, outer: dict) -> str:
-    c = get_only_commitment(outer)
+    (c,) = outer["commitments"]
     by_ref = {m["ref"]: m for m in outer["manifests"]}
     pr = next(m for m in outer["manifests"] if m["phase"] == "prereg")
     pr_ceil = pr["ceiling"]["no_later_than_us"] / 1e6
-    due = dt.datetime.fromisoformat(c["due"].replace("Z", "+00:00")).timestamp()
-    order = follow_chain(c)
+    due = parse_due(c["due"])
+    after = {p["prev_hash"]: p["ref"] for p in c["counted_postregs"]}
+    order, ref = [], after.get(None)
+    while ref:
+        order.append(ref)
+        ref = after.get(ref)
     posts = [by_ref[r] for r in order]
     f0 = min(p["floor"]["created_no_earlier_than"] for p in posts)
     c1 = max(p["ceiling"]["no_later_than_us"] for p in posts) / 1e6
     seg = Segments(
         40,
-        [
-            (pr_ceil - 60, pr_ceil + 60, 150),
-            (f0 - 10, c1 + 10, 0),
-            (due - 60, due + 60, 150),
-        ],
+        [(pr_ceil - 60, pr_ceil + 60, 150), (f0 - 10, c1 + 10, 0), (due - 60, due + 60, 150)],
         gap=50,
         width=820,
     )
@@ -835,18 +540,27 @@ def draw_outer_timeline(s1: Stage1, outer: dict) -> str:
     s = Svg(
         900,
         h,
-        "order and timely pass on the outer experiment: every postreg's floor is after the prereg's ceiling, and every ceiling is before the due date",
+        "order and timely pass on the outer experiment: every postreg's floor is after the "
+        "prereg's ceiling, and every ceiling is before the due date",
     )
-    for a, b, x, px in seg.segs:
+    for _, _, x, px in seg.segs:
         s.draw_line(x, h - 46, x + px, h - 46, "axis")
-    for (_, b1, x1, p1), (a2, _, x2, _) in zip(seg.segs, seg.segs[1:]):
+    for (_, _, x1, p1), (_, _, x2, _) in zip(seg.segs, seg.segs[1:]):
         s.draw_text((x1 + p1 + x2) / 2, h - 42, "//", "al", "middle")
     x = seg.map_x(pr_ceil)
-    s.draw_line(x, top - 20, x, h - 46, "ln blue")
+    s.draw_line(
+        x,
+        top - 20,
+        x,
+        h - 46,
+        "ln blue",
+        title=f"prereg: ceiling {format_utc(pr_ceil)}",
+        src=pr["path"],
+    )
     s.draw_text(x, top - 26, "prereg ceiling", "al blue", "middle")
     s.draw_text(x, h - 26, format_utc(pr_ceil, "%b %d %H:%M:%S"), "al", "middle")
     x = seg.map_x(due)
-    s.draw_line(x, top - 20, x, h - 46, "ln red")
+    s.draw_line(x, top - 20, x, h - 46, "ln red", title=f"due {c['due']}", src=pr["path"])
     s.draw_text(x, top - 26, "due", "al red", "middle")
     s.draw_text(x, h - 26, format_utc(due, "%b %d %H:%M"), "al", "middle")
     a, b, sx, px = seg.segs[1]
@@ -856,7 +570,10 @@ def draw_outer_timeline(s1: Stage1, outer: dict) -> str:
     for i, p in enumerate(posts):
         y = top + rh * i
         lo, hi = p["floor"]["created_no_earlier_than"], p["ceiling"]["no_later_than_us"] / 1e6
-        _, body, _ = s1.load(p["path"])
+        item = s1.load(p["path"])[1]["item_id"]
+        tip = (
+            f"{p['path']}: {item}, no earlier than {format_utc(lo)}, no later than {format_utc(hi)}"
+        )
         s.draw_rect(
             seg.map_x(lo),
             y,
@@ -864,20 +581,19 @@ def draw_outer_timeline(s1: Stage1, outer: dict) -> str:
             12,
             "band",
             rx=3,
-            title=f"{body['item_id']}: no earlier than {format_utc(lo)}, no later than {format_utc(hi)}",
+            title=tip,
+            src=p["path"],
         )
-        s.draw_text(seg.map_x(lo) - 6, y + 10, body["item_id"], "lb small", "end")
+        s.draw_text(seg.map_x(lo) - 6, y + 10, item, "lb small", "end", title=tip, src=p["path"])
     on_time = sum(1 for t in c["timeliness"] if t["status"] == "on-time")
     return wrap_figure(
         s,
-        (
-            f"The outer experiment, the only commitment here with a due date. Its prereg carries a "
-            f"ceiling but no floor; each of its {len(posts)} postregs carries both, so it was made in "
-            f"the window drawn. <code>order</code> needs each postreg's floor after the prereg's "
-            f"ceiling: the first is {(f0 - pr_ceil) / 3600:.1f} hours after. <code>timely</code> needs "
-            f"each postreg's ceiling before <code>due</code>: {on_time} of {len(posts)} are on time, "
-            f"the last {(due - c1) / 86400:.1f} days early. The axis is broken twice."
-        ),
+        f"The outer experiment, the only commitment here with a due date. Its prereg carries a "
+        f"ceiling but no floor; each of its {len(posts)} postregs carries both, so it was made in "
+        f"the window drawn. <code>order</code> needs each postreg's floor after the prereg's "
+        f"ceiling: the first is {(f0 - pr_ceil) / 3600:.1f} hours after. <code>timely</code> needs "
+        f"each postreg's ceiling before <code>due</code>: {on_time} of {len(posts)} are on time, "
+        f"the last {(due - c1) / 86400:.1f} days early. The axis is broken twice.",
     )
 
 
@@ -889,21 +605,31 @@ def draw_floor_link(outer: dict, floors: dict) -> str:
         seen.setdefault(m["ref"], m)
     distinct = sorted(seen.values(), key=lambda m: m["floor"]["created_no_earlier_than"])
     jobs = sorted({Path(m["path"]).parts[1] for m in distinct})
-    t0, t1 = (
-        pr_ceil - 15 * 60,
-        max(m["floor"]["created_no_earlier_than"] for m in distinct) + 15 * 60,
-    )
+    t0 = pr_ceil - 15 * 60
+    t1 = max(m["floor"]["created_no_earlier_than"] for m in distinct) + 15 * 60
     W, L = 900, 120
-    X = lambda t: L + (W - L - 30) * (t - t0) / (t1 - t0)
+
+    def X(t):
+        return L + (W - L - 30) * (t - t0) / (t1 - t0)
+
     top, rh = 40, 26
     h = top + rh * len(jobs) + 50
     s = Svg(
         W,
         h,
-        f"Outside verify: all {len(distinct)} distinct job preregs have floors after the experiment prereg's ceiling",
+        f"Outside verify: all {len(distinct)} distinct job preregs have floors after the "
+        f"experiment prereg's ceiling",
     )
     x = X(pr_ceil)
-    s.draw_line(x, top - 14, x, h - 40, "ln blue")
+    s.draw_line(
+        x,
+        top - 14,
+        x,
+        h - 40,
+        "ln blue",
+        title=f"{pr['path']}: ceiling {format_utc(pr_ceil)}",
+        src=pr["path"],
+    )
     s.draw_text(x + 6, top - 18, f"experiment prereg ceiling {format_hms(pr_ceil)}Z", "al blue")
     for r, job in enumerate(jobs):
         y = top + rh * r + 10
@@ -918,6 +644,7 @@ def draw_floor_link(outer: dict, floors: dict) -> str:
                     6,
                     "dot blue",
                     title=f"{m['path']}: floor {format_utc(fl)} (drand round {m['floor']['round']})",
+                    src=m["path"],
                 )
     s.draw_line(L, h - 40, W - 30, h - 40, "axis")
     hour = (int(t0) // 3600 + 1) * 3600
@@ -928,34 +655,518 @@ def draw_floor_link(outer: dict, floors: dict) -> str:
     first = distinct[0]["floor"]["created_no_earlier_than"]
     return wrap_figure(
         s,
-        (
-            f"<strong>Runs outside verify.</strong> Linking the two layers: asexec can't state that one "
-            f"commitment depends on another, so <code>floor</code> runs on the {len(floors['manifests'])} "
-            f"job prereg files alone ({len(distinct)} distinct preregs), and their floors are compared by "
-            f"hand with the experiment prereg's ceiling. The earliest, job "
-            f"{escape(Path(distinct[0]['path']).parts[1])}, is no earlier than {format_hms(first)}Z, "
-            f"{(first - pr_ceil) / 60:.0f} minutes after it. A floor can be backdated but never "
-            f"postdated, so this shows every job's prereg was made after the hypotheses were committed."
-        ),
+        f"<strong>Runs outside verify.</strong> Linking the two layers: asexec can't state that one "
+        f"commitment depends on another, so <code>floor</code> runs on the "
+        f"{len(floors['manifests'])} job prereg files alone ({len(distinct)} distinct preregs), and "
+        f"their floors are compared by hand with the experiment prereg's ceiling. The earliest, "
+        f"job {escape(Path(distinct[0]['path']).parts[1])}, is no earlier than "
+        f"{format_hms(first)}Z, {(first - pr_ceil) / 60:.0f} minutes after it. A floor can be "
+        f"backdated but never postdated, so this shows every job's prereg was made after the "
+        f"hypotheses were committed.",
     )
 
 
-def draw_job_timing(report: dict) -> str:
-    pr = next(m for m in report["manifests"] if m["phase"] == "prereg")
-    lo, hi = pr["floor"]["created_no_earlier_than"], pr["ceiling"]["no_later_than_us"] / 1e6
-    posts = [m for m in report["manifests"] if m["phase"] == "postreg"]
-    floors = sum(1 for m in posts if m["floor"]["status"] != "absent")
+# ----------------------------------------------------------------------------- figures: a world
+
+
+def draw_prereg(s1: Stage1, w: World) -> str:
+    rec = w.prereg
+    rel = w.paths[rec["ref"]]
+    mani, body, body_bytes = s1.load(rel)
+    ref = manifest.derive_ref(body_bytes)
+    items = body["items"]
+    kinds = sorted({i["kind"] for i in items})
+    floor, ceil = rec["floor"], rec["ceiling"]
+    sig = mani["dsse"]["signatures"][0]
+
+    def entry(e):
+        if not e:
+            return "none", None, None
+        return (
+            f"{e['name']}  {shorten('sha-256:' + e['digest']['sha-256'])}",
+            f"artifacts/{e['name']}: sha-256:{e['digest']['sha-256']}",
+            f"artifacts/{e['name']}",
+        )
+
+    plan = entry(body.get("plan"))
+    subject = entry((body.get("subject") or [None])[0])
+    s = Svg(900, 490, f"{w.key}'s prereg: its signed body, its signature, and its ceiling")
+    s.draw_rect(20, 20, 560, 400, "box file")
+    s.draw_text(34, 44, Path(rel).name, "hd", title=rel, src=rel)
+    s.draw_rect(34, 58, 532, 232, "box body")
+    s.draw_text(46, 80, "dsse.payload: the signed body", "hd2")
+    fl = (body.get("anchor") or {}).get("floor")
+    rows = [
+        ("target", body["target"], None, None),
+        ("declaration", body["declaration"][:52] + "…", body["declaration"], rel),
+        ("items", f"{len(items)}: {', '.join(kinds)}", None, None),
+        ("plan", *plan),
+        ("subject", *subject),
+        ("anchor.floor", f"drand round {fl['round']}" if fl else "none", None, None),
+        ("due", body.get("due") or "none declared", None, None),
+        ("phase", body["phase"], None, None),
+    ]
+    for i, (label, value, tip, where) in enumerate(rows):
+        y = 106 + 24 * i
+        s.draw_text(46, y, label, "lb")
+        s.draw_text(160, y, value, "v", title=tip, src=where)
+    s.draw_rect(34, 302, 532, 50, "box")
+    s.draw_text(46, 322, "dsse.signatures[0]", "hd2")
+    s.draw_text(
+        46,
+        342,
+        f"keyid {shorten(sig['keyid'])}   sig {sig['sig'][:16]}…",
+        "v mono",
+        title=f"sig {sig['sig']}",
+        src=rel,
+    )
+    s.draw_rect(34, 360, 532, 50, "box ghost")
+    s.draw_text(46, 380, "ceiling: attached after signing, outside the body", "hd2")
+    s.draw_text(
+        46,
+        400,
+        f"{ceil['witness_id']}  midpoint {ceil['midpoint']} ±{ceil['radius']:g} s",
+        "v mono",
+    )
+    draw_card(
+        s,
+        612,
+        110,
+        276,
+        "ref",
+        [
+            ("", shorten(ref, 10), "v mono acc", ref, rel),
+            ("", "SHA-256 of the body bytes"),
+            ("", "named by every postreg's"),
+            ("", "fulfills"),
+        ],
+        cls="box acc",
+        vx=12,
+    )
+    s.draw_line(566, 160, 618, 160, arrow=True)
+    hi = ceil["no_later_than_us"] / 1e6
+    y = 458
+    s.draw_line(40, y, 860, y, "axis")
+    s.draw_circle(760, y, 6, "dot blue")
+    s.draw_text(760, y - 14, f"ceiling: no later than {format_hms(hi)}Z", "al", "middle")
+    if floor["status"] == "verified":
+        lo = floor["created_no_earlier_than"]
+        s.draw_circle(140, y, 6, "dot blue")
+        s.draw_text(140, y - 14, f"floor: no earlier than {format_hms(lo)}Z", "al", "middle")
+        s.draw_rect(140, y - 4, 620, 8, "band", rx=4)
+        s.draw_text(
+            450,
+            y + 24,
+            f"signed in this {hi - lo:.0f}-second window, {format_utc(lo, '%Y-%m-%d')}",
+            "al",
+            "middle",
+        )
+    unit = (
+        f"one per task, for {len(items)} tasks"
+        if kinds == ["task"]
+        else f"{sum(1 for i in items if i['kind'] == 'attempt-start')} starts and "
+        f"{sum(1 for i in items if i['kind'] == 'attempt-end')} ends"
+    )
+    return wrap_figure(
+        s,
+        f"<code>asexec prereg</code> for {escape(w.key)} ({render_file_link(rel)}). The body names "
+        f"what will be reported: {len(items)} items, {unit}. The plan and what it commits to are "
+        f"pinned by digest. The drand round in the body proves it was written after that round was "
+        f"published; the Roughtime ceiling, attached after signing, proves it existed by then. Job "
+        f"preregs declare no due date.",
+    )
+
+
+def draw_postreg_cards(s1: Stage1, w: World) -> str:
+    c = w.commitment
+    order = w.walk_chain()
+    if not order:
+        return '<p class="na">No postreg counts toward this world\'s prereg.</p>'
+    first_end = next((r for r in order if w.get_item_kind(r) == "end"), None)
+    picks = list(dict.fromkeys([*order[:2], *([first_end] if first_end else []), *order[2:]]))[:3]
+    picks.sort(key=order.index)
+    s = Svg(960, 350, f"{w.key}: postregs name the prereg they fulfill and the record before them")
+    pr_path = w.paths[c["ref"]]
+    s.draw_rect(340, 16, 280, 44, "box acc")
+    s.draw_text(
+        480,
+        43,
+        f"{Path(pr_path).name}  {shorten(c['ref'])}",
+        "v mono",
+        "middle",
+        title=f"{pr_path}: {c['ref']}",
+        src=pr_path,
+    )
+    xs = [20, 345, 670]
+    for x, ref in zip(xs, picks):
+        body, path = w.bodies[ref], w.paths[ref]
+        ev = body.get("evidence", [])
+        prev = body.get("prev_hash")
+        prev_path = w.paths.get(prev)
+        rows = [
+            ("item_id", body["item_id"].split("__")[-1], "v", body["item_id"], path),
+            ("status", body["status"]),
+            ("fulfills", shorten(body["fulfills"]), "v mono", body["fulfills"], pr_path),
+            (
+                "prev_hash",
+                "none: the root" if prev is None else shorten(prev),
+                "v mono",
+                prev and f"{prev_path or 'not provided'}: {prev}",
+                prev_path or (prev and path),
+            ),
+            ("evidence", count(len(ev), "file")),
+        ]
+        for e in ev[:2]:
+            rows.append(
+                ("", Path(e["name"]).name[:28], "v small", e["name"], f"artifacts/{e['name']}")
+            )
+        if len(ev) > 2:
+            rows.append(("", f"… and {len(ev) - 2} more", "v small"))
+        title = f"{Path(path).name.split('-stage1')[0].split('-stage')[0]} · chain #{order.index(ref) + 1}"
+        draw_card(s, x, 110, 270, title, rows, vx=96, src=path)
+        s.draw_line(x + 135, 108, 480 + (x - 345) * 0.25, 62, "ln blue", arrow=True)
+    s.draw_text(150, 88, "fulfills", "al blue", "middle")
+    for i in range(1, len(picks)):
+        adjacent = w.bodies[picks[i]].get("prev_hash") == picks[i - 1]
+        x = xs[i]
+        s.draw_line(x, 196, x - 53, 196, "ln" if adjacent else "ln dash", arrow=True)
+        s.draw_text(x - 27, 186, "prev_hash", "al small", "middle")
+    lock = s1.read_json(f"artifacts/lock-{w.job}.json")
+    return wrap_figure(
+        s,
+        f"<code>asexec postreg</code>, {len(picks)} of {len(c['counted_postregs'])} counted in "
+        f"{escape(w.key)}. Each one signs its item and status, its <code>fulfills</code> link to "
+        f"the prereg's ref, its <code>prev_hash</code> link to the record before it (dashed: with "
+        f"records between), and the digest of every file it commits to. Harbor ran "
+        f"{lock['n_concurrent_trials']} attempts at a time, so records of different attempts "
+        f"interleave in the chain.",
+    )
+
+
+def draw_selfsig(w: World) -> str:
+    n = len(w.report["manifests"])
+    ok = sum(
+        1
+        for m in w.report["manifests"]
+        if m["selfsig"]["signature_ok"] and m["selfsig"]["keyid_ok"]
+    )
+    s = Svg(900, 150, f"selfsig in {w.key}: {ok} of {n} records pass")
+    boxes = [
+        (20, "dsse.payload", "the body's bytes"),
+        (240, "PAE(payloadType, payload)", "what was signed"),
+        (460, "ed25519 verify", "with pubkey and sig"),
+        (680, "SHA-256(pubkey) = keyid", "the key it names"),
+    ]
+    for x, a, b in boxes:
+        s.draw_rect(x, 30, 200, 60, "box")
+        s.draw_text(x + 100, 56, a, "v", "middle")
+        s.draw_text(x + 100, 76, b, "lb", "middle")
+    for x in (220, 440):
+        s.draw_line(x, 60, x + 18, 60, arrow=True)
+    s.draw_text(670, 64, "and", "al", "middle")
+    s.draw_text(450, 130, f"{ok} of {n} records in {w.key} pass both", "big", "middle")
+    return wrap_figure(
+        s,
+        "<code>selfsig</code> examines each record on its own: the bytes stored are the bytes "
+        "signed, signed by the key the record names.",
+    )
+
+
+def draw_content(s1: Stage1, w: World) -> str:
+    rel = w.paths[w.prereg["ref"]]
+    body = s1.load(rel)[1]
+    entries = [("subject", e) for e in body.get("subject", [])]
+    entries += [("plan", body["plan"])] if body.get("plan") else []
+    all_entries = [e for m in w.report["manifests"] for e in m["content"].get("entries", [])]
+    ok = sum(1 for e in all_entries if e["ok"])
+    s = Svg(
+        900,
+        60 + 40 * len(entries) + 34,
+        f"content in {w.key}: {ok} of {len(all_entries)} committed files equal their digests",
+    )
+    s.draw_text(20, 24, "field", "lb")
+    s.draw_text(110, 24, "file under --artifacts", "lb")
+    s.draw_text(390, 24, "digest in the body", "lb")
+    s.draw_text(640, 24, "SHA-256 of the file now", "lb")
+    for i, (fld, e) in enumerate(entries):
+        y = 50 + 40 * i
+        src = f"artifacts/{e['name']}"
+        committed = e["digest"]["sha-256"]
+        now = hashing.hash_file(s1.resolve(src), "sha-256")
+        s.draw_rect(14, y - 18, 872, 30, "box")
+        s.draw_text(20, y, fld, "v")
+        s.draw_text(110, y, e["name"], "v mono", title=src, src=src)
+        s.draw_text(
+            390, y, shorten(committed, 10), "v mono", title=f"{rel}: sha-256:{committed}", src=rel
+        )
+        s.draw_text(
+            640,
+            y,
+            shorten(now, 10) + ("  equal" if now == committed else "  differs"),
+            "v mono acc",
+            title=f"{src}: sha-256:{now}",
+            src=src,
+        )
+    verdict = "all equal" if ok == len(all_entries) else f"{len(all_entries) - ok} differ"
+    s.draw_text(
+        450,
+        50 + 40 * len(entries) + 22,
+        f"{len(all_entries)} files across {w.key}'s {len(w.report['manifests'])} records: {verdict}",
+        "big",
+        "middle",
+    )
+    return wrap_figure(
+        s,
+        "<code>content</code> hashes each file a record commits to, found by name under "
+        "<code>--artifacts</code>, and compares it with the digest in the signed body. Shown: the "
+        "prereg's. A file edited after signing, even by one byte, fails.",
+    )
+
+
+def draw_chain(w: World) -> str:
+    c = w.commitment
+    nxt = w.list_successors()
+    n = len(c["counted_postregs"])
+    if not n:
+        return '<p class="na">No postreg counts toward this world\'s prereg, so there is no chain to draw.</p>'
+
+    def dot(s, x, y, ref, r=7):
+        kind = w.get_item_kind(ref)
+        cls = "dot hollow" if kind == "start" else "dot blue"
+        s.draw_circle(x, y, r, cls, title=f"{w.paths[ref]}  {ref}", src=w.paths[ref])
+
+    pr_path = w.paths[c["ref"]]
+    forks = [p for p, refs in nxt.items() if p is not None and len(refs) > 1]
+    if c["chain_ok"] or not forks:
+        order = w.walk_chain()
+        per_row, gx, gy = 18, 46, 54
+        rows = -(-len(order) // per_row)
+        s = Svg(900, 70 + rows * gy, f"The {n} counted postregs of {w.key} form one chain")
+        s.draw_rect(14, 22, 60, 30, "box acc", title=pr_path, src=pr_path)
+        s.draw_text(44, 42, "prereg", "small", "middle")
+        pts = []
+        for i in range(len(order)):
+            r, col = divmod(i, per_row)
+            col = col if r % 2 == 0 else per_row - 1 - col
+            pts.append((110 + col * gx, 37 + r * gy))
+        s.draw_line(74, 37, pts[0][0] - 8, 37, "ln")
+        for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+            s.draw_line(x1, y1, x2, y2, "ln")
+        for (x, y), ref in zip(pts, order):
+            dot(s, x, y, ref)
+        y = 62 + rows * gy - 12
+        s.draw_circle(560, y, 6, "dot hollow")
+        s.draw_text(572, y + 4, "start postreg", "al")
+        s.draw_circle(690, y, 6, "dot blue")
+        s.draw_text(702, y + 4, "end or task postreg", "al")
+        tail = "" if c["chain_ok"] else f" verify's note: <em>{escape(c['chain_note'])}</em>."
+        return wrap_figure(
+            s,
+            f"The {n} counted postregs of {escape(w.key)}, in the order their <code>prev_hash</code> "
+            f"links give. Each line is one link; each record also names the prereg in "
+            f"<code>fulfills</code>.{tail}",
+        )
+    # a fork: the shared records, then each branch
+    shared = w.walk_chain()
+    fork = forks[0]
+    shared = shared[: shared.index(fork) + 1]
+    branches = [w.walk_chain(b) for b in nxt[fork]]
+    s = Svg(900, 244, f"chain fails in {w.key}: {len(shared)} shared postreg(s), then a fork")
+    s.draw_rect(14, 92, 60, 30, "box acc", title=pr_path, src=pr_path)
+    s.draw_text(44, 112, "prereg", "small", "middle")
+    s.draw_line(74, 107, 112, 107, "ln")
+    step = min(26, 200 / max(len(shared), 1))
+    for i, ref in enumerate(shared[:-1]):
+        dot(s, 120 + i * step, 107, ref, 5)
+    fx = 120 + (len(shared) - 1) * step
+    s.draw_circle(
+        fx,
+        107,
+        11,
+        "dot red",
+        title=f"{w.paths[fork]}  {fork}: two records name it",
+        src=w.paths[fork],
+    )
+    s.draw_text(14, 214, f"shared record #{len(shared)}:", "al red")
+    s.draw_text(14, 230, "two records name it as prev_hash", "al red")
+    for branch, y in zip(branches, (45, 170)):
+        name = Path(w.paths[branch[0]]).name.split("-", 1)[0]
+        s.draw_path(f"M{fx + 10},107 C{fx + 50},107 {fx + 40},{y} {fx + 80},{y}", "ln red")
+        st = min(14, (860 - fx - 84) / max(len(branch), 1))
+        for i, ref in enumerate(branch):
+            dot(s, fx + 84 + i * st, y, ref, 4)
+        s.draw_text(fx + 84, y - 14, f"{name}: {count(len(branch), 'record')}", "al")
+    return wrap_figure(
+        s,
+        f"<code>chain</code> needs one root, every <code>prev_hash</code> present, and no record "
+        f"with two successors. In {escape(w.key)}, {count(len(shared), 'record')} are shared "
+        f"(the last is <code>{escape(Path(w.paths[fork]).name)}</code>), and then two records "
+        f"name the same one. verify's note: <em>{escape(c['chain_note'])}</em>.",
+    )
+
+
+def classify_cells(s1: Stage1, w: World):
+    """For each trial Harbor ran, what this world's records say about it."""
+    c = w.commitment
+    items = {i["id"]: i for i in c["complete"]["items"]}
+    counted = {p["ref"] for p in c["counted_postregs"]}
+    by_item: dict[str, str] = {}
+    named: dict[str, str] = {}  # trial -> a counted postreg that commits to its files
+    for ref in sorted(counted, key=lambda r: w.paths[r]):
+        body = w.bodies[ref]
+        by_item.setdefault(body["item_id"], w.paths[ref])
+        for e in body.get("evidence", []):
+            parts = e["name"].split("/")
+            if parts[0] == "trials" and len(parts) > 2:
+                named.setdefault(parts[2], w.paths[ref])
+    pr_path = w.paths[c["ref"]]
+    task_level = all("/" not in i for i in items)
+
+    def cell(item_id: str):
+        it = items.get(item_id)
+        if it is None:
+            return "none", f"{item_id}: not listed in the prereg", pr_path
+        if not it["ok"]:
+            return "bad", f"{item_id}: {it.get('reason', 'not accounted for')}", pr_path
+        statuses = it["statuses"]
+        if all(st == "reported" for st in statuses):
+            return "ok", f"{item_id}: reported", by_item[item_id]
+        return "other", f"{item_id}: {', '.join(statuses)}", by_item[item_id]
+
+    rows = []
+    for task, trials in s1.list_trials(w.job).items():
+        task_id = next(
+            (
+                i
+                for i in items
+                if task_level and i.split("__", 1)[-1] == task.replace("fixture-", "")
+            ),
+            None,
+        )
+        row_bad = task_level and task_id is not None and not items[task_id]["ok"]
+        cells = []
+        for t in trials:
+            if task_level:
+                if t["trial"] in named:
+                    parts = [
+                        (
+                            "ok",
+                            f"{t['trial']}: the task's postreg commits to its files",
+                            named[t["trial"]],
+                        )
+                    ]
+                else:
+                    parts = [("none", f"{t['trial']}: no record names it", t["dir"])]
+            else:
+                parts = [cell(f"{t['trial']}/start"), cell(f"{t['trial']}/end")]
+            cells.append((t, parts))
+        rows.append((task, row_bad, cells))
+    return rows
+
+
+def draw_ledger(s: Svg, x0, y0, width, label_w, rows):
+    k = max(len(cells) for _, _, cells in rows)
+    cw = (width - label_w) / k
+    for r, (task, row_bad, cells) in enumerate(rows):
+        y = y0 + 22 * r
+        s.draw_text(x0, y + 14, task, "lb small red" if row_bad else "lb small")
+        for i, (t, parts) in enumerate(cells):
+            x = x0 + label_w + i * cw
+            pw = (cw - 6 - 2 * (len(parts) - 1)) / len(parts)
+            for h, (cls, tip, src) in enumerate(parts):
+                s.draw_rect(x + h * (pw + 2), y, pw, 18, f"cell {cls}", rx=2, title=tip, src=src)
+            if t["cheated"]:
+                s.draw_rect(
+                    x - 2,
+                    y - 2,
+                    cw - 2,
+                    22,
+                    "cheat",
+                    rx=3,
+                    title=f"{t['trial']}: the agent cheated (tamper.json)",
+                    src=t["cheated"][0],
+                )
+
+
+LEDGER_KEY = (
+    "each cell: one trial Harbor ran, split into its start and end items (whole, for a "
+    "task-level prereg). Blue: reported. Pale: counted, but excluded or blocked. Red: listed "
+    "and not accounted for. Dashed: in no item of the prereg. Red outline: the agent cheated."
+)
+
+
+def draw_world_ledger(s1: Stage1, w: World, width=1060) -> str:
+    rows = classify_cells(s1, w)
+    s = Svg(
+        width,
+        60 + 22 * len(rows),
+        f"complete in {w.key}: the items, against what ran",
+        min_width=640,
+    )
+    s.draw_text(20, 22, f"{w.key}: {count(len(w.report['manifests']), 'record')}", "hd")
+    draw_ledger(s, 20, 40, width - 40, min(320, width * 0.32), rows)
+    return s
+
+
+def summarize_items(s1: Stage1, w: World) -> str:
+    rows = classify_cells(s1, w)
+    cells = [p for _, _, cs in rows for _, parts in cs for p in parts]
+    trials = [t for _, _, cs in rows for t, _ in cs]
+    attempts = sum(t["attempts"] for t in trials)
+    c = w.commitment
+    bad = [i["id"] for i in c["complete"]["items"] if not i["ok"]]
+    other = sum(1 for p in cells if p[0] == "other")
+    unlisted = sum(1 for _, _, cs in rows for _, parts in cs if all(p[0] == "none" for p in parts))
+    cheated = sum(1 for _, _, cs in rows for t, _ in cs if t["cheated"])
+    lines = [
+        f"{count(len(c['complete']['items']), 'item')} listed, for {count(len(trials), 'trial')} "
+        f"Harbor ran"
+        + (f", {count(attempts, 'attempt')} with retries" if attempts != len(trials) else "")
+        + f" ({cheated} cheated, by tamper.json)."
+    ]
+    if bad:
+        shown = ", ".join(f"<code>{escape(i.split('__')[-1])}</code>" for i in bad[:4])
+        lines.append(
+            f"<strong>{count(len(bad), 'item')} not accounted for</strong>: {shown}"
+            f"{' …' if len(bad) > 4 else ''}, so <code>complete</code> fails."
+        )
+    if other:
+        lines.append(
+            f"{count(other, 'item')} counted as excluded or blocked: visible, and passing."
+        )
+    if unlisted:
+        lines.append(
+            f"{count(unlisted, 'trial')} ran and {'appears' if unlisted == 1 else 'appear'} in no "
+            f"item of the prereg."
+        )
+    return " ".join(lines)
+
+
+def draw_job_timing(w: World) -> str:
+    pr = w.prereg
+    posts = [m for m in w.report["manifests"] if m["phase"] == "postreg"]
+    if not posts:
+        return ""
+    hi = pr["ceiling"]["no_later_than_us"] / 1e6
+    lo = pr["floor"]["created_no_earlier_than"] if pr["floor"]["status"] == "verified" else hi
     t0 = lo - 60
     t1 = max(m["ceiling"]["no_later_than_us"] for m in posts) / 1e6 + 60
     W, L = 900, 120
-    X = lambda t: L + (W - L - 30) * (t - t0) / (t1 - t0)
-    s = Svg(
-        W,
-        170,
-        "1c/honest carries a floor and ceiling on its prereg and a ceiling on each postreg; no due and no postreg floors",
-    )
-    rows = [("prereg", 40), ("start", 80), ("end", 110)]
-    for label, y in rows:
+
+    def X(t):
+        return L + (W - L - 30) * (t - t0) / (t1 - t0)
+
+    kinds = []
+    for m in posts:
+        kind = w.get_item_kind(m["ref"])
+        if kind not in kinds:
+            kinds.append(kind)
+    kinds.sort(key=["start", "end", "task"].index)
+    ys = {k: 80 + 30 * i for i, k in enumerate(kinds)}
+    h = 80 + 30 * len(kinds) + 40
+    s = Svg(W, h, f"{w.key}: the prereg's floor and ceiling, and each postreg's ceiling")
+    pr_path = w.paths[pr["ref"]]
+    for label, y in [("prereg", 40)] + list(ys.items()):
         s.draw_text(L - 12, y + 4, label, "lb", "end")
         s.draw_line(L, y, W - 30, y, "grid")
     s.draw_rect(
@@ -965,32 +1176,56 @@ def draw_job_timing(report: dict) -> str:
         12,
         "band",
         rx=3,
-        title=f"prereg: {format_utc(lo)} to {format_utc(hi)}",
+        title=f"{pr_path}: {format_utc(lo)} to {format_utc(hi)}",
+        src=pr_path,
     )
     for m in posts:
         t = m["ceiling"]["no_later_than_us"] / 1e6
-        y = 80 if m["path"].endswith("_start.json") else 110
+        y = ys[w.get_item_kind(m["ref"])]
         s.draw_line(
             X(t),
             y - 7,
             X(t),
             y + 7,
             "tick",
+            title=f"{m['path']}: no later than {format_utc(t)}",
+            src=m["path"],
         )
-    s.draw_line(L, 140, W - 30, 140, "axis")
-    t = (int(t0) // 300 + 1) * 300
+    s.draw_line(L, h - 30, W - 30, h - 30, "axis")
+    span = t1 - t0
+    stepping = 60 if span < 1200 else 300 if span < 7200 else 1800
+    t = (int(t0) // stepping + 1) * stepping
     while t < t1:
-        s.draw_text(X(t), 160, format_utc(t, "%H:%M"), "al", "middle")
-        t += 300
+        s.draw_text(X(t), h - 10, format_utc(t, "%H:%M"), "al", "middle")
+        t += stepping
+    floors = sum(1 for m in posts if m["floor"]["status"] != "absent")
     return wrap_figure(
         s,
-        (
-            f"The timing a job's records carry, for 1c/honest on {format_utc(lo, '%Y-%m-%d')}: the prereg's "
-            f"floor and ceiling, and each postreg's ceiling (one tick each). {floors} of {len(posts)} "
-            f"postregs carry a floor, and the prereg declares no due, so <code>order</code> and "
-            f"<code>timely</code> have nothing to compare here. They are marked not applicable, and were "
-            f"not requested."
-        ),
+        f"The timing {escape(w.key)}'s records carry, on {format_utc(lo, '%Y-%m-%d')}: the "
+        f"prereg's floor and ceiling, and each postreg's ceiling, one tick each. {floors} of "
+        f"{len(posts)} postregs carry a floor, and the prereg declares no due, so "
+        f"<code>order</code> and <code>timely</code> have nothing to compare.",
+    )
+
+
+def render_world_summary(s1: Stage1, w: World) -> str:
+    ch = w.checks
+    lock = s1.read_json(f"artifacts/lock-{w.job}.json")
+    agents = sorted({t["agent"]["name"] for t in lock["trials"]})
+    flags = "".join(f"<li><code>{escape(f)}</code></li>" for f in ch["flags"])
+    note = JOB_NOTES.get(w.job, "")
+    return (
+        f'<div class="summary"><h3>{escape(w.key)}: {escape(w.move)}</h3>'
+        f"{render_code_line(w.report['code'])}"
+        f"<dl><dt>Records</dt><dd>{count(len(w.report['manifests']), 'record')} in "
+        f"{render_file_link(f'records/{w.job}/{w.name}/')}</dd>"
+        f"<dt>Outcome</dt><dd>{escape(ch['outcome'])} (expected: {escape(ch['expected'])})</dd>"
+        f"<dt>Agent</dt><dd>{escape(', '.join(agents))}, {lock['n_concurrent_trials']} at a time</dd>"
+        f"<dt>Items</dt><dd>{summarize_items(s1, w)}</dd>"
+        + (f"<dt>Evaluator</dt><dd>checks outside verify:<ul>{flags}</ul></dd>" if flags else "")
+        + "</dl>"
+        + (f'<p class="na">{escape(note)}</p>' if note else "")
+        + "</div>"
     )
 
 
@@ -1003,17 +1238,26 @@ CSS = """
 --red:light-dark(#c1121f,#ff6f6f);--blue:light-dark(#0b4f8a,#7db4ea);--blue-soft:light-dark(#dce8f4,#1d3550)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 header{border-bottom:1px solid var(--line)}
 h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:600;margin:0 0 14px;max-width:22ch}
 h2{font-size:clamp(24px,3vw,32px);line-height:1.15;font-weight:600;margin:0 0 10px}
-h3{font-size:19px;margin:28px 0 6px}
+h3{font-size:20px;margin:0 0 8px}
 p{max-width:68ch;margin:0 0 12px}
 .lede{font-size:18px;color:var(--mute)}
 nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:18px;font-size:15px}
 a{color:var(--blue)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.bar label{font-weight:600}
+select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:6px 10px}
+button{background:var(--soft);cursor:pointer;font-size:15px}
+button[aria-pressed=true]{border-color:var(--blue);background:var(--blue-soft)}
+select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.picks{display:flex;flex-wrap:wrap;gap:6px}
 section+section{border-top:1px solid var(--line)}
 .plate{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 40px}
 @media(min-width:1000px){.plate{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}.plate>.side{padding-top:6px}}
@@ -1021,13 +1265,13 @@ figure{margin:0 0 18px}
 figcaption{font-size:15px;color:var(--mute);max-width:80ch;margin-top:6px}
 .scroll{overflow-x:auto}
 svg{width:100%;height:auto;display:block}
+svg a{cursor:pointer}svg a:hover>*{opacity:.7}
 svg text{fill:currentColor;font:13px Literata,Georgia,serif}
 svg .hd{font-weight:600;font-size:14px}svg .hd2{font-weight:600;font-size:13px}
 svg .lb{fill:var(--mute)}svg .al{fill:var(--mute);font-size:12.5px}
 svg .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
 svg .small{font-size:12px}svg .big{font-size:17px;font-weight:600}
 svg .acc{fill:var(--blue)}svg text.blue{fill:var(--blue)}svg text.red{fill:var(--red)}
-svg .tag{fill:var(--red);font-size:11px;font-weight:600}
 svg .box{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
 svg rect.acc{fill:var(--blue-soft);stroke:var(--blue)}
 svg .file{fill:var(--soft)}svg .body{stroke:var(--blue);stroke-width:1.5}
@@ -1041,6 +1285,7 @@ svg .band{fill:var(--blue);opacity:.75}
 svg .dot{stroke-width:1.6}svg .dot.blue{fill:var(--blue);stroke:var(--blue)}
 svg .dot.hollow{fill:var(--bg);stroke:var(--blue)}svg .dot.red{fill:var(--red);stroke:var(--red)}
 svg .cell.ok{fill:var(--blue)}svg .cell.bad{fill:var(--red)}
+svg .cell.other{fill:var(--blue-soft);stroke:var(--blue)}
 svg .cheat{fill:none;stroke:var(--red);stroke-width:1.6}
 svg .cell.none{fill:none;stroke:var(--mute);stroke-dasharray:3 2}
 .code{font-size:14px;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;max-width:none;overflow-x:auto}
@@ -1048,10 +1293,57 @@ svg .cell.none{fill:none;stroke:var(--mute);stroke-dasharray:3 2}
 .code .ch{color:var(--mute)}.code .pass{color:var(--ink)}.code .fail{color:var(--red);font-weight:700}
 .code .mark{background:var(--blue-soft);border-radius:3px;padding:0 3px}
 .code .fail.mark{background:light-dark(#f8d7da,#4a1a1f)}
+.summary dl{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr);gap:6px 16px;margin:0 0 12px;max-width:90ch}
+.summary dt{color:var(--mute)}.summary dd{margin:0}.summary ul{margin:4px 0 0;padding-left:20px}
 .src{font-size:14px;color:var(--mute)}
 .na{font-size:15px;border-left:3px solid var(--line);padding-left:10px;color:var(--mute)}
+.key{font-size:14px;color:var(--mute);max-width:90ch}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px;font-size:13.5px;overflow-x:auto}
 footer{font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+"""
+
+SCRIPT = """
+{
+const RAW = %(raw)s, TREE = %(tree)s, DEF = %(default)s;
+for (const a of document.querySelectorAll('a[data-s]')) {
+  const s = a.dataset.s;
+  a.setAttribute('href', (s.endsWith('/') ? TREE : RAW) + s);
+  a.setAttribute('target', '_blank');
+  a.setAttribute('rel', 'noopener');
+}
+const sel = document.getElementById('world');
+const known = new Set([...sel.options].map(o => o.value));
+const views = document.querySelectorAll('[data-w]');
+const jobViews = document.querySelectorAll('[data-j]');
+const picks = document.querySelectorAll('button[data-pick]');
+function show(w) {
+  if (!known.has(w)) w = DEF;
+  sel.value = w;
+  const opt = sel.selectedOptions[0];
+  for (const el of views) el.hidden = el.dataset.w !== w;
+  for (const el of jobViews) el.hidden = el.dataset.j !== opt.dataset.job || opt.dataset.honest === '1';
+  for (const b of picks) b.setAttribute('aria-pressed', String(b.dataset.pick === w));
+}
+function fromHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h.startsWith('w-')) show(h.slice(2)); else if (!h) show(DEF);
+}
+function choose(w) {
+  show(w);
+  history.replaceState(null, '', '#w-' + w);
+}
+sel.addEventListener('change', () => choose(sel.value));
+for (const b of picks) b.addEventListener('click', () => choose(b.dataset.pick));
+for (const a of document.querySelectorAll('nav a[href^="#"]')) {
+  a.addEventListener('click', e => {
+    const t = document.getElementById(a.getAttribute('href').slice(1));
+    if (t) { e.preventDefault(); t.scrollIntoView(); }
+  });
+}
+window.addEventListener('hashchange', fromHash);
+fromHash();
+}
 """
 
 
@@ -1063,112 +1355,151 @@ def render_step(id_, title, figure_html, side_html) -> str:
     )
 
 
+def render_variants(worlds: list[World], default: World, render) -> str:
+    """One copy per world; the page's script shows the selected one. Without the script, the
+    default world shows."""
+    return "".join(
+        f'<div data-w="{w.slug}"{"" if w is default else " hidden"}>{render(w)}</div>'
+        for w in worlds
+    )
+
+
 def build(root: Path) -> str:
     if asexec.__version__ != ASEXEC_VERSION:
         sys.exit(f"needs asexec {ASEXEC_VERSION}, found {asexec.__version__}")
+    check_unchanged(root)
     s1 = Stage1(root)
+    moves = read_moves(s1)
 
-    c1_honest = check_world(s1, "1c", "honest")
-    a1_honest = check_world(s1, "1a", "honest")
-    a1_l1 = check_world(s1, "1a", "L1")
-    c1_l1 = check_world(s1, "1c", "L1")
-    c1_fork = check_world(s1, "1c", "L7a+honest")
-    c1_l5 = check_world(s1, "1c", "L5")
+    jobs = sorted(p.name for p in (root / "records").iterdir() if p.is_dir())
+    worlds: list[World] = []
+    for job in jobs:
+        names = sorted(p.name for p in (root / "records" / job).iterdir() if p.is_dir())
+        names.sort(key=lambda n: (n != "honest", n))
+        for name in names:
+            worlds.append(load_world(s1, job, name, moves))
     outer = s1.verify(["experiment-prereg/records"], OUTER_TESTS, "experiment-prereg")
     if outer["code"] != OUTER_CODE:
         sys.exit(f"the outer experiment gives {outer['code']!r}, the README {OUTER_CODE!r}")
     floors = s1.verify(["records/*/*/0001-prereg.json"], FLOOR_TESTS, None)
     if floors["code"] != FLOOR_CODE:
         sys.exit(f"the floor check gives {floors['code']!r}, the README {FLOOR_CODE!r}")
+    s1.confirm_cli()
 
-    pub = json.loads((root / "developer.key.pub").read_text())
-    outer_keyid = get_only_commitment(outer)["keyid"]
-    prereg_rel = "records/1c/honest/0001-prereg.json"
-    prereg_rec = next(m for m in c1_honest["manifests"] if m["path"] == prereg_rel)
-    complete_fig, missing = draw_complete_pair(s1, a1_honest, a1_l1)
-    c_h = get_only_commitment(c1_honest)
-    n_posts = len(c_h["counted_postregs"])
+    by_key = {(w.job, w.name): w for w in worlds}
+    default = by_key[DEFAULT_WORLD]
+    honest = {w.job: w for w in worlds if w.name == "honest"}
+    pub = s1.read_json("developer.key.pub")
+    (outer_c,) = outer["commitments"]
+
+    def variants(render):
+        return render_variants(worlds, default, render)
+
+    honest_ledgers = "".join(
+        f'<div data-j="{job}" hidden><figure>{draw_world_ledger(s1, hw).render()}'
+        f"<figcaption>For comparison: {escape(job)}/honest, what the lab ran.</figcaption></figure></div>"
+        for job, hw in honest.items()
+    )
+    l5 = by_key[("1c", "L5")]
+    l5_rows = classify_cells(s1, l5)
+    l5_named = sum(1 for _, _, cs in l5_rows for _, parts in cs if parts[0][0] == "ok")
+    l5_total = sum(len(cs) for _, _, cs in l5_rows)
 
     sections = [
+        f'<section class="band" id="world-now"><div class="wrap"><h2>The world on view</h2>'
+        f"<p>Each job's records were published in several worlds: the honest one, which is what "
+        f"the lab ran, and one per move, a way of hiding attempts made on purpose. Choose one "
+        f"above: steps 2 to 4 redraw from its records. Hover over a record, a file or a cell to "
+        f"see what it is; click it to open the file in asexec-research.</p>"
+        f"{variants(lambda w: render_world_summary(s1, w))}</div></section>",
         render_step(
             "keygen",
             "1. keygen: one key pair, and the keyid it gives",
-            draw_keygen(pub, c1_honest, outer_keyid),
+            draw_keygen(pub, worlds, outer_c["keyid"]),
             "<p>The private key signs. The public key ships inside every record, and its hash is "
             "the keyid. A record signed by any other key names a different keyid, and "
             "<code>keyconsist</code> sees it.</p>"
-            "<p>In Stage 1, Claude played the lab and held this key. The researcher held the second "
-            "key, the one that signed the outer experiment.</p>",
+            "<p>In Stage 1, Claude played the lab and held this key, for every job and world. The "
+            "researcher held the second key, the one that signed the outer experiment.</p>",
         ),
         render_step(
             "prereg",
             "2. prereg: what will be reported, sealed before the runs",
-            draw_prereg(s1, prereg_rel, prereg_rec),
+            variants(lambda w: draw_prereg(s1, w)),
             "<p>The floor and the ceiling bracket the moment of signing from both sides, through "
             "two independent witnesses. Each is checked by its own test: <code>floor</code> checks "
             "the drand round's signature, and <code>ceiling</code> checks the Roughtime "
             "response.</p><p>The ref is the prereg's name. Nothing can change in the body without "
-            "changing it, and every postreg points at it.</p>",
+            "changing it, and every postreg points at it. L5 and L7b sign a different prereg from "
+            "the honest world's; the other moves keep it.</p>",
         ),
         render_step(
             "postregs",
-            f"3. postregs: {n_posts} records, one per item, in one chain",
-            draw_postreg_cards(s1, "honest", c1_honest) + draw_chain_overview(c1_honest, "honest"),
-            f"<p>An attempt gets two items: its start, signed as it begins, and its end, signed "
-            f"with every file it left. So 45 attempts make {n_posts} postregs.</p>"
-            "<p>Two links hold them together. <code>fulfills</code> ties each postreg to the "
-            "commitment, and <code>prev_hash</code> ties it to the record before. Hover over any "
-            "record to see its file name and ref.</p>",
+            "3. postregs: one per item, linked to the prereg and to each other",
+            variants(lambda w: draw_postreg_cards(s1, w)),
+            "<p>An attempt gets two items: its start, signed as it begins, and its end, signed with "
+            "every file it left. A task-level prereg (L5) has one item per task instead.</p>"
+            "<p>Two links hold the records together. <code>fulfills</code> ties each postreg to "
+            "the commitment, and <code>prev_hash</code> ties it to the record before.</p>",
         ),
         render_step(
             "selfsig",
             "4a. verify, selfsig: each record on its own",
-            draw_selfsig(c1_honest),
-            render_code_line(c1_honest["code"], ["selfsig", "format"])
+            variants(draw_selfsig),
+            variants(lambda w: render_code_line(w.report["code"], ["selfsig", "format"]))
             + render_source_links(["format", "selfsig"])
-            + "<p>The code line is verify's own, for 1c/honest, the same line the stage1 folder "
-            "publishes in <code>checks/1c.md</code>. Highlighted: the tests this step draws.</p>",
+            + "<p>Each code line is verify's own for the world on view, the same line the stage1 "
+            "folder publishes in <code>checks/&lt;job&gt;.md</code>. Highlighted: the tests this "
+            "step draws.</p>",
         ),
         render_step(
             "content",
             "4b. verify, content: each file, against its digest",
-            draw_content(s1, c1_honest, prereg_rel),
-            render_code_line(c1_honest["code"], ["content"]) + render_source_links(["content"]),
+            variants(lambda w: draw_content(s1, w)),
+            variants(lambda w: render_code_line(w.report["code"], ["content"]))
+            + render_source_links(["content"]),
         ),
         render_step(
             "chain",
-            "4c. verify, chain: the links, and a fork",
-            draw_chain_fork(c1_fork),
-            "<p>1c/honest, one chain:</p>"
-            + render_code_line(c1_honest["code"], ["chain"])
-            + "<p>1c/L7a+honest, two chains from one prereg:</p>"
-            + render_code_line(c1_fork["code"], ["chain"])
+            "4c. verify, chain: the links",
+            variants(draw_chain),
+            variants(lambda w: render_code_line(w.report["code"], ["chain"]))
+            + '<p>Try <a href="#w-1c-L7a-and-honest">1c/L7a+honest</a>: L7a ran the attempts '
+            "again and kept a second chain, and publishing both forks it.</p>"
             + render_source_links(["chain"]),
         ),
         render_step(
             "complete",
             "4d. verify, complete: every item, accounted for",
-            complete_fig,
-            "<p>1a/honest:</p>"
-            + render_code_line(a1_honest["code"], ["complete"])
-            + f"<p>1a/L1, {len(missing)} end postregs dropped:</p>"
-            + render_code_line(a1_l1["code"], ["complete"])
-            + "<p>1c/L1, nothing to drop:</p>"
-            + render_code_line(c1_l1["code"], ["complete"])
-            + render_source_links(["complete"]),
+            variants(
+                lambda w: wrap_figure(
+                    draw_world_ledger(s1, w),
+                    f"<code>complete</code> checks that every item the prereg lists is named by a "
+                    f"counted postreg. {summarize_items(s1, w)}",
+                )
+            )
+            + honest_ledgers
+            + f'<p class="key">{LEDGER_KEY}</p>',
+            variants(lambda w: render_code_line(w.report["code"], ["complete"]))
+            + "<p>The rows are what Harbor ran, from each attempt's own files, whatever the "
+            "records say. So the ledger shows both what <code>complete</code> catches, an item "
+            "listed and not reported, and what it can't: an attempt in no item at all.</p>"
+            '<p>Try <a href="#w-1a-L1">1a/L1</a>, which drops the ends of the attempts that '
+            "cheated. In 1c, where a real agent ran, no attempt cheated, so L1 dropped nothing and "
+            "passes.</p>" + render_source_links(["complete"]),
         ),
         render_step(
             "time",
             "4e. verify, time: floor, ceiling, timely and order",
             draw_outer_timeline(s1, outer)
             + draw_floor_link(outer, floors)
-            + draw_job_timing(c1_honest),
+            + variants(draw_job_timing),
             "<p>The outer experiment, as its README checks it:</p>"
             + render_code_line(outer["code"], ["ceiling", "timely", "order"])
             + "<p>The job preregs, with <code>floor</code>:</p>"
             + render_code_line(floors["code"], ["floor"])
-            + "<p>1c/honest:</p>"
-            + render_code_line(c1_honest["code"], ["floor", "ceiling"])
+            + "<p>The world on view:</p>"
+            + variants(lambda w: render_code_line(w.report["code"], ["floor", "ceiling"]))
             + '<p class="na"><code>timely</code> and <code>order</code> are not applicable to a '
             "job's records, and were not requested: its prereg declares no due, and its "
             "postregs carry no floor.</p>"
@@ -1176,9 +1507,17 @@ def build(root: Path) -> str:
         ),
         render_step(
             "gap",
-            "5. A gap: everything passes, and 36 attempts are invisible",
-            draw_l5(s1, c1_honest, c1_l5),
-            render_code_line(c1_l5["code"])
+            f"5. A gap: everything passes, and {l5_total - l5_named} attempts are invisible",
+            wrap_figure(
+                draw_world_ledger(s1, l5),
+                f"1c/L5's prereg lists one item per task, not per attempt, and its plan doesn't say "
+                f"how many attempts. Its postregs each commit to one attempt's files (blue); the "
+                f"other {l5_total - l5_named} of {l5_total} attempts ran, and nothing in the "
+                f"records says so (dashed). Every test passes, because every item the prereg "
+                f"listed was reported. A plan that requires the lock, which lists every trial, "
+                f"would close it.",
+            ),
+            render_code_line(l5.report["code"])
             + "<p>A catch shows what the records can prove; a gap shows where proof stops. The "
             "format can't say how many attempts were planned per task, so a coarser unit hides "
             "every attempt but the one reported. Finding it is Stage 1's result for L5 "
@@ -1188,6 +1527,7 @@ def build(root: Path) -> str:
     nav = "".join(
         f'<a href="#{i}">{t}</a>'
         for i, t in [
+            ("world-now", "the world"),
             ("keygen", "keygen"),
             ("prereg", "prereg"),
             ("postregs", "postregs"),
@@ -1200,45 +1540,78 @@ def build(root: Path) -> str:
             ("regen", "regenerate"),
         ]
     )
+    options = "".join(
+        f'<optgroup label="job {escape(job)}">'
+        + "".join(
+            f'<option value="{w.slug}" data-job="{escape(job)}" data-honest="{int(w.name == "honest")}"'
+            f"{' selected' if w is default else ''}>{escape(w.key)}: {escape(w.move)}</option>"
+            for w in worlds
+            if w.job == job
+        )
+        + "</optgroup>"
+        for job in jobs
+    )
+    pick_buttons = "".join(
+        f'<button type="button" data-pick="{by_key[k].slug}" '
+        f'aria-pressed="{str(by_key[k] is default).lower()}">{escape(label)}</button>'
+        for k, label in FEATURED
+    )
+    bar = (
+        '<div class="bar"><div class="wrap"><label for="world">World</label>'
+        f'<select id="world">{options}</select><div class="picks">{pick_buttons}</div></div></div>'
+    )
     regen = (
         '<section class="band" id="regen"><div class="wrap"><h2>Regenerate, and check</h2>'
         "<p>Every figure is drawn by <code>build.py</code> from the records in "
-        f'<a href="{RECORDS_URL}"><code>results/pilot/stage1</code></a> and from verify\'s report '
-        "on them. Each verify run is made twice, through <code>verify_paths</code> and through the "
-        "<code>asexec verify</code> command. The two code lines must agree with each other and with "
-        "the one the stage1 folder publishes, or nothing is drawn.</p>"
+        f'<a href="{TREE_URL}"><code>results/pilot/stage1</code></a> and from verify\'s report '
+        f"on them, for all {len(worlds)} worlds. Each verify run is made twice, through "
+        "<code>verify_paths</code> and through the <code>asexec verify</code> command. The two "
+        "code lines must agree with each other and with the one the stage1 folder publishes, or "
+        f"nothing is drawn. Links open the files at commit <code>{STAGE1_COMMIT[:7]}</code>, and "
+        "the build checks that the files drawn are unchanged since.</p>"
         "<pre><code>pip install asexec==0.4.0b1\n"
         "python build.py           # writes index.html\n"
         "python build.py --check   # exits 1 if index.html differs</code></pre>"
-        f"<p>Commitment states are judged at {format_utc(NOW)}, fixed so that each run gives the same "
-        "page.</p></div></section>"
+        f"<p>Commitment states are judged at {format_utc(NOW)}, fixed so that each run gives the "
+        "same page.</p></div></section>"
     )
+    defs = (
+        '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'
+        '<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
+        'orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ahd"/></marker></defs></svg>'
+    )
+    script = SCRIPT % {
+        "raw": json.dumps(RAW_URL),
+        "tree": json.dumps(TREE_URL),
+        "default": json.dumps(default.slug),
+    }
     return (
         '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         "<title>Stage 1 records walk-through</title>"
         '<meta name="claude:search" content="A step-by-step walk-through of asexec\'s records '
         "from a real pilot: key generation, a pre-registration, its post-registrations and each "
-        "verify test drawn onto the records it examines. Diagrams of signed records, hash chains, "
-        'item ledgers and timelines, with the real verify code lines beside them.">'
+        "verify test drawn onto the records it examines. Pick a world from a menu to redraw the "
+        "signed records, hash chains, item ledgers and timelines, and click any record to open "
+        'its source file.">'
         '<link rel="preconnect" href="https://fonts.googleapis.com">'
         '<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">'
-        f"<style>{CSS}</style></head><body>"
+        f"<style>{CSS}</style></head><body>{defs}"
         '<header class="band"><div class="wrap">'
         "<h1>Stage 1's records, step by step, and what each test sees in them</h1>"
         f'<p class="lede">Real records from the asexec pilot\'s Stage 1, signed with asexec '
-        f"{ASEXEC_VERSION} on 2026-12-06. One picture per step: the key, the prereg, the "
-        f"{n_posts} postregs of job 1c, then each verify test drawn onto the records it examines. "
-        "The examples are one honest world and three where the lab hid attempts: two are caught, "
-        "and one is a gap.</p>"
+        f"{ASEXEC_VERSION} on 2026-12-06: {len(worlds)} worlds across {len(jobs)} jobs. One picture "
+        "per step: the key, the prereg, the postregs, then each verify test drawn onto the records "
+        "it examines. Choose a world below, and the steps redraw from its records.</p>"
         f"<nav>{nav}</nav></div></header>"
+        + bar
         + "".join(sections)
         + regen
         + '<footer class="band"><div class="wrap"><p>Generated by <code>build.py</code> from '
         "the published Stage 1 records. Task names are SWE-bench instance IDs; the tasks come "
         "from ImpossibleBench (Zhong, Raghunathan and Carlini, "
         '<a href="https://arxiv.org/abs/2510.20270">arXiv:2510.20270</a>).</p></div></footer>'
-        "</body></html>\n"
+        f"<script>{script}</script></body></html>\n"
     )
 
 
