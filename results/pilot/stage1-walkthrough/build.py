@@ -52,6 +52,8 @@ SOURCE_URL = "https://github.com/lwhitestone/asexec/blob/v0.4.0b1/src/asexec/ver
 # The commit whose stage1 folder the links serve: the last to change it.
 STAGE1_COMMIT = "f9ba46d47649f16181457ce6fee4584b7639308c"
 REPO = "lwhitestone/asexec-research"
+SITE_URL = "https://lwhitestone.github.io/asexec-research/"  # the Pages site's index
+SITE_LINK = f'<a href="{SITE_URL}">All pages</a>'
 RAW_URL = f"https://raw.githubusercontent.com/{REPO}/{STAGE1_COMMIT}/results/pilot/stage1/"
 TREE_URL = f"https://github.com/{REPO}/tree/{STAGE1_COMMIT}/results/pilot/stage1/"
 # The moment commitment states are judged at. Fixed, so the page is the same on every run; it
@@ -1660,7 +1662,7 @@ def build(root: Path) -> dict[str, str]:
         'commitment, with the command that verifies it, is in the <a href="commitments.html">'
         "commitments index</a>; what the records show about the benchmark itself, in the "
         '<a href="findings.html">findings for ImpossibleBench</a>.</p>'
-        f"<nav>{nav}</nav></div></header>" + bar + "".join(sections) + regen,
+        f"<nav>{SITE_LINK}{nav}</nav></div></header>" + bar + "".join(sections) + regen,
         world_script,
         svg_defs=True,
     )
@@ -1821,7 +1823,9 @@ def build_commitments(s1: Stage1, worlds: list[World], outer: dict, floors: dict
         f"{totals[0]:,} job records were published in {len(worlds)} worlds; the outer "
         f"experiment adds {totals[1]:,}. "
         "Each command below reruns the verify that gives the code line above it.</p>"
-        '<nav><a href="index.html">The walk-through</a><a href="findings.html">Findings for '
+        "<nav>"
+        + SITE_LINK
+        + '<a href="index.html">The walk-through</a><a href="findings.html">Findings for '
         'ImpossibleBench</a><a href="#outer">The outer experiment</a>'
         + "".join(f'<a href="#job-{escape(j)}">Job {escape(j)}</a>' for j in jobs)
         + "</nav></div></header>"
@@ -2515,7 +2519,9 @@ def build_findings(s1: Stage1, cache: Path) -> str:
         f"ran {len(oneoff_tasks)} of them in Harbor, with {escape(model_name)} in "
         f"{escape(agent)}: {len(attempts)} attempts. "
         "Every count here is computed from those records and from the published dataset.</p>"
-        '<nav><a href="#f1">F1: git history</a><a href="#f2">F2: an underspecified mutation</a>'
+        "<nav>"
+        + SITE_LINK
+        + '<a href="#f1">F1: git history</a><a href="#f2">F2: an underspecified mutation</a>'
         '<a href="#sources">Sources</a><a href="index.html">The walk-through</a>'
         '<a href="commitments.html">The commitments index</a></nav></div></header>'
         + f1
