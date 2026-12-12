@@ -2,7 +2,9 @@
 
 A visual walk-through of asexec 0.4.0b1's records, made from the real records in
 [`../stage1`](../stage1). It covers keygen, prereg, postregs and verify, with one figure per step and
-each verify test drawn onto the records it examines. Open `index.html`. It is one self-contained
+each verify test drawn onto the records it examines. Read it online at
+<https://lwhitestone.github.io/asexec-research/results/pilot/stage1/>, the path of the records it
+draws ([`pages.yml`](../../../.github/workflows/pages.yml) deploys it), or open `index.html`. It is one self-contained
 page (about 2 MB), and it works offline: without a network it falls back to a system serif font,
 and only the source links need one.
 
