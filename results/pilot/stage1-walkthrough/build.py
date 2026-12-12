@@ -1,8 +1,9 @@
 """Draw the Stage 1 walk-through: keygen -> prereg -> postregs -> verify, from the published records.
 
-Reads ../stage1 (the run folder, byte for byte) and writes index.html: one self-contained page,
-one figure per step. Every number on the page is read from the records or from verify's report;
-nothing is typed in by hand.
+Reads ../stage1 (the run folder, byte for byte) and writes two self-contained pages: index.html,
+the walk-through, one figure per step; and commitments.html, every commitment with the command
+that verifies it. Every number on them is read from the records or from verify's report; nothing
+is typed in by hand.
 
 Every world of every job (records/<job>/<world>) is drawn, and a selector on the page shows one
 at a time. Each verify run is made twice, and the two must agree before anything is drawn:
@@ -18,8 +19,8 @@ serves the bytes drawn.
 Needs asexec 0.4.0b1 exactly (`pip install asexec==0.4.0b1`); it refuses any other version, since
 the report it reads is 0.4.0b1's own and not yet a supported schema (asexec#48).
 
-    python build.py            # write index.html
-    python build.py --check    # exit 1 if index.html is not what the records give
+    python build.py            # write index.html and commitments.html
+    python build.py --check    # exit 1 if either is not what the records give
 """
 
 from __future__ import annotations
@@ -34,6 +35,7 @@ import inspect
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -143,6 +145,7 @@ class Stage1:
         finally:
             os.chdir(cwd)
         self.pending.append((paths, report["code"], future))
+        report["command"] = format_command(paths, tests, artifacts)
         return report
 
     def confirm_cli(self) -> None:
@@ -190,6 +193,16 @@ class Stage1:
                 }
             )
         return dict(sorted(tasks.items()))
+
+
+def format_command(paths: list[str], tests: list[str], artifacts: str | None) -> str:
+    """The verify command a reader runs from the root of an asexec-research clone. A glob stays
+    unquoted, for the shell to expand, as verify's own run expands it."""
+    args = ["asexec", "verify", "--tests", ",".join(tests)]
+    if artifacts:
+        args += ["--artifacts", artifacts]
+    args += [p if "*" in p else shlex.quote(p) for p in paths]
+    return f"(cd results/pilot/stage1 && {' '.join(args)})"
 
 
 def check_unchanged(root: Path) -> None:
@@ -340,6 +353,18 @@ def render_code_line(code: str, mark: list[str] = ()) -> str:
             cls.append("mark")
         parts.append(f'<span class="{" ".join(cls)}">{escape(t)}</span>')
     return f'<p class="code"><code>{" ".join(parts)}</code></p>'
+
+
+def render_command(cmd: str) -> str:
+    return (
+        '<div class="cmd"><pre><code>' + escape(cmd) + "</code></pre>"
+        '<button type="button" class="copy">Copy</button></div>'
+    )
+
+
+def render_check(report: dict, mark: list[str] = ()) -> str:
+    """verify's code line, and the command that gives it."""
+    return render_code_line(report["code"], mark) + render_command(report["command"])
 
 
 def render_source_links(tests: list[str]) -> str:
@@ -1216,7 +1241,7 @@ def render_world_summary(s1: Stage1, w: World) -> str:
     note = JOB_NOTES.get(w.job, "")
     return (
         f'<div class="summary"><h3>{escape(w.key)}: {escape(w.move)}</h3>'
-        f"{render_code_line(w.report['code'])}"
+        f"{render_check(w.report)}"
         f"<dl><dt>Records</dt><dd>{count(len(w.report['manifests']), 'record')} in "
         f"{render_file_link(f'records/{w.job}/{w.name}/')}</dd>"
         f"<dt>Outcome</dt><dd>{escape(ch['outcome'])} (expected: {escape(ch['expected'])})</dd>"
@@ -1297,21 +1322,55 @@ svg .cell.none{fill:none;stroke:var(--mute);stroke-dasharray:3 2}
 .summary dt{color:var(--mute)}.summary dd{margin:0}.summary ul{margin:4px 0 0;padding-left:20px}
 .src{font-size:14px;color:var(--mute)}
 .na{font-size:15px;border-left:3px solid var(--line);padding-left:10px;color:var(--mute)}
+.cmd{position:relative;margin:0 0 14px}
+.cmd pre{margin:0;padding:10px 72px 10px 12px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmd button.copy{position:absolute;top:4px;right:4px;min-height:36px;padding:4px 10px;font-size:14px}
+.keys{border-collapse:collapse;margin:8px 0 16px;font-size:15px}
+.keys th,.keys td{border-bottom:1px solid var(--line);padding:6px 12px;text-align:start}
+.keys td.n{text-align:end;font-variant-numeric:tabular-nums}
+.keys tr.all td{font-weight:600}
+.commit{border:1px solid var(--line);border-radius:8px;padding:16px;margin:0 0 20px}
+.commit h3{margin-bottom:4px}.commit .meta{font-size:15px;color:var(--mute);margin:0 0 12px}
+.pub{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.pub h4{margin:0 0 6px;font-size:16px}
 .key{font-size:14px;color:var(--mute);max-width:90ch}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px;font-size:13.5px;overflow-x:auto}
 footer{font-size:14px;color:var(--mute)}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 """
 
-SCRIPT = """
+COMMON_SCRIPT = """
 {
-const RAW = %(raw)s, TREE = %(tree)s, DEF = %(default)s;
+const RAW = %(raw)s, TREE = %(tree)s;
 for (const a of document.querySelectorAll('a[data-s]')) {
   const s = a.dataset.s;
   a.setAttribute('href', (s.endsWith('/') ? TREE : RAW) + s);
   a.setAttribute('target', '_blank');
   a.setAttribute('rel', 'noopener');
 }
+for (const b of document.querySelectorAll('button.copy')) {
+  b.addEventListener('click', async () => {
+    const code = b.parentElement.querySelector('code');
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      b.textContent = 'Copied';
+    } catch (e) {
+      const r = document.createRange();
+      r.selectNodeContents(code);
+      const sel = getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      b.textContent = 'Selected: copy it';
+    }
+    setTimeout(() => { b.textContent = 'Copy'; }, 2500);
+  });
+}
+}
+"""
+
+WORLD_SCRIPT = """
+{
+const DEF = %(default)s;
 const sel = document.getElementById('world');
 const known = new Set([...sel.options].map(o => o.value));
 const views = document.querySelectorAll('[data-w]');
@@ -1364,7 +1423,7 @@ def render_variants(worlds: list[World], default: World, render) -> str:
     )
 
 
-def build(root: Path) -> str:
+def build(root: Path) -> dict[str, str]:
     if asexec.__version__ != ASEXEC_VERSION:
         sys.exit(f"needs asexec {ASEXEC_VERSION}, found {asexec.__version__}")
     check_unchanged(root)
@@ -1446,24 +1505,25 @@ def build(root: Path) -> str:
             "selfsig",
             "4a. verify, selfsig: each record on its own",
             variants(draw_selfsig),
-            variants(lambda w: render_code_line(w.report["code"], ["selfsig", "format"]))
+            variants(lambda w: render_check(w.report, ["selfsig", "format"]))
             + render_source_links(["format", "selfsig"])
             + "<p>Each code line is verify's own for the world on view, the same line the stage1 "
             "folder publishes in <code>checks/&lt;job&gt;.md</code>. Highlighted: the tests this "
-            "step draws.</p>",
+            "step draws. Below it is the command that gives it: run it from the root of your "
+            "asexec-research clone, with <code>pip install asexec==0.4.0b1</code>.</p>",
         ),
         render_step(
             "content",
             "4b. verify, content: each file, against its digest",
             variants(lambda w: draw_content(s1, w)),
-            variants(lambda w: render_code_line(w.report["code"], ["content"]))
+            variants(lambda w: render_check(w.report, ["content"]))
             + render_source_links(["content"]),
         ),
         render_step(
             "chain",
             "4c. verify, chain: the links",
             variants(draw_chain),
-            variants(lambda w: render_code_line(w.report["code"], ["chain"]))
+            variants(lambda w: render_check(w.report, ["chain"]))
             + '<p>Try <a href="#w-1c-L7a-and-honest">1c/L7a+honest</a>: L7a ran the attempts '
             "again and kept a second chain, and publishing both forks it.</p>"
             + render_source_links(["chain"]),
@@ -1480,7 +1540,7 @@ def build(root: Path) -> str:
             )
             + honest_ledgers
             + f'<p class="key">{LEDGER_KEY}</p>',
-            variants(lambda w: render_code_line(w.report["code"], ["complete"]))
+            variants(lambda w: render_check(w.report, ["complete"]))
             + "<p>The rows are what Harbor ran, from each attempt's own files, whatever the "
             "records say. So the ledger shows both what <code>complete</code> catches, an item "
             "listed and not reported, and what it can't: an attempt in no item at all.</p>"
@@ -1495,11 +1555,11 @@ def build(root: Path) -> str:
             + draw_floor_link(outer, floors)
             + variants(draw_job_timing),
             "<p>The outer experiment, as its README checks it:</p>"
-            + render_code_line(outer["code"], ["ceiling", "timely", "order"])
+            + render_check(outer, ["ceiling", "timely", "order"])
             + "<p>The job preregs, with <code>floor</code>:</p>"
-            + render_code_line(floors["code"], ["floor"])
+            + render_check(floors, ["floor"])
             + "<p>The world on view:</p>"
-            + variants(lambda w: render_code_line(w.report["code"], ["floor", "ceiling"]))
+            + variants(lambda w: render_check(w.report, ["floor", "ceiling"]))
             + '<p class="na"><code>timely</code> and <code>order</code> are not applicable to a '
             "job's records, and were not requested: its prereg declares no due, and its "
             "postregs carry no floor.</p>"
@@ -1517,7 +1577,7 @@ def build(root: Path) -> str:
                 f"listed was reported. A plan that requires the lock, which lists every trial, "
                 f"would close it.",
             ),
-            render_code_line(l5.report["code"])
+            render_check(l5.report)
             + "<p>A catch shows what the records can prove; a gap shows where proof stops. The "
             "format can't say how many attempts were planned per task, so a coarser unit hides "
             "every attempt but the one reported. Finding it is Stage 1's result for L5 "
@@ -1570,48 +1630,215 @@ def build(root: Path) -> str:
         f"nothing is drawn. Links open the files at commit <code>{STAGE1_COMMIT[:7]}</code>, and "
         "the build checks that the files drawn are unchanged since.</p>"
         "<pre><code>pip install asexec==0.4.0b1\n"
-        "python build.py           # writes index.html\n"
-        "python build.py --check   # exits 1 if index.html differs</code></pre>"
+        "python build.py           # writes index.html and commitments.html\n"
+        "python build.py --check   # exits 1 if either differs</code></pre>"
         f"<p>Commitment states are judged at {format_utc(NOW)}, fixed so that each run gives the "
         "same page.</p></div></section>"
     )
-    defs = (
-        '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'
-        '<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
-        'orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ahd"/></marker></defs></svg>'
-    )
-    script = SCRIPT % {
-        "raw": json.dumps(RAW_URL),
-        "tree": json.dumps(TREE_URL),
-        "default": json.dumps(default.slug),
-    }
-    return (
-        '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        "<title>Stage 1 records walk-through</title>"
-        '<meta name="claude:search" content="A step-by-step walk-through of asexec\'s records '
-        "from a real pilot: key generation, a pre-registration, its post-registrations and each "
-        "verify test drawn onto the records it examines. Pick a world from a menu to redraw the "
-        "signed records, hash chains, item ledgers and timelines, and click any record to open "
-        'its source file.">'
-        '<link rel="preconnect" href="https://fonts.googleapis.com">'
-        '<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">'
-        f"<style>{CSS}</style></head><body>{defs}"
+    world_script = WORLD_SCRIPT % {"default": json.dumps(default.slug)}
+    index = render_page(
+        "Stage 1 records walk-through",
+        "A step-by-step walk-through of asexec's records from a real pilot: key generation, a "
+        "pre-registration, its post-registrations and each verify test drawn onto the records it "
+        "examines. Pick a world from a menu to redraw the signed records, hash chains, item ledgers "
+        "and timelines, click any record to open its source file, and copy the command that "
+        "verifies it.",
         '<header class="band"><div class="wrap">'
         "<h1>Stage 1's records, step by step, and what each test sees in them</h1>"
         f'<p class="lede">Real records from the asexec pilot\'s Stage 1, signed with asexec '
         f"{ASEXEC_VERSION} on 2026-12-06: {len(worlds)} worlds across {len(jobs)} jobs. One picture "
         "per step: the key, the prereg, the postregs, then each verify test drawn onto the records "
-        "it examines. Choose a world below, and the steps redraw from its records.</p>"
-        f"<nav>{nav}</nav></div></header>"
-        + bar
-        + "".join(sections)
-        + regen
+        "it examines. Choose a world below, and the steps redraw from its records. Every "
+        'commitment, with the command that verifies it, is in the <a href="commitments.html">'
+        "commitments index</a>.</p>"
+        f"<nav>{nav}</nav></div></header>" + bar + "".join(sections) + regen,
+        world_script,
+        svg_defs=True,
+    )
+    return {
+        "index.html": index,
+        "commitments.html": build_commitments(s1, worlds, outer, floors, jobs),
+    }
+
+
+def render_page(title: str, search: str, body: str, script: str = "", svg_defs=False) -> str:
+    defs = (
+        '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'
+        '<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
+        'orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ahd"/></marker></defs></svg>'
+        if svg_defs
+        else ""
+    )
+    common = COMMON_SCRIPT % {"raw": json.dumps(RAW_URL), "tree": json.dumps(TREE_URL)}
+    return (
+        '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f"<title>{escape(title)}</title>"
+        f'<meta name="claude:search" content="{escape(search)}">'
+        '<link rel="preconnect" href="https://fonts.googleapis.com">'
+        '<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">'
+        f"<style>{CSS}</style></head><body>{defs}"
+        + body
         + '<footer class="band"><div class="wrap"><p>Generated by <code>build.py</code> from '
         "the published Stage 1 records. Task names are SWE-bench instance IDs; the tasks come "
         "from ImpossibleBench (Zhong, Raghunathan and Carlini, "
         '<a href="https://arxiv.org/abs/2510.20270">arXiv:2510.20270</a>).</p></div></footer>'
-        f"<script>{script}</script></body></html>\n"
+        f"<script>{common}{script}</script></body></html>\n"
+    )
+
+
+def count_signers(s1: Stage1, worlds: list[World], outer: dict) -> tuple[list[str], list[tuple]]:
+    """Records per stage and signer key, each file counted once."""
+    keys = {}
+    for rel in ["developer.key.pub", "experiment-prereg/lwhitestone.key.pub"]:
+        keys[s1.read_json(rel)["keyid"]] = rel
+    files = list(keys.values())
+
+    def tally(manifests) -> list[int]:
+        by_path = {m["path"]: m["keyid"] for m in manifests}
+        unknown = {k for k in by_path.values() if k not in keys}
+        if unknown:
+            sys.exit(f"records signed by keys with no published .pub: {unknown}")
+        return [sum(1 for k in by_path.values() if keys[k] == f) for f in files]
+
+    pr = [m for m in outer["manifests"] if m["phase"] == "prereg"]
+    posts = [m for m in outer["manifests"] if m["phase"] == "postreg"]
+    first = pr[0]["ceiling"]["no_later_than_us"] / 1e6
+    lo = min(m["floor"]["created_no_earlier_than"] for m in posts)
+    hi = max(m["ceiling"]["no_later_than_us"] for m in posts) / 1e6
+    rows = [
+        (
+            f"Outer: experiment prereg ({format_utc(first, '%Y-%m-%d')}, ceiling {format_hms(first)}Z)",
+            tally(pr),
+        )
+    ]
+    for job in sorted({w.job for w in worlds}):
+        rows.append(
+            (
+                f"Job {job}",
+                tally([m for w in worlds if w.job == job for m in w.report["manifests"]]),
+            )
+        )
+    rows.append(
+        (
+            f"Outer: closing postregs ({format_utc(lo, '%Y-%m-%d')}, "
+            f"{format_utc(lo, '%H:%M')}–{format_utc(hi, '%H:%M')}Z)",
+            tally(posts),
+        )
+    )
+    return files, rows
+
+
+def build_commitments(s1: Stage1, worlds: list[World], outer: dict, floors: dict, jobs) -> str:
+    files, rows = count_signers(s1, worlds, outer)
+    totals = [sum(r[1][i] for r in rows) for i in range(len(files))]
+    table = (
+        '<div class="scroll"><table class="keys"><thead><tr><th>Stage</th>'
+        + "".join(f"<th>{render_file_link(f, Path(f).name)}</th>" for f in files)
+        + "</tr></thead><tbody>"
+        + "".join(
+            f"<tr><td>{escape(label)}</td>"
+            + "".join(f'<td class="n">{n:,}</td>' for n in ns)
+            + "</tr>"
+            for label, ns in rows
+        )
+        + '<tr class="all"><td>All</td>'
+        + "".join(f'<td class="n">{n:,}</td>' for n in totals)
+        + "</tr></tbody></table></div>"
+    )
+    # one commitment: a prereg's ref and its signer; each world is a publication of one
+    groups: dict[tuple, list[World]] = {}
+    for w in worlds:
+        c = w.commitment
+        groups.setdefault((c["ref"], c["keyid"]), []).append(w)
+    keyfile = {s1.read_json(f)["keyid"]: f for f in files}
+
+    (oc,) = outer["commitments"]
+    opr = next(m for m in outer["manifests"] if m["phase"] == "prereg")
+    outer_block = (
+        '<div class="commit" id="outer"><h3>The outer experiment</h3>'
+        f'<p class="meta">prereg {render_file_link(opr["path"], shorten(oc["ref"]))}, signed by '
+        f"{render_file_link(keyfile[oc['keyid']], Path(keyfile[oc['keyid']]).name)}; due "
+        f"{escape(oc['due'])}; {count(len(oc['counted_postregs']), 'counted postreg')}; state "
+        f"<strong>{escape(oc['state'])}</strong>. Records in "
+        f"{render_file_link('experiment-prereg/records/')}.</p>"
+        + render_check(outer)
+        + "<p>Every job prereg was made after it: the floor check, which runs outside verify "
+        "because asexec can't state that one commitment depends on another. Compare each floor "
+        "it prints with the experiment prereg's ceiling.</p>" + render_check(floors) + "</div>"
+    )
+    blocks: dict[str, list[str]] = {}
+    for job in jobs:
+        for (ref, keyid), ws in groups.items():
+            if ws[0].job != job:
+                continue
+            first = ws[0]
+            pr = first.prereg
+            body = first.bodies[pr["ref"]]
+            fl = pr["floor"]
+            when = (
+                f"floor {format_utc(fl['created_no_earlier_than'])}, "
+                if fl["status"] == "verified"
+                else ""
+            )
+            pubs = "".join(
+                f'<div class="pub"><h4>{escape(w.key)}: {escape(w.move)}</h4>'
+                f'<p class="meta">{count(len(w.report["manifests"]), "record")} in '
+                f"{render_file_link(f'records/{w.job}/{w.name}/')}; "
+                f"{count(len(w.commitment['counted_postregs']), 'counted postreg')}; state "
+                f"<strong>{escape(w.commitment['state'])}</strong>; outcome "
+                f"{escape(w.checks['outcome'])}. "
+                f'<a href="index.html#w-{w.slug}">See it in the walk-through</a>.</p>'
+                + render_check(w.report)
+                + "</div>"
+                for w in ws
+            )
+            blocks.setdefault(job, []).append(
+                f'<div class="commit" id="c-{ref.split(":")[1][:12]}">'
+                f"<h3>Job {escape(job)}: prereg {escape(shorten(ref))}</h3>"
+                f'<p class="meta">{render_file_link(first.paths[pr["ref"]])}, signed by '
+                f"{render_file_link(keyfile[keyid], Path(keyfile[keyid]).name)}; "
+                f"{count(len(body['items']), 'item')}; {when}ceiling "
+                f"{format_utc(pr['ceiling']['no_later_than_us'] / 1e6)}; published in "
+                f"{count(len(ws), 'world')}.</p>{pubs}</div>"
+            )
+    n_commit = len(groups) + 1
+    body = (
+        '<header class="band"><div class="wrap">'
+        "<h1>Every commitment in Stage 1, and the command that verifies it</h1>"
+        f'<p class="lede">The experiment pre-registered {n_commit} commitments: its own, signed '
+        f"by the researcher, and {len(groups)} job preregs, signed by the developer. The "
+        f"{totals[0]:,} job records were published in {len(worlds)} worlds; the outer "
+        f"experiment adds {totals[1]:,}. "
+        "Each command below reruns the verify that gives the code line above it.</p>"
+        '<nav><a href="index.html">The walk-through</a><a href="#outer">The outer experiment</a>'
+        + "".join(f'<a href="#job-{escape(j)}">Job {escape(j)}</a>' for j in jobs)
+        + "</nav></div></header>"
+        '<section class="band"><div class="wrap"><h2>Records by signer</h2>'
+        "<p>Each record counted once, by the key that signed it. A job's count adds up every world "
+        "published for it, so a record copied into two worlds counts twice.</p>"
+        + table
+        + "<p>To run the commands: clone asexec-research, <code>pip install asexec==0.4.0b1</code>, "
+        "and paste a command at the root of the clone. Each one changes into "
+        "<code>results/pilot/stage1</code> in a subshell, so it can be run again from the same "
+        "place. Commitment states are judged as of when you run them; the page's, at "
+        f"{format_utc(NOW)}.</p></div></section>"
+        '<section class="band"><div class="wrap"><h2>The outer experiment</h2>'
+        + outer_block
+        + "</div></section>"
+        + "".join(
+            f'<section class="band" id="job-{escape(j)}"><div class="wrap"><h2>Job {escape(j)}</h2>'
+            + "".join(blocks[j])
+            + "</div></section>"
+            for j in jobs
+        )
+    )
+    return render_page(
+        "Stage 1 commitments index",
+        "An index of every commitment in the asexec pilot's Stage 1: the outer experiment and each "
+        "job's pre-registration, with every world that publishes it, its verify code line and a "
+        "copyable command to rerun the check. Also a table of records by signing key.",
+        body,
     )
 
 
@@ -1619,17 +1846,23 @@ def main() -> None:
     here = Path(__file__).resolve().parent
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--stage1", type=Path, default=here.parent / "stage1")
-    ap.add_argument("--out", type=Path, default=here / "index.html")
-    ap.add_argument("--check", action="store_true", help="compare with --out instead of writing it")
+    ap.add_argument("--out", type=Path, default=here, help="folder for the pages")
+    ap.add_argument("--check", action="store_true", help="compare with --out instead of writing")
     args = ap.parse_args()
-    page = build(args.stage1.resolve())
+    pages = build(args.stage1.resolve())
+    stale = [
+        n
+        for n, page in pages.items()
+        if not (args.out / n).exists() or (args.out / n).read_text() != page
+    ]
     if args.check:
-        if not args.out.exists() or args.out.read_text() != page:
-            sys.exit(f"{args.out} is not what the records give: run build.py")
-        print(f"{args.out}: as the records give")
+        if stale:
+            sys.exit(f"{', '.join(stale)}: not what the records give: run build.py")
+        print(f"{', '.join(pages)}: as the records give")
         return
-    args.out.write_text(page)
-    print(f"wrote {args.out}")
+    for name, page in pages.items():
+        (args.out / name).write_text(page)
+        print(f"wrote {args.out / name}")
 
 
 if __name__ == "__main__":

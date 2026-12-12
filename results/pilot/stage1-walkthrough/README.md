@@ -27,6 +27,16 @@ in this repository, as raw JSON, or to the trial's folder. Links are pinned to t
 records were published at (`f9ba46d`). The links are set by the page's script; without it, the
 page shows `1c/honest` and no links.
 
+**Rerun any check.** Under each code line is the `asexec verify` command that gives it, with a
+Copy button. Paste it at the root of an asexec-research clone, with asexec 0.4.0b1 installed. It
+changes into `results/pilot/stage1` in a subshell, so it can be run again from the same place.
+
+**The commitments index** (`commitments.html`, linked from the walk-through) lists all 13
+commitments: the outer experiment and the 12 distinct job preregs. Under each are the worlds that
+publish it, each with its code line, its command and a link to it in the walk-through. A table
+counts the records by signing key: 1,492 by the developer's key across the jobs' worlds, and 13 by
+the researcher's.
+
 ## How it's made
 
 `build.py` draws every figure from the records and from verify's report on them. No number on
@@ -45,8 +55,8 @@ it refuses any other.
 
 ```
 pip install asexec==0.4.0b1
-python build.py           # writes index.html, in about a minute (all 26 worlds)
-python build.py --check   # exits 1 if index.html is not what the records give
+python build.py           # writes index.html and commitments.html, in about a minute
+python build.py --check   # exits 1 if either page is not what the records give
 ```
 
 ## Why this folder is beside `stage1`, not in it
