@@ -1,4 +1,4 @@
-# Publishes the site index (site/) and the Stage 1 walk-through's three generated pages to
+# Publishes the site index (site/) and the Stage 1 walk-through's generated pages to
 # GitHub Pages.
 # The pages are built and checked locally (build.py, build.py --check) and committed;
 # this only serves what is committed.
@@ -37,7 +37,7 @@ jobs:
           dest=_site/results/pilot/stage1
           mkdir -p "$dest"
           cp site/index.html _site/
-          cp results/pilot/stage1-walkthrough/{index,commitments,findings}.html "$dest/"
+          cp results/pilot/stage1-walkthrough/{index,commitments,findings,takeaways}.html "$dest/"
           for page in commitments findings; do
             target="results/pilot/stage1/$page.html"
             printf '%s\n' '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">' \

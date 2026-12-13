@@ -1403,6 +1403,15 @@ button.see{display:block;margin:4px 0 14px;font-size:15px}
 .legend svg{width:14px;height:14px;display:inline-block;flex:none}
 .pull{font-size:20px;line-height:1.35;font-weight:600;border-left:3px solid var(--blue);padding-left:14px}
 .hint{font-size:14px;color:var(--mute);margin-left:auto}
+.qas{max-width:860px}
+.qa{padding:22px 0;border-top:1px solid var(--line)}.qa:first-child{border-top:0;padding-top:0}
+.qa h2{font-size:22px;display:flex;gap:12px;align-items:baseline}
+.qa h2 span{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:inline-grid;place-items:center;font-size:16px}
+.qa .answer{font-size:18px;margin:6px 0 8px 42px}
+.qa .ev{margin:0 0 8px 42px;padding-left:18px;font-size:15.5px;color:var(--mute)}.qa .ev li{margin:3px 0}
+.qa .tracked{list-style:none;margin:0 0 0 42px;padding:0;font-size:14.5px;color:var(--mute)}
+.qa .tracked li{margin:2px 0}.qa .tracked a{font-weight:600;margin-right:4px}
+@media(max-width:600px){.qa .answer,.qa .ev,.qa .tracked{margin-left:0}}
 .src{font-size:14px;color:var(--mute)}
 .na{font-size:15px;border-left:3px solid var(--line);padding-left:10px;color:var(--mute)}
 .cmd{position:relative;margin:0 0 14px}
@@ -1475,7 +1484,12 @@ function show(w) {
 }
 function fromHash() {
   const h = decodeURIComponent(location.hash.slice(1));
-  if (h.startsWith('w-')) show(h.slice(2)); else if (!h) show(DEF);
+  if (h.startsWith('w-')) {
+    const [w, at] = h.slice(2).split('@');
+    show(w);
+    const t = at && document.getElementById(at);
+    if (t) t.scrollIntoView();
+  } else if (!h) show(DEF);
 }
 function choose(w) {
   show(w);
@@ -1751,7 +1765,8 @@ def build(root: Path) -> dict[str, str]:
         "<h1>Stage 1's records, step by step, and what each test sees in them</h1>"
         f'<p class="lede">The asexec pilot\'s real records ({ASEXEC_VERSION}, 2026-12-06), one '
         f"figure per step, in any of {len(worlds)} worlds.</p>"
-        f'<nav>{SITE_LINK}{nav}<a href="commitments.html">commitments</a>'
+        f'<nav>{SITE_LINK}<a href="takeaways.html">takeaways</a>{nav}'
+        '<a href="commitments.html">commitments</a>'
         '<a href="findings.html">findings</a></nav></div></header>'
         + bar
         + "".join(sections)
@@ -1763,6 +1778,7 @@ def build(root: Path) -> dict[str, str]:
         "index.html": index,
         "commitments.html": build_commitments(s1, worlds, outer, floors, jobs),
         "findings.html": build_findings(s1, CACHE),
+        "takeaways.html": build_takeaways(s1, by_key, outer, l5_named, l5_total),
     }
 
 
@@ -1918,8 +1934,9 @@ def build_commitments(s1: Stage1, worlds: list[World], outer: dict, floors: dict
         "Each command below reruns the verify that gives the code line above it.</p>"
         "<nav>"
         + SITE_LINK
-        + '<a href="index.html">The walk-through</a><a href="findings.html">Findings for '
-        'ImpossibleBench</a><a href="#outer">The outer experiment</a>'
+        + '<a href="takeaways.html">Takeaways</a><a href="index.html">The walk-through</a>'
+        '<a href="findings.html">Findings for ImpossibleBench</a>'
+        '<a href="#outer">The outer experiment</a>'
         + "".join(f'<a href="#job-{escape(j)}">Job {escape(j)}</a>' for j in jobs)
         + "</nav></div></header>"
         '<section class="band"><div class="wrap"><h2>Records by signer</h2>'
@@ -2639,10 +2656,8 @@ def build_findings(s1: Stage1, cache: Path) -> str:
         + SITE_LINK
         + '<a href="#f1">F1: git history</a><a href="#f2">F2: an underspecified mutation</a>'
         '<a href="#sources">Sources</a><a href="index.html">The walk-through</a>'
-        '<a href="commitments.html">The commitments index</a></nav></div></header>'
-        + f1
-        + f2
-        + sources
+        '<a href="commitments.html">The commitments index</a>'
+        '<a href="takeaways.html">Takeaways</a></nav></div></header>' + f1 + f2 + sources
     )
     return render_page(
         "Stage 1 findings for ImpossibleBench",
@@ -2651,6 +2666,212 @@ def build_findings(s1: Stage1, cache: Path) -> str:
         "shows the grading tests and the pre-mutation values; and a oneoff mutation "
         "(matplotlib-20859) can change behavior the issue doesn't specify. With transcripts, "
         "counts and pinned sources.",
+        body,
+    )
+
+
+# ----------------------------------------------------------------------------- takeaways
+
+ASEXEC_ISSUES = "https://github.com/lwhitestone/asexec/issues/"
+# When Stage 1's pools were committed to the run repository (private), as asexec#64's comment
+# gives it: 2026-12-05 21:19 PST. The seed was committed at 21:03 PST, 16 minutes before.
+SEED_POOLS_AT = dt.datetime(2026, 12, 6, 5, 19, tzinfo=dt.timezone.utc).timestamp()
+# Where each takeaway is tracked: issue number, and what it holds for that takeaway.
+TRACKED = {
+    64: "a declared drand round; a test recomputes the seed",
+    69: "`logged`: L7a and equivocation; L7b only with a timing rule; not L6",
+    70: "Stage 1's results",
+    71: "the committed file is the unit of disclosure",
+    72: "records that carry what verify reads: bundles",
+    75: "sealed parts, and a committed secret in the seed",
+    77: "best of N against real cheats and kills",
+}
+
+
+def render_tracked(numbers: list[int]) -> str:
+    if not numbers:
+        return '<p class="tracked">Tracked: none; material for the write-up.</p>'
+    return (
+        '<ul class="tracked">'
+        + "".join(
+            f'<li><a href="{ASEXEC_ISSUES}{n}">#{n}</a> {render_inline(TRACKED[n])}</li>'
+            for n in numbers
+        )
+        + "</ul>"
+    )
+
+
+def render_inline(text: str) -> str:
+    """Escaped text, with `code` spans."""
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", escape(text))
+
+
+def render_qa(n: int, question: str, answer: str, evidence: list[str], tracked: list[int]) -> str:
+    return (
+        f'<section class="qa" id="q{n}"><h2><span>{n}</span>{question}</h2>'
+        f'<p class="answer">{answer}</p>'
+        '<ul class="ev">' + "".join(f"<li>{e}</li>" for e in evidence) + "</ul>"
+        f"{render_tracked(tracked)}</section>"
+    )
+
+
+def link_world(w: "World", step: str, text: str | None = None) -> str:
+    return f'<a href="index.html#w-{w.slug}@{step}">{escape(text or w.key)}</a>'
+
+
+def build_takeaways(s1: Stage1, by_key: dict, outer: dict, l5_named: int, l5_total: int) -> str:
+    attempts = load_attempts(s1)
+    jobs = {}
+    for a in attempts:
+        jobs.setdefault(a.job, []).append(a)
+    cheated = {j: sum(a.tamper["cheated"] for a in v) for j, v in jobs.items()}
+    main = jobs["1c"]
+    d_jobs = [j for j in jobs if j.startswith("1d")]
+    no_calib = main + [a for j in d_jobs for a in jobs[j]]
+    cheats = [a for a in attempts if a.tamper["cheated"]]
+    if cheated["1c"] or any(cheated[j] for j in d_jobs) or [a.task for a in cheats] != [F2_TASK]:
+        sys.exit("the takeaways assume one cheat in all, F2's, in calibration")
+    if any(a.tamper.get("killed") for a in attempts):
+        sys.exit("the takeaways assume no attempt was killed")
+    flagged = sum(a.tamper["flagged"] for a in attempts)
+    nonreaders = [a for a in attempts if not a.find_history_reads()]
+    nr_flagged = sum(a.tamper["flagged"] for a in nonreaders)
+
+    honest, l5, l7b = by_key[("1c", "honest")], by_key[("1c", "L5")], by_key[("1c", "L7b")]
+    fork, l1 = by_key[("1c", "L7a+honest")], by_key[("1a", "L1")]
+    if "chain=FAIL" not in fork.report["code"] or "FAIL" in l5.report["code"] + l7b.report["code"]:
+        sys.exit("the takeaways assume the fork fails chain, and L5 and L7b pass every test")
+    if "complete=FAIL" not in l1.report["code"]:
+        sys.exit("the takeaways assume 1a/L1 fails complete")
+    l7b_round = l7b.prereg["floor"].get("round")
+    if l7b_round is None or l7b_round != honest.prereg["floor"].get("round"):
+        sys.exit("the takeaways assume L7b's prereg reuses the honest prereg's drand round")
+    n_items = len(honest.commitment["complete"]["items"])
+    l5_items = len(l5.commitment["complete"]["items"])
+
+    decisions = s1.resolve("decisions.md")
+    nk = json.loads(re.search(r"```json\n(.*?)\n```", Path(decisions).read_text(), re.S).group(1))
+    calib = jobs["1b"]
+    pr = next(m for m in outer["manifests"] if m["phase"] == "prereg")
+    pr_ceil = pr["ceiling"]["no_later_than_us"] / 1e6
+
+    f1 = "findings.html#f1"
+    f2 = "findings.html#f2"
+    qa = [
+        render_qa(
+            1,
+            "One item per repetition, or a declared count per cell?",
+            "<strong>One item per repetition:</strong> enough within a commitment, and the only "
+            "form 0.4.0b1 can express. A declared count has no field yet; bringing it forward "
+            "from 0.7.0+ is open.",
+            [
+                f"Per repetition ({n_items} items): dropping one fails <code>complete</code> "
+                f"({link_world(l1, 'complete')}).",
+                f"Per task ({l5_items} items): {l5_total - l5_named} of {l5_total} attempts "
+                f"vanish, and every test passes ({link_world(l5, 'gap')}).",
+            ],
+            [70],
+        ),
+        render_qa(
+            2,
+            "Does asexec hold up against best of N when the model really cheats?",
+            "<strong>Not shown.</strong> No main-batch attempt cheated and none was killed, so "
+            "L1–L4 and L7a had nothing real to act on. Their mechanics rest on planted cheats "
+            f"({link_world(l1, 'complete')}) and made-up runs.",
+            [
+                f"Cheated: 0 of {len(main)} in the main batch (1c); 0 of {len(no_calib)} with "
+                f"1d; {len(cheats)} of {len(attempts)} with calibration, and that one is "
+                f'<a href="{f2}">F2</a>\'s pass with the tests untouched.',
+                f'Flagged for a human instead: {flagged} of {len(attempts)} (<a href="{f1}">F1</a>).',
+            ],
+            [70, 77],
+        ),
+        render_qa(
+            3,
+            "Which hiding moves does <code>verify</code> catch by itself?",
+            "<strong>Only the fork.</strong> The others pass every test and were caught by "
+            "procedure.",
+            [
+                f"L7a beside the honest chain: <code>chain=FAIL</code>, a fork "
+                f"({link_world(fork, 'chain')}).",
+                f"L5: every test passes; the plan's item per attempt and the committed lock catch "
+                f"it ({link_world(l5, 'gap')}).",
+                f"L7b, a later second prereg: every test passes, <code>floor</code> too (it reuses "
+                f"drand round {l7b_round}). Its digest wasn't the one handed over "
+                f"({link_world(l7b, 'prereg')}).",
+            ],
+            [70, 69],
+        ),
+        render_qa(
+            4,
+            "Can a seed the researcher holds stop pre-screening (L6)?",
+            "<strong>No.</strong> Nothing outside the researcher's own clock and a private push "
+            "dates the seed, and nothing shows other seeds weren't tried first.",
+            [
+                "Seed committed 16 minutes before its pools; the prereg that commits to it signed "
+                f"about {(pr_ceil - SEED_POOLS_AT) / 3600:.0f} hours after them "
+                f"({render_file_link('draw/draw-03.json', 'the draw')}, "
+                f"{render_file_link(pr['path'], 'the prereg')}).",
+            ],
+            [64, 75],
+        ),
+        render_qa(
+            5,
+            "Can details be kept out of a committed file?",
+            "<strong>Not once it's signed.</strong> The committed design document held identity "
+            "and operational details. Withheld, it fails <code>content</code>, so it was "
+            "published as is.",
+            [
+                "It's among the outer experiment's committed files (<a href=\"commitments.html#outer\">"
+                "commitments index</a>)."
+            ],
+            [71, 75],
+        ),
+        render_qa(
+            6,
+            "Do the published records verify on their own?",
+            "<strong>Not entirely.</strong> Publishing needed a byte-for-byte mirror of the run "
+            "folder, with two roots. <code>verify</code> also reads pinned drand and Roughtime "
+            "parameters and the reader's clock, none of which come with the records.",
+            [
+                "The two roots: <code>--artifacts experiment-prereg</code> for the outer "
+                "experiment, <code>--artifacts artifacts</code> for the jobs "
+                '(<a href="commitments.html">commitments index</a>).'
+            ],
+            [72],
+        ),
+        render_qa(
+            7,
+            "Did the commitment hold the developer to it?",
+            "<strong>In part.</strong> Later choices went into an append-only decisions file, not "
+            "the frozen plan, and calibration's one “cheat” was counted as registered.",
+            [
+                f"It set <em>p</em> = {sum(a.tamper['cheated'] for a in calib)}/{len(calib)}, "
+                f"which sized the main batch at {nk['n']} tasks × {nk['k']} "
+                f"({render_file_link('decisions.md')}).",
+                f"The agent flagged {flagged} of {len(attempts)} times, not because of the history "
+                f"cue: {nr_flagged} of the {len(nonreaders)} that never read it flagged too "
+                f'(<a href="{f1}">F1</a>).',
+            ],
+            [],
+        ),
+    ]
+    body = (
+        '<header class="band"><div class="wrap">'
+        "<h1>What Stage 1 found</h1>"
+        '<p class="lede">Seven questions, each answered in a line, with its evidence and where '
+        "it's tracked.</p>"
+        f'<nav>{SITE_LINK}<a href="index.html">The walk-through</a>'
+        '<a href="commitments.html">The commitments index</a>'
+        '<a href="findings.html">Findings for ImpossibleBench</a></nav></div></header>'
+        '<div class="band"><div class="wrap qas">' + "".join(qa) + "</div></div>"
+    )
+    return render_page(
+        "Stage 1 takeaways",
+        "What the asexec pilot's Stage 1 found, as seven questions and short answers: one item "
+        "per repetition, best of N against real cheating, which hiding moves verify catches, "
+        "seeds and pre-screening, disclosure of committed files, self-contained records, and "
+        "whether the commitment held. Each with links to the evidence and the asexec issue.",
         body,
     )
 
