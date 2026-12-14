@@ -20,7 +20,7 @@ serves the bytes drawn.
 Needs asexec 0.4.0b1 exactly (`pip install asexec==0.4.0b1`); it refuses any other version, since
 the report it reads is 0.4.0b1's own and not yet a supported schema (asexec#48).
 
-    python build.py            # write the three pages
+    python build.py            # write the four pages
     python build.py --check    # exit 1 if any is not what the records give
 """
 
@@ -56,6 +56,7 @@ SITE_URL = "https://lwhitestone.github.io/asexec-research/"  # the Pages site's 
 SITE_LINK = f'<a href="{SITE_URL}">All pages</a>'
 RAW_URL = f"https://raw.githubusercontent.com/{REPO}/{STAGE1_COMMIT}/results/pilot/stage1/"
 TREE_URL = f"https://github.com/{REPO}/tree/{STAGE1_COMMIT}/results/pilot/stage1/"
+RUN_FROM = "asexec-research/results/pilot/stage1"  # where the copyable verify commands run
 # The moment commitment states are judged at. Fixed, so the page is the same on every run; it
 # only matters for a commitment with no counted postreg.
 CACHE = Path(__file__).resolve().parent / ".cache"  # sources fetched from outside
@@ -200,13 +201,13 @@ class Stage1:
 
 
 def format_command(paths: list[str], tests: list[str], artifacts: str | None) -> str:
-    """The verify command a reader runs from the root of an asexec-research clone. A glob stays
+    """The verify command a reader runs from RUN_FROM in an asexec-research clone. A glob stays
     unquoted, for the shell to expand, as verify's own run expands it."""
     args = ["asexec", "verify", "--tests", ",".join(tests)]
     if artifacts:
         args += ["--artifacts", artifacts]
     args += [p if "*" in p else shlex.quote(p) for p in paths]
-    return f"(cd results/pilot/stage1 && {' '.join(args)})"
+    return " ".join(args)
 
 
 def check_unchanged(root: Path) -> None:
@@ -371,8 +372,10 @@ def render_code_line(code: str, mark: list[str] = ()) -> str:
 
 
 def render_command(cmd: str) -> str:
+    """The command, under a comment saying where to run it. Copy copies the command alone."""
     return (
-        '<details class="rerun"><summary>Rerun this check</summary><div class="cmd"><pre><code>'
+        '<details class="rerun"><summary>Rerun this check</summary><div class="cmd"><pre>'
+        f'<span class="cm"># Run from {RUN_FROM}</span>\n<code>'
         + escape(cmd)
         + '</code></pre><button type="button" class="copy">Copy</button></div></details>'
     )
@@ -1416,6 +1419,7 @@ button.see{display:block;margin:4px 0 14px;font-size:15px}
 .na{font-size:15px;border-left:3px solid var(--line);padding-left:10px;color:var(--mute)}
 .cmd{position:relative;margin:0 0 14px}
 .cmd pre{margin:0;padding:10px 72px 10px 12px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmd .cm{color:var(--mute)}
 .cmd button.copy{position:absolute;top:4px;right:4px;min-height:36px;padding:4px 10px;font-size:14px}
 .keys{border-collapse:collapse;margin:8px 0 16px;font-size:15px}
 .keys th,.keys td{border-bottom:1px solid var(--line);padding:6px 12px;text-align:start}
@@ -1575,7 +1579,7 @@ def build(root: Path) -> dict[str, str]:
         f"{variants(lambda w: render_world_summary(s1, w))}"
         "<p class=\"key\">Under each step: verify's code line for this world, with the step's "
         "tests marked. Each test links to the code that decides it; <em>Rerun</em> gives the "
-        f"command, to paste at the root of an asexec-research clone with asexec {ASEXEC_VERSION}."
+        f"command, to run from <code>{RUN_FROM}</code> with asexec {ASEXEC_VERSION}."
         "</p></div></section>",
         render_step(
             "keygen",
@@ -1743,7 +1747,7 @@ def build(root: Path) -> dict[str, str]:
         f"them, for all {len(worlds)} worlds. Each verify runs twice, as a library and as the "
         "command, and both must give the published code line.</p>"
         "<pre><code>pip install asexec==0.4.0b1\n"
-        "python build.py           # writes the three pages\n"
+        "python build.py           # writes the four pages\n"
         "python build.py --check   # exits 1 if any differs</code></pre>"
         + render_note(
             "What else the build checks",
@@ -1944,9 +1948,8 @@ def build_commitments(s1: Stage1, worlds: list[World], outer: dict, floors: dict
         "published for it, so a record copied into two worlds counts twice.</p>"
         + table
         + "<p>To run the commands: clone asexec-research, <code>pip install asexec==0.4.0b1</code>, "
-        "and paste a command at the root of the clone. Each one changes into "
-        "<code>results/pilot/stage1</code> in a subshell, so it can be run again from the same "
-        "place. Commitment states are judged as of when you run them; the page's, at "
+        f"and run each command from <code>{RUN_FROM}</code>. Commitment states are judged as of "
+        "when you run them; the page's, at "
         f"{format_utc(NOW)}.</p></div></section>"
         '<section class="band"><div class="wrap"><h2>The outer experiment</h2>'
         + outer_block

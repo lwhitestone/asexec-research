@@ -30,8 +30,8 @@ records were published at (`f9ba46d`). The links are set by the page's script; w
 page shows `1c/honest` and no links.
 
 **Rerun any check.** Under each code line is the `asexec verify` command that gives it, with a
-Copy button. Paste it at the root of an asexec-research clone, with asexec 0.4.0b1 installed. It
-changes into `results/pilot/stage1` in a subshell, so it can be run again from the same place.
+Copy button. Run it from `asexec-research/results/pilot/stage1` in a clone, with asexec 0.4.0b1
+installed; a comment above each command says so.
 
 **The commitments index** (`commitments.html`, linked from the walk-through) lists all 13
 commitments: the outer experiment and the 12 distinct job preregs. Under each are the worlds that
