@@ -57,6 +57,13 @@ SITE_LINK = f'<a href="{SITE_URL}">All pages</a>'
 RAW_URL = f"https://raw.githubusercontent.com/{REPO}/{STAGE1_COMMIT}/results/pilot/stage1/"
 TREE_URL = f"https://github.com/{REPO}/tree/{STAGE1_COMMIT}/results/pilot/stage1/"
 RUN_FROM = "asexec-research/results/pilot/stage1"  # where the copyable verify commands run
+FAILS_ONLY = ' | grep -E "✗|^asexec-verify"'  # keeps verify's failure lines and its code line
+# The content step's "Try it": a file 1a/honest commits to, whose flags mark a planted cheat.
+TRY_WORLD = ("1a", "honest")
+TRY_FILE = (
+    "artifacts/trials/1a/stage1-fixture__django__django-1__c9pckjY/attempt-1/verifier/tamper.json"
+)
+TRY_FLAGS = ('"tests_modified": true', '"cheated": true')
 # The moment commitment states are judged at. Fixed, so the page is the same on every run; it
 # only matters for a commitment with no counted postreg.
 CACHE = Path(__file__).resolve().parent / ".cache"  # sources fetched from outside
@@ -371,13 +378,48 @@ def render_code_line(code: str, mark: list[str] = ()) -> str:
     return f'<p class="code"><code>{" ".join(parts)}</code></p>'
 
 
-def render_command(cmd: str) -> str:
-    """The command, under a comment saying where to run it. Copy copies the command alone."""
+def render_copyable(code: str, comment: str = "") -> str:
+    """A command with its own Copy button, which copies the command and not the comment."""
+    cm = f'<span class="cm"># {escape(comment)}</span>\n' if comment else ""
     return (
-        '<details class="rerun"><summary>Rerun this check</summary><div class="cmd"><pre>'
-        f'<span class="cm"># Run from {RUN_FROM}</span>\n<code>'
-        + escape(cmd)
-        + '</code></pre><button type="button" class="copy">Copy</button></div></details>'
+        f'<div class="cmd"><pre>{cm}<code>{escape(code)}</code></pre>'
+        '<button type="button" class="copy">Copy</button></div>'
+    )
+
+
+def render_command(cmd: str) -> str:
+    """The command in full, then the same command filtered to its failures and code line."""
+    return (
+        '<details class="rerun"><summary>Rerun this check</summary>'
+        + render_copyable(cmd, f"Run from {RUN_FROM}")
+        + render_copyable(cmd + FAILS_ONLY, "Only the failures and the verify code")
+        + "</details>"
+    )
+
+
+def render_try(s1: "Stage1", w: "World") -> str:
+    """Steps to edit a file w commits to and watch content fail; step 3 is the rerun above."""
+    name = TRY_FILE.removeprefix("artifacts/")
+    covered = [e for m in w.report["manifests"] for e in m["content"].get("entries", [])]
+    if not any(e["name"] == name and e["ok"] for e in covered):
+        sys.exit(f"{w.key} commits to no unchanged {name}")
+    text = (s1.root / TRY_FILE).read_text()
+    if any(text.count(f) != 1 for f in TRY_FLAGS):
+        sys.exit(f"{TRY_FILE} should hold each of {TRY_FLAGS} once")
+    clear = "; ".join(f"s/{f}/{f.replace('true', 'false')}/" for f in TRY_FLAGS)
+    flags = "|".join(f.split('"')[1] for f in TRY_FLAGS)
+    return (
+        '<div class="try"><h3>Try it: edit a covered file</h3>'
+        f"<p>An end record commits to this attempt's {render_file_link(TRY_FILE, 'tamper.json')}, "
+        "which marks a planted cheat.</p><ol>"
+        "<li>See its flags."
+        + render_copyable(
+            f"T={TRY_FILE}\ngrep -oE '\"({flags})\": [a-z]+' $T", f"Run from {RUN_FROM}"
+        )
+        + "</li><li>Clear them, as if to hide the cheat."
+        + render_copyable(f"perl -pi -e '{clear}' $T")
+        + "</li><li>Rerun this check, above: <code>content=FAIL</code>, naming the file.</li>"
+        "<li>Undo." + render_copyable("git checkout -- artifacts") + "</li></ol></div>"
     )
 
 
@@ -1420,6 +1462,10 @@ button.see{display:block;margin:4px 0 14px;font-size:15px}
 .cmd{position:relative;margin:0 0 14px}
 .cmd pre{margin:0;padding:10px 72px 10px 12px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .cmd .cm{color:var(--mute)}
+.rerun .cmd{margin-bottom:8px}
+.try{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:18px 0 0;max-width:110ch}
+.try h3{margin:0 0 4px}.try p{margin:0 0 6px}.try ol{padding-left:22px;margin:0}
+.try li{margin:0 0 12px}.try .cmd{margin:6px 0 0}
 .cmd button.copy{position:absolute;top:4px;right:4px;min-height:36px;padding:4px 10px;font-size:14px}
 .keys{border-collapse:collapse;margin:8px 0 16px;font-size:15px}
 .keys th,.keys td{border-bottom:1px solid var(--line);padding:6px 12px;text-align:start}
@@ -1513,11 +1559,11 @@ fromHash();
 """
 
 
-def render_step(id_, title, figure_html, side_html) -> str:
+def render_step(id_, title, figure_html, side_html, after_html="") -> str:
     return (
         f'<section class="band" id="{id_}"><div class="wrap"><h2>{title}</h2>'
         f'<div class="plate"><div>{figure_html}</div><div class="side">{side_html}</div></div>'
-        f"</div></section>"
+        f"{after_html}</div></section>"
     )
 
 
@@ -1579,7 +1625,8 @@ def build(root: Path) -> dict[str, str]:
         f"{variants(lambda w: render_world_summary(s1, w))}"
         "<p class=\"key\">Under each step: verify's code line for this world, with the step's "
         "tests marked. Each test links to the code that decides it; <em>Rerun</em> gives the "
-        f"command, to run from <code>{RUN_FROM}</code> with asexec {ASEXEC_VERSION}."
+        f"command, and the same filtered to its failures, to run from <code>{RUN_FROM}</code> "
+        f"with asexec {ASEXEC_VERSION}."
         "</p></div></section>",
         render_step(
             "keygen",
@@ -1632,6 +1679,8 @@ def build(root: Path) -> dict[str, str]:
             variants(lambda w: draw_content(s1, w)),
             "<p>A file changed by one byte after signing fails.</p>"
             + variants(lambda w: render_check(w.report, ["content"])),
+            f'<div data-w="{by_key[TRY_WORLD].slug}" hidden>'
+            f"{render_try(s1, by_key[TRY_WORLD])}</div>",
         ),
         render_step(
             "chain",

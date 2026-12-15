@@ -31,7 +31,9 @@ page shows `1c/honest` and no links.
 
 **Rerun any check.** Under each code line is the `asexec verify` command that gives it, with a
 Copy button. Run it from `asexec-research/results/pilot/stage1` in a clone, with asexec 0.4.0b1
-installed; a comment above each command says so.
+installed; a comment above each command says so. Under it is the same command piped through
+`grep`, which keeps only the failures and the code line. In 1a/honest, the content step adds a
+"Try it" box: edit a committed `tamper.json`, rerun, and undo with `git checkout`.
 
 **The commitments index** (`commitments.html`, linked from the walk-through) lists all 13
 commitments: the outer experiment and the 12 distinct job preregs. Under each are the worlds that
